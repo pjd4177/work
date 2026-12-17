@@ -228,7 +228,7 @@ a{color:var(--pri)}
 .tli .card{padding:14px 16px}
 
 /* modal */
-.mask{position:fixed;inset:0;background:rgba(20,22,45,.38);backdrop-filter:blur(4px);z-index:100;display:grid;place-items:center;padding:30px;animation:fade .15s}
+.mask{position:fixed;inset:0;background:rgba(20,22,45,.38);backdrop-filter:blur(4px);z-index:100;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;padding:30px;animation:fade .15s}
 .modal{background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(20,20,60,.3);width:min(880px,100%);max-height:calc(100vh - 60px);overflow:auto;padding:26px;animation:pop .2s}
 .modal.wide{width:min(1150px,100%)}
 .modal h2{margin:0 0 4px}
@@ -255,6 +255,11 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
 @media(max-width:620px){
   .g2,.g3,.g4{grid-template-columns:1fr} .span2,.span3{grid-column:auto}
   .homegrid{grid-template-columns:1fr} .qrow{grid-template-columns:28px 1fr} .qrow .opts{grid-column:1/-1;justify-content:flex-start}
+  .top{flex-wrap:wrap;gap:4px 6px;padding:8px 10px} .top .sp{display:none} .top .btn.sm{padding:6px 8px;font-size:12px}
+  .brand{flex:1 1 100%} .store{order:10;flex:1 1 auto;min-width:0} .sync{order:11}
+  .homegrid,.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)} .homegrid>*,.grid>*,.card{min-width:0} .chips,.sec{flex-wrap:wrap} .ed{grid-template-columns:minmax(0,1fr)} .ed>*,.ed>*>*{min-width:0}
+  .tbl{display:block;overflow-x:auto;max-width:100%} .draw svg,.card svg{max-width:100%;height:auto}
+  body{overflow-x:hidden} .mask{padding:10px} .modal{padding:18px;max-height:calc(100vh - 20px)}
 }
 @media print{
   body::before,.top,.bar,.side,.noprint{display:none!important}
@@ -289,6 +294,12 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
   <span class="sync" id="sync"></span>
 </header>
 <main class="wrap" id="app"></main>
+<div id="gate" style="display:none;position:fixed;inset:0;z-index:999;place-items:center;background:var(--bg)"><form onsubmit="event.preventDefault();gateTry()" style="background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 26px;width:min(320px,90vw);text-align:center;box-shadow:0 20px 50px rgba(30,30,80,.08)">
+  <div class="logo" style="font-size:26px;margin-bottom:4px"><span class="J">J</span>ust <span class="D">D</span>o it</div>
+  <p style="margin:0 0 16px;color:var(--ink2);font-size:13.5px">비밀번호를 입력하세요</p>
+  <input id="gatePw" type="password" inputmode="numeric" maxlength="8" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:22px;text-align:center;letter-spacing:8px;margin-bottom:8px">
+  <div id="gateMsg" style="min-height:18px;font-size:12.5px;color:#f0567a;margin-bottom:6px"></div>
+  <button class="btn pri" style="width:100%;justify-content:center">들어가기</button></form></div>
 <script>
 /* ================= Just Do it · core ================= */
 const LS = 'jdi.v1';
@@ -355,7 +366,9 @@ async function startApp(){
       await pushDB(true);
     }
     setSync('☁ 연결됨');
-  }catch(e){ console.error(e); USER=null; setSync('⚠ 저장소 연결 안 됨 – 저장되지 않음',true); toast('Supabase에 연결하지 못했습니다. 지금 입력한 내용은 저장되지 않으니 새로고침해 주세요.'); const loc=localDB(); if(loc) DB=loc; }
+  }catch(e){ console.error(e); USER=null; setSync('⚠ 저장소 연결 안 됨 – 저장되지 않음',true);
+    const m=String((e&&(e.code||''))+' '+(e&&e.message||e)); const why=/PGRST205|42P01|does not exist|schema cache/i.test(m)?'Supabase에 app_shared 표가 아직 없습니다. SQL을 실행해 주세요.':/42501|permission|denied|401|403|JWT|Invalid API key/i.test(m)?'Supabase 권한이 없습니다. SQL의 권한(grant·정책) 부분을 실행해 주세요.':/Failed to fetch|NetworkError|network/i.test(m)?'인터넷 연결 또는 Supabase 주소를 확인해 주세요.':'Supabase 오류';
+    const sy=document.getElementById('sync'); if(sy) sy.title=m; setTimeout(()=>modal(`<h2>⚠ 저장소(Supabase) 연결 안 됨</h2><p class="sub">${esc(why)}</p><div class="note warn">지금 입력하는 내용은 저장되지 않습니다.</div><p class="hint" style="word-break:break-all">오류 내용: ${esc(m)}</p><div class="btns" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">닫기</button><button class="btn pri" onclick="location.reload()">새로고침</button></div>`),300); const loc=localDB(); if(loc) DB=loc; }
   READY=true; refreshUsage(); route();
 }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&DIRTY){ clearTimeout(SAVE_T); pushDB(); } });
@@ -452,9 +465,11 @@ function route(){
   go('#/');
 }
 function crumb(html){ document.getElementById('crumb').innerHTML=html; }
+function gateTry(){ const v=document.getElementById('gatePw').value; if(v==='0000'){ try{ sessionStorage.setItem('jdi.ok','1'); }catch(e){} document.getElementById('gate').style.display='none'; startApp(); } else { document.getElementById('gateMsg').textContent='비밀번호가 맞지 않습니다'; document.getElementById('gatePw').value=''; } }
 async function boot(){
   if(!sb){ document.getElementById('app').innerHTML='<div class="card pad" style="margin:40px auto;max-width:520px">인터넷에 연결되어 있지 않아 저장소(Supabase)를 불러오지 못했습니다. 연결 후 새로고침하세요.</div>'; return; }
-  startApp();
+  let ok=false; try{ ok=sessionStorage.getItem('jdi.ok')==='1'; }catch(e){}
+  if(ok) startApp(); else { document.getElementById('gate').style.display='grid'; setTimeout(()=>document.getElementById('gatePw').focus(),50); }
 }
 
 /* ================= HOME ================= */

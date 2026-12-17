@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#1d1b3a;overflow:hidden;font-family:'Pretendard',system-ui,sans-serif;color:#2b2450;user-select:none}
-#wrap{position:fixed;inset:0;display:grid;place-items:center}
-#stage{position:relative;width:960px;height:540px;transform-origin:center center;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+html,body{margin:0;height:100%;background:#1d1b3a;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;font-family:'Pretendard',system-ui,sans-serif;color:#2b2450;user-select:none}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center center;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 canvas{display:block;width:960px;height:540px}
 #zoomLayer{position:absolute;inset:0;transition:transform .9s cubic-bezier(.6,0,.9,.4),filter .9s}
 .hud{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:4px;pointer-events:none;z-index:5}
@@ -27,9 +27,11 @@ canvas{display:block;width:960px;height:540px}
 #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:6;pointer-events:none;font-weight:900;font-size:22px;color:#fff;text-shadow:0 3px 0 #6b3fa0,0 0 14px rgba(255,255,255,.8);opacity:0;transition:opacity .3s}
 #hint{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:5;background:rgba(43,36,80,.78);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .5s}
 /* touch */
-#touch{position:absolute;inset:auto 0 0 0;height:140px;z-index:7;display:none;pointer-events:none}
-#touch button{pointer-events:auto;position:absolute;bottom:18px;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.55);font-size:30px;font-weight:900;color:#4b3c8f;box-shadow:0 4px 0 rgba(60,40,120,.25)}
-#tL{left:18px}#tR{left:104px}#tJ{right:22px;width:90px!important;height:90px!important;background:rgba(255,226,122,.8)!important}
+#touch{position:fixed;left:0;right:0;bottom:0;height:130px;z-index:40;display:none;pointer-events:none}
+#touch button{pointer-events:auto;position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));width:70px;height:70px;border-radius:50%;border:0;background:rgba(255,255,255,.6);font-size:28px;font-weight:900;color:#4b3c8f;box-shadow:0 4px 0 rgba(60,40,120,.25);touch-action:none;font-family:inherit}
+#tL{left:16px}#tR{left:98px}#tJ{right:18px;width:88px!important;height:88px!important;font-size:20px!important;background:rgba(255,226,122,.9)!important}
+#rot{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(29,27,58,.92);color:#fff;text-align:center;font-size:16px}
+#rot div{font-size:54px}
 /* story */
 #story{position:absolute;inset:0;z-index:20;display:none;background:linear-gradient(180deg,rgba(30,22,70,.15),rgba(30,22,70,.55))}
 #scene{position:absolute;inset:0}
@@ -83,7 +85,6 @@ canvas{display:block;width:960px;height:540px}
   <div id="proc"></div>
   <div id="toast"></div>
   <div id="hint">← → 이동 · Space 점프(공중에서 한 번 더!) · 걱정구름은 밟아요</div>
-  <div id="touch"><button id="tL">◀</button><button id="tR">▶</button><button id="tJ">⤒</button></div>
   <div id="story"><div id="scene"></div><div id="panel"></div>
     <div id="box"><div id="por"></div><div style="flex:1"><div id="who"></div><div id="txt"></div></div><div id="next">클릭 / Space ▶</div></div>
   </div>
@@ -103,12 +104,15 @@ canvas{display:block;width:960px;height:540px}
     <p style="font-size:13px;opacity:.7;margin-top:6px">앱 상단 [예시 데이터 넣기] → [김말이]를 누르면 이 이야기의 모든 서식이 채워집니다.</p>
   </div>
 </div></div>
+<div id="touch"><button id="tL">◀</button><button id="tR">▶</button><button id="tJ">점프</button></div>
+<div id="rot"><div>📱↻</div><b>휴대폰을 가로로 돌리면 더 크게 보여요</b><button class="btn y" onclick="ROT_X=true;fit()">세로로 할게요</button></div>
 <script>
 /* ============ 화면 맞춤 ============ */
 const ST=document.getElementById('stage');
-function fit(){ const s=Math.min(innerWidth/960,innerHeight/540); ST.style.transform=`scale(${s})`; }
-addEventListener('resize',fit); fit();
-if(matchMedia('(pointer:coarse)').matches) document.getElementById('touch').style.display='block';
+function fit(){ const port=innerHeight>innerWidth, s=Math.min(innerWidth/960,(innerHeight-(port&&TOUCH?170:0))/540); ST.style.transform=`translate(-50%,${port&&TOUCH?'calc(-50% - 70px)':'-50%'}) scale(${s})`; const r=document.getElementById('rot'); if(r) r.style.display=port&&TOUCH&&!ROT_X?'flex':'none'; }
+const TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window; let ROT_X=false;
+addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,200)); fit();
+
 /* title sparkles */
 for(let i=0;i<26;i++){ const s=document.createElement('div'); s.className='spark'; s.textContent=Math.random()<.5?'✦':'★'; Object.assign(s.style,{left:Math.random()*100+'%',top:Math.random()*100+'%',fontSize:(10+Math.random()*22)+'px',animationDelay:(Math.random()*2)+'s',color:['#fff','#fff3a8','#ffd0e6'][i%3]}); document.getElementById('title').appendChild(s); }
 
@@ -122,7 +126,7 @@ const PROC=['접수','사례회의','사정','개입계획','계약·동의','�
 const K={};
 addEventListener('keydown',e=>{ if(['ArrowLeft','ArrowRight','ArrowUp',' ','Space'].includes(e.key)||e.code==='Space') e.preventDefault(); K[e.code]=true; if(STORY.on&&(e.code==='Space'||e.code==='Enter')) storyNext(); });
 addEventListener('keyup',e=>{ K[e.code]=false; });
-const hold=(id,code)=>{ const b=$(id); const on=e=>{e.preventDefault();K[code]=true;}, off=e=>{e.preventDefault();K[code]=false;}; b.addEventListener('touchstart',on); b.addEventListener('touchend',off); b.addEventListener('mousedown',on); b.addEventListener('mouseup',off); b.addEventListener('mouseleave',off); };
+const hold=(id,code)=>{ const b=$(id); const on=e=>{e.preventDefault(); if(STORY.on){ storyNext(); return; } K[code]=true;}, off=e=>{e.preventDefault();K[code]=false;}; b.addEventListener('pointerdown',on); ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,off)); b.addEventListener('contextmenu',e=>e.preventDefault()); };
 hold('tL','ArrowLeft'); hold('tR','ArrowRight'); hold('tJ','Space');
 const left=()=>K.ArrowLeft||K.KeyA, right=()=>K.ArrowRight||K.KeyD, jumpKey=()=>K.Space||K.ArrowUp||K.KeyW||K.KeyZ;
 
@@ -343,7 +347,7 @@ function solids(){ return [...LV.ground,...LV.floats.map(f=>({...f,oneway:true})
 
 /* ============ 진행 ============ */
 let RUN=false, PAUSE=false, DONE={};
-function startGame(i){ $('title').style.display='none'; loadStage(i); if(!RUN){ RUN=true; last=performance.now(); requestAnimationFrame(loop); } setTimeout(()=>$('hint').style.opacity=0,6000); }
+function startGame(i){ $('title').style.display='none'; if(TOUCH) $('touch').style.display='block'; loadStage(i); if(!RUN){ RUN=true; last=performance.now(); requestAnimationFrame(loop); } setTimeout(()=>$('hint').style.opacity=0,6000); }
 function loadStage(i){
   stageIdx=i; LV=makeLevel(i); P={x:80,y:GROUND,vx:0,vy:0,w:30,h:80,on:true,face:1,jumps:0,coyote:0,buf:0,inv:0,sq:1,lastSafe:80};
   CAM=0; PARTS=[]; DONE={}; $('stageName').textContent=LV.name; $('boss').style.display='none'; $('zoomLayer').style.transform=''; $('zoomLayer').style.filter='';
