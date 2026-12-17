@@ -286,7 +286,7 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
   </div>
   <div class="crumb" id="crumb"></div>
   <div class="sp"></div>
-  <button class="btn ghost sm" onclick="loadDemo()" title="홍길동 사례로 접수부터 종결까지 전체 과정을 채웁니다">👀 예시 데이터 넣기</button>
+  <button class="btn ghost sm" onclick="demoMenu()" title="홍길동·김말이 예시 사례로 접수부터 종결까지 전체 과정을 채웁니다">👀 예시 데이터 넣기</button>
   <button class="btn ghost sm" onclick="openResources()">📚 자원목록</button>
   <button class="btn ghost sm" onclick="backupMenu()">💾 백업/복원</button>
   <div class="store" id="store" title="Supabase 무료 저장공간 500MB 기준"><span id="storeTxt">저장공간 확인 중…</span><div class="sbar"><i id="storeBar" style="width:0"></i></div></div>
@@ -1563,7 +1563,7 @@ function consentForm(c,o){
   </div>
   <div class="grid g3" style="margin-top:14px">${F.text(o,'당사자 성명','cname')}${F.text(o,'보호자 성명','gname')}${F.text(o,'보호자 관계','grel')}</div>
   <div class="grid g3" style="margin-top:14px">${sigPad(o,'sigClient','당사자 서명')}${sigPad(o,'sigGuardian','보호자 서명 (해당 시)')}${sigPad(o,'sigWorker','사례관리자 서명')}</div>
-  <p class="hint">당사자가 미성년자이거나 직접 서명이 어려운 경우 보호자가 서명하고 관계를 적습니다. 서명은 이미지(PNG)로 별도 저장할 수 있습니다.</p></div>`;
+  <p class="hint">당사자가 미성년자이거나 직접 서명이 어려운 경우 보호자가 서명하고 관계를 적습니다. 서명은 동의서를 작성할 때마다 그 자리에서 받습니다.</p></div>`;
 }
 
 /* ---------- 점검 / 평가 ---------- */
@@ -1900,6 +1900,170 @@ function loadDemo(){
   c.close.push(cl);
   CUR={c,type:'close',doc:cl}; window.rerender=()=>{}; try{ closeFill(); }finally{ window.rerender=_r; }
   save(); go('#/c/'+id); toast('예시 사례(홍길동)가 등록되었습니다 — 계획 3차, 종결까지');
+}
+/* ================= 예시 2 · 김말이 어르신 (점검 4회 → 종결) ================= */
+function demoMenu(){
+  modal(`<h2>예시 데이터 넣기</h2><p class="sub">접수부터 종결까지 모든 서식이 채워진 예시 사례를 만듭니다. 실제 기록에는 영향이 없습니다.</p>
+  <div class="grid g2" style="gap:12px">
+   <div class="dircard" style="cursor:pointer" onclick="closeModal();loadDemo()"><div class="h"><span style="font-size:22px">👴</span><b>홍길동 (남, 1952)</b></div><div class="hint">노부부 · 경제·우울·가족갈등 · 계획 3차 → 종결</div></div>
+   <div class="dircard" style="cursor:pointer;border-left:4px solid var(--amber)" onclick="closeModal();loadDemoKim()"><div class="h"><span style="font-size:22px">👵</span><b>김말이 (여, 1946)</b></div><div class="hint">독거노인 · 경제·주거·치매·식사(통합돌봄) · 점검 4회 → 종결</div></div>
+  </div>
+  <div class="btns" style="justify-content:space-between;margin-top:16px"><a class="btn teal" href="metaverse.html" target="_blank">🌟 김말이 어르신 이야기 — 메타버스로 보기</a><button class="btn" onclick="closeModal()">닫기</button></div>`);
+}
+function loadDemoKim(){
+  const old=DB.clients.find(x=>x.intake&&x.intake.name==='김말이'&&x._demo); if(old){ if(!confirm('이미 등록된 예시 사례(김말이)를 지우고 다시 만들까요?')){ go('#/c/'+old.id); return; } DB.clients=DB.clients.filter(x=>x!==old); }
+  const id=uid(), W='조단', NM='김말이', BD='1946-05-12', ADDR='서울시 ○○구 ○○동 반지하 101호', PH='010-2468-1357';
+  const D=(d,o={})=>({id:uid(),date:d,created:d,...o});
+  const MED='의료문제(질병, 장애, 건강 등)', FOOD='식생활(음식)';
+  ['동주민센터|공식|행정복지센터|경제문제|기초생활수급(생계·의료·주거급여) 신청, 통합돌봄 창구','LH(주택관리공단)|공식|공공기관|주거문제|영구임대아파트 공급·입주 관리','치매안심센터|공식|의료기관|'+MED+'|치매 선별·정밀검사, 치매쉼터, 치매치료관리비','보건소|공식|의료기관|'+FOOD+'|방문건강관리, 영양·식사 지원(통합돌봄)','통합돌봄 식사지원(도시락)|공식|복지기관|'+FOOD+'|주 5회 도시락 배달, 안부 확인','경로당|비공식|자조모임|대인관계|여가·관계망'].forEach(s=>{ const [name,kind,type,field,service]=s.split('|'); if(!DB.resources.some(r=>r.name===name)) DB.resources.push({id:uid(),name,kind,type,field,service}); });
+
+  const fam=[{rel:'본인',name:NM,sex:'여',birth:BD,cohab:'동거',job:'무직(전 식당 주방보조)',dis:'고혈압, 치매 의심'},{rel:'배우자',name:'박덕수',sex:'남',birth:'1943-02-10',alive:'사망',cohab:'비동거'},{rel:'아들',name:'박정호',sex:'남',birth:'1972-08-03',cohab:'비동거',job:'일용직'},{rel:'딸',name:'박정미',sex:'여',birth:'1976-11-21',cohab:'비동거',job:'주부(부산 거주)'},{rel:'부',name:'김순만',birth:'1920-01-01',alive:'사망',cohab:'비동거'},{rel:'모',name:'이복례',birth:'1924-03-03',alive:'사망',cohab:'비동거'},{rel:'자매',name:'김순이',sex:'여',birth:'1942-07-07',cohab:'비동거'}];
+
+  /* --- 사정기록지 --- */
+  const a=D('2026-02-10',{dt:'2026-02-10T14:00',kind:'신규',worker:W,route:'사례관리자 직접 발굴',routeEtc:'길거리 아웃리치',name:NM,birth:BD,gender:'여',addr:ADDR,phone:PH,religion:'기독교',edu:'초등학교',eduSt:'중퇴',job:'무직',target:'노인',
+    family:fam,geno:{selfMarriage:'사별',parentMarriage:'사별',rels:[{a:'아들',b:'본인',type:'단절'},{a:'딸',b:'본인',type:'친밀'}]},
+    genoNote:'2녀 중 차녀. 2012년 배우자와 사별 후 14년째 혼자 생활. 아들은 2019년 이후 연락 끊김. 딸은 부산에 살며 한 달에 한두 번 전화.',
+    htype:'독거노인',protect:['저소득'],
+    hist1:'1946년 전남에서 출생. 초등학교 중퇴 후 상경하여 봉제공장, 식당 주방보조로 50년 넘게 일함. 2025년 말 무릎 통증과 깜빡임이 심해져 식당 일을 그만둠.',
+    hist2:'1968년 혼인, 1남 1녀. 2012년 배우자 사별. 아들은 사업 실패 후 2019년부터 연락 두절. 딸은 부산에서 생활, 경제적 여유 없음.',
+    hist3:'일을 그만둔 뒤 소득이 기초연금(약 34만원)뿐이고 반지하 월세가 밀려 퇴거 위기. 끼니를 자주 거르고, 같은 말을 반복하며 가스불을 켜 둔 채 외출한 일이 두 번 있음. 이웃 할머니와 동네 슈퍼 사장이 가끔 안부를 살핌.',
+    q:{
+     health:{date:'2026-02-10',lv:'병이 있어 치료 중이다',cur:['고혈압','관절염'],past:['골절'],clinic:'○○의원(혈압약), 최근 6개월 진료 중단',meds:'혈압약(복용 자주 잊음)',hosp:'없다',sym:['불면증','식욕부진','관절통','현기증'],dis:'없다',aids:['무'],aidsNeed:'지팡이',
+       adlHelp:['목욕','장보기','집안일','식사 준비','약 챙겨 먹기','버스·지하철 이용'],adlNo:[],adlRest:'예, 혼자 할 수 있다',smoke:'안 피운다',drink:'안 마신다',orient:['시간(날짜)'],mood:['걱정이 많다','외롭다','불안하다'],note:'오늘 날짜를 묻자 "작년 가을쯤"이라고 답함. 가스불을 켜 둔 채 외출한 일이 두 번 있었다고 함'},
+     econ:{date:'2026-02-10',src:['연금'],inc_public:'342510',inc_family:'0',ex_rent:'250000',ex_house:'70000',ex_food:'150000',ex_med:'40000',ex_tel:'25000',ex_etc:'0',debt:'있다',debtAmt:'월세 체납 3개월(75만원)',debtWhy:'식당 일 중단 후 소득 감소',house:'월세',houseEtc:'보증금 200만원 / 월 25만원 (반지하)',short:'매우 부족하다',burden:['주거비','식비','공과금'],arrear:'3개월 이상'},
+     need:{date:'2026-02-10',n_0_0:2,n_0_1:3,n_0_2:2,t_0:'깜빡깜빡하고 혈압약을 자주 잊음. 병원에 같이 가줄 사람이 없음',w_0:'기억력 검사를 받아보고 싶음',b_0:'"치매면 어떡하나" 하는 두려움',
+       n_1_0:3,n_1_1:3,n_1_2:2,t_1:'식당 일을 그만둔 뒤 기초연금뿐이라 월세가 3개월 밀림',w_1:'나라에서 생활비 도움을 받고 싶음',b_1:'신청 방법을 모름, 아들 때문에 안 될 거라 생각함',
+       n_2_0:1,n_2_1:1,n_2_2:2,n_3_0:2,n_3_1:0,n_3_2:1,n_4_0:3,n_4_1:3,n_4_2:3,t_4:'반지하라 습하고 곰팡이, 계단이 가파름. 월세 체납으로 나가라는 말을 들음',w_4:'볕 드는 안전한 집',b_4:'보증금 없음',
+       n_5_0:0,n_5_1:0,n_5_2:0,n_6_0:0,n_6_1:0,n_6_2:3,t_6:'아들과 7년째 연락 끊김',n_7_0:3,n_7_1:2,n_7_2:2,t_7:'하루 종일 말할 사람이 없음',n_8_0:1,n_8_1:2,n_8_2:0,
+       n_9_0:3,n_9_1:2,n_9_2:1,t_9:'하루 한 끼, 라면이나 물에 만 밥으로 때움',w_9:'따뜻한 밥 한 끼',b_9:'장보기·요리가 힘듦, 돈이 없음',n_10_0:0,n_10_1:0}
+    },
+    scales:{sgds:{ans:[1,0,1,1,0,1,0,0,1,0,0,1,1,0,1],date:'2026-02-10'},kiadl:{ans:[1,1,2,1,1,2,1,1,0,1],date:'2026-02-10'}},
+    tform:{income:'기초연금 34만원',econ:'하',supIncome:'최대한 필요',diseases:['고혈압','퇴행성관절염'],diseaseNote:'혈압약 복용 중단 6개월',health:'요주의',supHealth:'최대한 필요',dementia:'CIST(인지선별) 14점 — 인지저하 의심',supDementia:'최대한 필요',depress:'SGDS-K 7점(경도 우울 경향)',supDepress:'부분 필요',mentalNote:'시간 지남력 저하, 최근 기억 저하, 가스불 방치 2회',meals:['저녁'],mealPrep:['본인'],chew:'불편',swallow:'양호',nutri:'하',supNutri:'최대한 필요',
+      areaNeeds:[{area:'소득재정',need:'기초생활수급 신청으로 생계 안정',rank:'1'},{area:'보건의료',need:'치매 검사 및 혈압 관리',rank:'2'}]},
+    resFormal:[{name:'○○의원',type:'의료기관',note:'혈압약 (6개월째 중단)',strength:'약함',dir:'자원→당사자'}],
+    resInformal:[{name:'딸 박정미',type:'가족·친척',note:'부산, 월 1~2회 전화',strength:'보통',dir:'상호'},{name:'아들 박정호',type:'가족·친척',note:'2019년 이후 연락 두절',strength:'갈등',dir:'상호'},{name:'이웃 최 할머니',type:'이웃',note:'가끔 반찬 나눔',strength:'보통',dir:'상호'},{name:'동네 슈퍼 사장',type:'이웃',note:'외상·안부',strength:'약함',dir:'자원→당사자'}],
+    scaleWhy:'기억력 저하·우울감 호소 및 일상생활 수행 확인',level:'집중 사례관리',
+    strength:'50년 넘게 일해 온 성실함과 자립 의지가 강함. 딸과의 정서적 유대. 이웃과 오래 알고 지내 관계가 좋음. 도움을 받으면 고마움을 표현하고 약속을 잘 지킴.',
+    comment:'근로 중단으로 인한 소득 상실, 반지하 월세 체납으로 인한 주거 위기, 치매 의심 증상, 결식이 서로 맞물린 독거노인 복합 사례. 공적 급여로 생계를 먼저 안정시키고, 국가 주거자원(영구임대)과 치매·식사 지원을 묶어 지역사회 통합돌봄으로 개입한다.'});
+  ['health','econ','need'].forEach(k=>{ QS[k].apply(a,a.q[k]); a.q[k].applied='2026-02-10T15:00'; });
+  const DIR=[
+   {area:'경제문제',need:'근로 중단으로 소득이 기초연금뿐이라 생계가 어려움',long:'공적 급여로 안정적인 생계를 유지한다',short:'기초생활수급(생계·의료·주거급여)을 신청하여 3월 안에 결정받는다',plan:'동주민센터 동행 신청, 소득·재산 서류 준비 지원, 결정 전 긴급복지 생계지원 검토',svc:'공적부조',org:'동주민센터',score:'9'},
+   {area:'주거문제',need:'반지하 월세 체납(3개월)으로 퇴거 위기, 습기·곰팡이·가파른 계단',long:'안전하고 볕 드는 집에서 생활한다',short:'LH 영구임대아파트 입주를 신청하고 대기 기간 주거 위기를 넘긴다',plan:'영구임대 입주자격 확인 및 신청(동주민센터 접수 → LH·주택관리공단), 체납 월세 긴급주거지원 검토, 이사 지원',svc:'국가 주거자원',org:'LH(주택관리공단)',score:'9'},
+   {area:MED,need:'최근 기억 저하·가스불 방치 등 치매 의심, 혈압약 복용 중단',long:'인지 건강을 관리하며 안전하게 생활한다',short:'치매안심센터에서 선별·정밀검사를 받고 필요한 치매 서비스를 이용한다',plan:'치매안심센터 의뢰 및 검사 동행, 결과에 따라 치매치료관리비·인지 프로그램 연계, 혈압약 복약 관리',svc:'치매 지원',org:'치매안심센터',score:'8'},
+   {area:FOOD,need:'하루 한 끼, 라면·물 말은 밥으로 결식이 잦음',long:'규칙적이고 균형 잡힌 식사로 건강을 지킨다',short:'통합돌봄 식사지원(도시락)을 주 5회 받고 하루 두 끼 이상 먹는다',plan:'보건소 방문건강관리(영양 평가) 연계, 동주민센터 통합돌봄 신청으로 도시락 배달, 배달 시 안부 확인',svc:'식사지원(통합돌봄)',org:'보건소·동주민센터',score:'8'}];
+  a.needs=DIR.map((d,i)=>({rank:String(i+1),area:d.area,content:d.need,pref:'',barrier:'',plan:d.plan,src:'q'}));
+  a.direction=DIR.map((d,i)=>({prio:String(i+1),...d,tags:'합의욕구'}));
+  a.dirSummary='김말이님은 "50년 넘게 일해 온 성실함과 자립 의지" 등의 강점을 지니고 있으며, 사정 결과 4개의 개입 욕구가 확인되었습니다. 우선 「생계」와 「주거」를 공적 자원으로 안정시키고, 치매 지원과 식사지원을 묶어 지역사회 통합돌봄으로 개입합니다.';
+
+  const c={id,_demo:1,created:'2026-02-03',intake:{dt:'2026-02-03T11:20',worker:W,route:'사례관리자 직접 발굴',routeEtc:'길거리 아웃리치(시장 골목 벤치)',ctype:'지역사회기관 방문',name:NM,birth:BD,gender:'여',addr1:ADDR,addr2:ADDR,phone:PH,
+     family:[{rel:'본인',name:NM,birth:BD,cohab:'동거',dis:'고혈압'}],htype:['독거노인'],aid:['저소득'],
+     need:'식당 일을 그만둔 뒤 기초연금뿐이라 생활비 부족, 반지하 월세 3개월 체납(퇴거 위기), 깜빡임이 심해 치매가 걱정됨, 하루 한 끼로 결식',
+     result:'사례관리(집중)',screening:'경제·주거·건강(치매 의심)·식사가 겹친 독거노인 복합 위기. 집중 사례관리로 통합돌봄 연계 필요'},
+    meeting:[D('2026-02-05',{dt:'2026-02-05T15:00',place:'회의실',chair:'팀장',recorder:W,attend:'팀장(슈퍼바이저), 사례관리팀 4명',tname:NM,target:NM,tclass:'집중',agenda:'신규 사례 선정 — 길거리 발굴 독거노인',
+      discuss:'소득 상실·퇴거 위기·치매 의심·결식이 동시에 있음. 가장 급한 것은 생계와 주거. 치매 검사를 서두르되 낙인감에 주의.',next:'집중 사례관리 선정. 1주 안에 사정, 2주 안에 개입계획·동의',
+      sv:'"우리가 해결해 드리는 게 아니라, 어르신이 50년 동안 지켜 온 삶을 계속 지킬 수 있게 길을 놓아 드리는 겁니다." 수급·주거·치매·식사를 따로 보지 말고 한 장의 그림으로 묶을 것. 검사 이야기는 "치매"보다 "기억력 건강검진"으로 꺼낼 것.'})],
+    assess:[a],plan:[],consent:[],check:[],eval:[],close:[],refer:[],reply:[],consult:[],counsel:[],eco:[]};
+  DB.clients.push(c);
+  const roles=['<주사례당사자> 신분증·통장 사본 준비, 신청 동행','<주사례당사자> 입주 신청서 서명, 이사 준비','<주사례당사자> 검사 참여, 약 달력 사용','<주사례당사자> 도시락 받기, 하루 두 끼 식사'];
+  const fi=(rows,re)=>{ const i=rows.findIndex(r=>re.test((r.area||'')+(r.need||''))); return i<0?0:i; };
+  const mkConsent=(p,d)=>c.consent.push(D(d,{planId:p.id,name:NM,cname:NM,worker:W,sigClient:sigDemo(),sigWorker:sigDemo(),sigClientAt:d+'T15:00'}));
+  const goalsOf=(p,map)=>p.rows.map((r,i)=>({need:r.need,short:r.short,prio:r.prio,text:map[i]?map[i][0]:'',prog:map[i]?map[i][1]:''}));
+  const counsel=(p,d,method,map,o={})=>c.counsel.push(D(d,{method,planId:p.id,place:method==='가정방문'?'당사자 자택':method==='내방'?'상담실':method==='동행'?'지역 기관':'',goals:goalsOf(p,map),...o}));
+  const base0=ecoFromAssess(c,a);
+  const ecoAdd=(d,label,add,mod)=>{ let n=clone(c.eco.length?c.eco[c.eco.length-1].nodes:base0.nodes); if(mod) n=n.map(mod).filter(Boolean); c.eco.push(D(d,{label,center:NM,members:base0.members,nodes:[...n,...add]})); };
+
+  /* --- 1차 개입계획 + 동의 --- */
+  const p1=D('2026-02-17',{name:NM,birth:BD,worker:W,rows:a.direction.map(dirToPlan),srcNote:'사정기록지(2026.02.10.)의 개입계획 방향에서 불러옴'});
+  p1.rows.forEach((r,i)=>{ r.period='2026.02~2026.04 / 주1회'; r.role=roles[i]; });
+  c.plan.push(p1); mkConsent(p1,'2026-02-17');
+  let [E,H,M,F]=[/경제/,/주거/,/치매|의료/,/식/].map(re=>fi(p1.rows,re));
+  counsel(p1,'2026-02-17','가정방문',{[E]:['개입계획을 하나씩 설명. "나라 돈 받는 게 부끄럽지 않을까" 걱정에 "그동안 낸 세금으로 받는 권리"라고 안내','진행'],[M]:['"기억력 건강검진"으로 설명하자 검사에 동의','진행']},{other:'동의서 서명. "혼자가 아니라서 좋다"고 하심'});
+  counsel(p1,'2026-02-24','동행',{[E]:['동주민센터 동행, 기초생활수급(생계·의료·주거급여) 신청 및 긴급복지 생계지원 신청','진행'],[H]:['같은 창구에서 영구임대 입주자격 상담, 신청서 접수','진행'],[F]:['통합돌봄 창구에서 식사지원 신청','진행']},{res:['동주민센터']});
+  c.refer.push(D('2026-02-26',{name:NM,gender:'여',birth:BD,phone:PH,addr:ADDR,worker:W,toOrg:'치매안심센터',why:'최근 기억 저하, 시간 지남력 저하, 가스불 방치 2회. CIST 14점으로 인지저하 의심. 치매 선별·정밀검사 및 서비스 연계 요청.',state:'검사에 대한 두려움이 있으나 "기억력 건강검진"으로 안내 시 참여 의사 있음. 사례관리자 동행 예정.',org:'본 기관',sign:W}));
+  counsel(p1,'2026-03-05','동행',{[M]:['치매안심센터 선별검사 동행. 검사 후 "생각보다 안 무섭네" 하심','진행'],[F]:['보건소 방문건강관리 간호사 첫 방문, 혈압 160/95·영양 불량 확인','진행']},{res:['치매안심센터','보건소']});
+  c.reply.push(D('2026-03-12',{referId:c.refer[0].id,name:NM,birth:BD,addr:ADDR,worker:'치매안심센터 정○○',req:'치매 선별·정밀검사 의뢰',talk:'선별검사(CIST) 14점, 협력병원 정밀검사 결과 경도인지장애(MCI) 진단. 치매 전단계로 인지 프로그램과 약물 관리가 중요.',after:'인지강화 프로그램(주 2회) 등록, 치매치료관리비 대상 확인, 3개월 후 재검',org:'치매안심센터',sign:'정○○'}));
+  counsel(p1,'2026-03-16','전화',{[E]:['기초생활수급 결정 통지(생계·의료·주거급여). 4월부터 지급','달성'],[F]:['통합돌봄 도시락 주 5회 배달 시작, 배달 봉사자가 안부 확인','진행']},{other:'"이제 밥 걱정은 덜었다"며 우심'});
+  ecoAdd('2026-03-16','수급·도시락·치매검사 시작',[{name:'동주민센터',kind:'formal',type:'행정복지센터',strength:'강함',dir:'자원→당사자'},{name:'치매안심센터',kind:'formal',type:'의료기관',strength:'보통',dir:'자원→당사자'},{name:'보건소',kind:'formal',type:'의료기관',strength:'보통',dir:'자원→당사자'},{name:'통합돌봄 도시락',kind:'formal',type:'복지기관',strength:'강함',dir:'자원→당사자'}]);
+  counsel(p1,'2026-04-02','가정방문',{[M]:['경도인지장애 결과 함께 확인. 인지 프로그램 참여 의사 있으나 혼자 가는 길을 헤맴','정체'],[H]:['LH 영구임대 대기 순번 안내받음(약 4~6개월)','진행']},{other:'약 달력 만들어 붙임'});
+
+  /* --- 점검 ① 치매 목표 변경 → 실행계획 재수립 --- */
+  const ck1=D('2026-04-14',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.02.17.~2026.04.14.)에서 자동 작성'});
+  ck1.rows.forEach(r=>{ r.exec='상담일지 기록 참고'; r.opinion='계획대로 진행 중'; });
+  Object.assign(ck1.rows[E],{exec:'기초생활수급 결정(생계·의료·주거급여), 4월부터 지급',opinion:'당사자: 월세 걱정이 줄었다'});
+  Object.assign(ck1.rows[H],{exec:'영구임대 신청 완료, 대기 순번 안내',opinion:'사례관리자: 대기 기간 주거급여로 월세 체납 해소'});
+  Object.assign(ck1.rows[M],{exec:'선별·정밀검사 동행, 경도인지장애(MCI) 진단',opinion:'당사자: 혼자 센터 가는 길이 헷갈린다. 사례관리자: 검사 단계에서 관리 단계로 목표 전환 필요',status:'변경',change:'치매안심센터 인지강화 프로그램 주 2회(송영 서비스 이용) 참여와 보건소 방문간호의 복약 확인으로 목표 변경',newShort:'인지강화 프로그램에 주 2회 참여하고 혈압약을 빠짐없이 먹는다'});
+  Object.assign(ck1.rows[F],{exec:'통합돌봄 도시락 주 5회, 보건소 방문건강관리 월 2회',opinion:'당사자: 따뜻한 밥이 와서 좋다'});
+  Object.assign(ck1,{result:'실행계획 재수립',comment:'치매 영역은 진단이 나와 "검사"에서 "관리"로 목표를 바꾼다. 나머지는 계획대로 유지.'});
+  c.check.push(ck1);
+  c.meeting.push(D('2026-04-16',{dt:'2026-04-16T15:00',place:'회의실',chair:'팀장',recorder:W,tname:NM,target:NM,tclass:'집중',agenda:'점검① — 치매 영역 실행계획 재수립',discuss:'경도인지장애 진단. 길을 헤매는 문제로 송영 서비스 필요.',next:'2차 개입계획 수립',sv:'"진단명보다 어르신이 오늘 할 수 있는 일을 먼저 보세요." 약 달력처럼 어르신 손에 쥐어지는 도구가 좋은 개입.'}));
+
+  /* --- 2차 개입계획 --- */
+  const p2=D('2026-04-20',{name:NM,birth:BD,worker:W,rows:changedRows(ck1),srcNote:'점검기록지(2026.04.14.) 결과 [실행계획 재수립] 반영'});
+  p2.rows.forEach((r,i)=>{ r.period='2026.04~2026.06 / 주1회'; r.role=r.role||roles[i]; });
+  c.plan.push(p2); mkConsent(p2,'2026-04-20');
+  [E,H,M,F]=[/경제/,/주거/,/치매|의료/,/식/].map(re=>fi(p2.rows,re));
+  counsel(p2,'2026-04-28','동행',{[M]:['치매안심센터 인지강화 프로그램 첫날 동행, 송영차량 이용 연습','진행']},{res:['치매안심센터']});
+  counsel(p2,'2026-05-19','가정방문',{[E]:['첫 생계급여 수령, 체납 월세 정리','달성'],[M]:['프로그램 4회 참여, 약 달력 체크 90%','진행'],[F]:['하루 두 끼 식사, 체중 1.5kg 증가','진행']},{other:'경로당 "같이 가 보자"는 이웃 최 할머니 제안'});
+  c.consult.push(D('2026-05-27',{name:NM,age:'80세',gender:'여',ftype:'독거노인',econ:'수입 약 105만원(생계·주거급여+기초연금) / 지출 약 60만원',period:'2026.02~',worker:W,needs:'1. 생계 안정(달성)\n2. 영구임대 입주\n3. 경도인지장애 관리\n4. 식사지원',plan:'수급·영구임대·치매안심센터·통합돌봄 도시락',assess:'생계는 안정. 영구임대 입주 시 주소지가 바뀌어 돌봄 자원 이관이 필요.',need:'이사 후에도 끊김 없는 돌봄',act:'동주민센터·치매안심센터·보건소와 사례 공유',opinion:'이사 시 관할 기관 이관 절차 자문 요청',discuss:'통합돌봄 이관 시점, 새 동네 자원 연결 방법',org:'본 기관',sign:W,_filled:1}));
+  counsel(p2,'2026-06-09','전화',{[H]:['LH에서 영구임대 공급 예정 통보, 8월 계약 예정','진행']},{other:'"햇볕 드는 집에서 살아 본다"며 기뻐하심'});
+
+  /* --- 점검 ② 경제 목표 달성 종결 → 실행계획 재수립 --- */
+  const ck2=D('2026-06-16',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.04.20.~2026.06.16.)에서 자동 작성'});
+  ck2.rows.forEach(r=>{ r.exec='상담일지 기록 참고'; r.opinion='유지'; });
+  Object.assign(ck2.rows[E],{exec:'생계·의료·주거급여 3개월 정상 지급, 체납 월세 완납',opinion:'당사자: 생활비 걱정이 없어졌다',status:'종결',change:'수급 결정 및 체납 해소로 목표 달성. 이후 정기 확인만 실시',after:'2'});
+  Object.assign(ck2.rows[M],{exec:'인지강화 프로그램 주 2회 참여, 복약률 90%',opinion:'사례관리자: 꾸준히 참여 중',status:'유지'});
+  Object.assign(ck2,{result:'실행계획 재수립',comment:'경제 영역은 목표 달성으로 종결하고, 남은 세 영역으로 계획을 다시 세운다.'});
+  c.check.push(ck2);
+
+  /* --- 3차 개입계획 --- */
+  const p3=D('2026-06-22',{name:NM,birth:BD,worker:W,rows:changedRows(ck2),srcNote:'점검기록지(2026.06.16.) 결과 [실행계획 재수립] 반영'});
+  p3.rows.forEach(r=>{ r.period='2026.06~2026.08 / 격주'; });
+  c.plan.push(p3); mkConsent(p3,'2026-06-22');
+  [H,M,F]=[/주거/,/치매|의료/,/식/].map(re=>fi(p3.rows,re));
+  counsel(p3,'2026-07-14','가정방문',{[H]:['영구임대 동·호수 확정, 입주 준비물 목록 함께 작성','진행'],[M]:['프로그램 지속, 재검 예약','진행']},{res:['LH(주택관리공단)']});
+  counsel(p3,'2026-08-11','동행',{[H]:['LH 임대차계약 동행, 보증금은 주거급여·긴급주거지원으로 마련','달성']},{res:['LH(주택관리공단)','동주민센터']});
+  ecoAdd('2026-08-11','영구임대 계약',[{name:'LH(주택관리공단)',kind:'formal',type:'공공기관',strength:'강함',dir:'자원→당사자'}],n=>n.name==='치매안심센터'?{...n,strength:'강함'}:n);
+
+  /* --- 점검 ③ 주거 목표 변경 → 실행계획 재수립 --- */
+  const ck3=D('2026-08-18',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.06.22.~2026.08.18.)에서 자동 작성'});
+  ck3.rows.forEach(r=>{ r.exec='상담일지 기록 참고'; r.opinion='유지'; });
+  Object.assign(ck3.rows[H],{exec:'영구임대 계약 완료(9월 입주)',opinion:'사례관리자: 신청 목표는 달성, 이제 이사와 새 동네 적응이 과제',status:'변경',change:'이사 지원(짐 정리·이사 차량) 후 새 주소지 동주민센터·보건소로 통합돌봄 이관, 새 동네 경로당 연결',newShort:'9월에 영구임대로 이사하고 새 동네에서 돌봄이 끊기지 않게 이어 받는다'});
+  Object.assign(ck3.rows[M],{exec:'인지강화 프로그램 20회 참여, 재검 결과 경도인지장애 유지(악화 없음)',opinion:'당사자: 친구가 생겨 재밌다'});
+  Object.assign(ck3.rows[F],{exec:'도시락 주 5회, 체중 3kg 증가, 혈압 135/85',opinion:'보건소: 영양 상태 "중"으로 개선'});
+  Object.assign(ck3,{result:'실행계획 재수립',comment:'주거는 "신청"에서 "이사·적응"으로 목표를 바꾼다.'});
+  c.check.push(ck3);
+
+  /* --- 4차 개입계획 --- */
+  const p4=D('2026-08-24',{name:NM,birth:BD,worker:W,rows:changedRows(ck3),srcNote:'점검기록지(2026.08.18.) 결과 [실행계획 재수립] 반영'});
+  p4.rows.forEach(r=>{ r.period='2026.08~2026.11 / 격주'; });
+  c.plan.push(p4); mkConsent(p4,'2026-08-24');
+  [H,M,F]=[/주거/,/치매|의료/,/식/].map(re=>fi(p4.rows,re));
+  counsel(p4,'2026-09-08','가정방문',{[H]:['영구임대 아파트로 이사. 이웃 최 할머니와 딸이 함께 도움','달성'],[F]:['새 주소지로 도시락 배달 이관 확인','진행']},{other:'창가에 화분을 두고 "볕이 이렇게 좋은 줄 몰랐다"고 하심'});
+  counsel(p4,'2026-09-29','동행',{[H]:['새 동네 경로당 첫 방문, 회원 등록','진행'],[M]:['새 주소지 치매안심센터 프로그램 이어서 참여','진행']},{res:['경로당','치매안심센터']});
+  ecoAdd('2026-09-29','이사 후 새 동네',[{name:'경로당',kind:'informal',type:'자조모임',strength:'강함',dir:'상호'}],n=>n.name==='○○의원'?{...n,strength:'보통',note:'혈압 정기 진료'}:n.name==='딸 박정미'?{...n,strength:'강함'}:n);
+
+  /* --- 점검 ④ 모두 유지 --- */
+  const ck4=D('2026-10-20',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.08.24.~2026.10.20.)에서 자동 작성'});
+  Object.assign(ck4.rows[H],{exec:'영구임대 입주 6주, 통합돌봄 이관 완료, 경로당 주 3회',opinion:'당사자: 집에 오는 길이 즐겁다',status:'유지'});
+  Object.assign(ck4.rows[M],{exec:'인지강화 프로그램 주 2회 지속, 복약률 95%',opinion:'사례관리자: 안정적',status:'유지'});
+  Object.assign(ck4.rows[F],{exec:'도시락 주 5회 + 경로당 점심, 하루 세 끼',opinion:'당사자: 살이 붙었다',status:'유지'});
+  Object.assign(ck4,{result:'유지',comment:'모든 영역이 계획대로 진행되어 계획을 유지한다. 다음 달 평가에서 종결 여부를 논의한다.'});
+  c.check.push(ck4);
+  counsel(p4,'2026-11-10','가정방문',{[H]:['새 집 적응 완료','달성'],[M]:['치매안심센터 사례관리로 장기 관리 체계 마련','달성'],[F]:['통합돌봄 식사지원 지속 확정','달성']},{other:'종결 이야기를 꺼내자 "이제 혼자가 아니니 괜찮다"고 하심'});
+
+  /* --- 평가 → 종결 --- */
+  const ev=D('2026-11-24',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.08.24.~2026.11.24.)에서 자동 작성'});
+  ev.rows.forEach(r=>Object.assign(r,{exec:'계획대로 수행',opinion:'목표 달성',status:'종결',change:'목표 달성'}));
+  Object.assign(ev.rows[H],{exec:'LH 영구임대 입주, 새 동네 경로당·통합돌봄 연결',opinion:'당사자: 볕 드는 집에서 사는 게 꿈 같다',before:'9',after:'1',achieve:'10',change:'안전한 주거 확보로 목표 달성'});
+  Object.assign(ev.rows[M],{exec:'경도인지장애 진단 후 인지강화 프로그램 40회, 복약률 95%, 재검 악화 없음',opinion:'당사자: 친구들과 공부하는 게 재밌다',before:'8',after:'3',achieve:'8',change:'치매안심센터 장기 관리로 이관하며 목표 달성'});
+  Object.assign(ev.rows[F],{exec:'통합돌봄 도시락 주 5회, 체중 4kg 증가, 영양 상태 하→중',opinion:'당사자: 하루 세 끼 먹는다',before:'8',after:'2',achieve:'9',change:'규칙적 식사로 목표 달성'});
+  Object.assign(ev,{result:'종결',resultEtc:'목표 달성',comment:'10개월 동안 점검 4회를 거치며 생계(수급)·주거(영구임대)·치매 관리·식사지원(통합돌봄)을 모두 연결함. 당사자와 합의하여 종결하고, 지역 통합돌봄 체계로 이어 간다.'});
+  c.eval.push(ev);
+  c.meeting.push(D('2026-11-26',{dt:'2026-11-26T15:00',place:'회의실',chair:'팀장',recorder:W,tname:NM,target:NM,tclass:'집중',agenda:'평가 결과 — 종결 심의',discuss:'전 영역 목표 달성. 치매안심센터·동주민센터 통합돌봄으로 장기 관리 이관.',next:'종결 및 3개월 사후관리',sv:'"좋은 종결은 끝이 아니라, 어르신 곁에 남는 사람이 우리에서 동네로 바뀌는 것입니다."'}));
+  const cl=D('2026-12-01',{name:NM,birth:BD,worker:W,types:['목표달성(클라이언트·사례관리자 합의)'],after:'3개월간 월 1회 전화 모니터링, 통합돌봄 담당자와 분기별 정보 공유',refer:'치매안심센터(장기 사례관리), 동주민센터 통합돌봄'});
+  c.close.push(cl);
+  const _r=window.rerender; CUR={c,type:'close',doc:cl}; window.rerender=()=>{}; try{ closeFill(); }finally{ window.rerender=_r; }
+  save(); go('#/c/'+id); toast('예시 사례(김말이)가 등록되었습니다 — 점검 4회, 종결까지');
 }
 function sigDemo(){ const cv=document.createElement('canvas'); cv.width=360; cv.height=120; const g=cv.getContext('2d'); g.strokeStyle='#1c2033'; g.lineWidth=3; g.lineCap='round'; g.beginPath(); g.moveTo(30,80); g.bezierCurveTo(60,10,90,110,120,50); g.bezierCurveTo(150,0,170,100,210,60); g.bezierCurveTo(240,30,270,90,330,40); g.stroke(); return cv.toDataURL(); }
 
