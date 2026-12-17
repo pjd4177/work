@@ -180,7 +180,8 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .dview table{border-collapse:collapse;width:100%;margin:0 0 8px} .dview th,.dview td{border:1px solid #d6e8f4;padding:6px 8px;vertical-align:middle;text-align:left;font-size:12.5px;overflow-wrap:anywhere}
 .dview table.ft th{background:#f2f9fe;color:#1e5a80;font-weight:700;font-size:12px}
 .dview td.rch{background:#e0f2fe;color:#0c4a6e;font-weight:700;border-left:3px solid #0ea5e9}
-.dview table.xg th{background:#e0f2fe;color:#0c4a6e;text-align:center} .dview table.xg td{text-align:center}
+.dview table.xg th{background:#e0f2fe;color:#0c4a6e;text-align:center} .dview table.xg td{text-align:center} .dview table.xg td.l{text-align:left} .dview table.fam{font-size:12px}
+table.xg td.l{text-align:left} table.fam td,table.fam th{padding:5pt 4pt;font-size:9pt}
 .dview .ck{white-space:nowrap;color:#6b8aa3} .dview .ck.on{color:#0369a1;font-weight:700} .dview .cks{line-height:1.9}
 .dview svg,.dview img{max-width:100%;height:auto} .dview .dircard{border:1px solid #d6e8f4;border-radius:10px;padding:0 0 4px;margin:8px 0;overflow:hidden}
 .dview .dircard .dh{background:#e0f2fe;color:#0c4a6e;font-weight:700;padding:6px 10px;border-left:3px solid #0ea5e9;margin-bottom:6px}
@@ -381,6 +382,7 @@ async function refreshUsage(){
   if(b){ b.style.width=Math.max(pct,1)+'%'; b.className=pct>=90?'bad':pct>=70?'warn':''; }
   const s=document.getElementById('store'); if(s) s.title=exact?'Supabase 데이터베이스 전체 사용량 기준 (무료 500MB)':'기록 데이터 크기 기준 (무료 500MB)';
 }
+function fixRels(){ (DB.clients||[]).forEach(c=>(c.assess||[]).forEach(a=>(a.family||[]).forEach(r=>{ if(r.rel&&!REL[r.rel]) r.rel=guessRel(r.rel); }))); }
 async function startApp(){
   setSync('불러오는 중…');
   try{
@@ -394,7 +396,7 @@ async function startApp(){
   }catch(e){ console.error(e); USER=null; { const loc=localDB(); if(loc&&loc.clients) DB=loc; } setSync('⚠ 저장소 연결 안 됨 – 이 기기에만 저장',true);
     const m=String((e&&(e.code||''))+' '+(e&&e.message||e)); const why=/PGRST205|42P01|does not exist|schema cache/i.test(m)?'Supabase에 app_shared 표가 아직 없습니다. SQL을 실행해 주세요.':/42501|permission|denied|401|403|JWT|Invalid API key/i.test(m)?'Supabase 권한이 없습니다. SQL의 권한(grant·정책) 부분을 실행해 주세요.':/Failed to fetch|NetworkError|network/i.test(m)?'인터넷 연결 또는 Supabase 주소를 확인해 주세요.':'Supabase 오류';
     const sy=document.getElementById('sync'); if(sy){ sy.title=m; sy.style.cursor='pointer'; sy.onclick=()=>showErr(); } window.showErr=()=>modal(`<h2>⚠ 저장소(Supabase) 연결 안 됨</h2><p class="sub">${esc(why)}</p><div class="note warn">지금 입력하는 내용은 저장되지 않습니다.</div><p class="hint" style="word-break:break-all">오류 내용: ${esc(m)}</p><div class="btns" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">닫기</button><button class="btn pri" onclick="location.reload()">새로고침</button></div>`); setTimeout(()=>modal(`<h2>⚠ 저장소(Supabase) 연결 안 됨</h2><p class="sub">${esc(why)}</p><div class="note warn">지금 입력하는 내용은 저장되지 않습니다.</div><p class="hint" style="word-break:break-all">오류 내용: ${esc(m)}</p><div class="btns" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">닫기</button><button class="btn pri" onclick="location.reload()">새로고침</button></div>`),300); const loc=localDB(); if(loc) DB=loc; }
-  READY=true; refreshUsage(); route(); setTimeout(()=>auditAll(false),600);
+  READY=true; try{fixRels();}catch(e){} refreshUsage(); route(); setTimeout(()=>auditAll(false),600);
 }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&DIRTY){ clearTimeout(SAVE_T); pushDB(); } });
 window.addEventListener('beforeunload',e=>{ if(DIRTY){ e.preventDefault(); e.returnValue=''; } });
@@ -872,6 +874,14 @@ function staticize(src,opts={}){
   clone.querySelectorAll('.tbl').forEach(t=>{ const heads=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim()); const trs=[...t.querySelectorAll('tbody tr')];
     const cells=trs.map(tr=>[...tr.children].map(td=>td.innerHTML.trim()).slice(0,heads.length));
     const maxLen=Math.max(0,...trs.flatMap(tr=>[...tr.children].map(td=>td.textContent.trim().length)));
+    const isFam=heads.includes('관계')&&heads.includes('성명')&&heads.some(h=>/생년월일/.test(h));
+    if(isFam){ const W={'관계':10,'성명':10,'성별':6,'생년월일':12,'직업':15,'장애/질병':15,'동거여부':9,'생존':7,'비고':16};
+      const ws=heads.map(h=>W[h]||10), tot=ws.reduce((a,b)=>a+b,0);
+      const rows=cells.filter(r=>r.some(x=>x.replace(/<[^>]+>/g,'').trim()));
+      const tb=D.createElement('table'); tb.className='xg fam';
+      tb.innerHTML='<colgroup>'+ws.map(w=>`<col style="width:${(w*100/tot).toFixed(1)}%">`).join('')+'</colgroup><tr>'+heads.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'
+        +rows.map(r=>'<tr>'+heads.map((h,j)=>`<td${/직업|장애|비고/.test(h)?' class="l"':''}>${r[j]||''}</td>`).join('')+'</tr>').join('');
+      t.replaceWith(tb); return; }
     if(heads.length>=6||maxLen>45){
       const wrap=D.createElement('div');
       cells.forEach((r,i)=>{ const txt=r.map(x=>x.replace(/<[^>]+>/g,'').trim()); if(!txt.some(Boolean)) return;
@@ -949,6 +959,7 @@ table.rc{margin-bottom:10pt}
 td.rch{background:#e0f2fe!important;color:#0c4a6e;font-weight:bold;font-size:9.5pt;border-left:3pt solid #0ea5e9}
 table.xg th{background:#e0f2fe;color:#0c4a6e;font-weight:bold;text-align:center;font-size:9pt}
 table.xg td{text-align:center}
+table.xg td.l{text-align:left} table.fam td,table.fam th{padding:5pt 4pt;font-size:9pt}
 .cks{line-height:1.9}
 .ck{white-space:nowrap;color:#5d7486}
 .ck.on{color:#0369a1;font-weight:bold}
@@ -2131,7 +2142,7 @@ function loadDemoKim(){
   const MED='의료문제(질병, 장애, 건강 등)', FOOD='식생활(음식)';
   ['동주민센터|공식|행정복지센터|경제문제|기초생활수급(생계·의료·주거급여) 신청, 통합돌봄 창구','LH(주택관리공단)|공식|공공기관|주거문제|영구임대아파트 공급·입주 관리','치매안심센터|공식|의료기관|'+MED+'|치매 선별·정밀검사, 치매쉼터, 치매치료관리비','보건소|공식|의료기관|'+FOOD+'|방문건강관리, 영양·식사 지원(통합돌봄)','통합돌봄 식사지원(도시락)|공식|복지기관|'+FOOD+'|주 5회 도시락 배달, 안부 확인','경로당|비공식|자조모임|대인관계|여가·관계망'].forEach(s=>{ const [name,kind,type,field,service]=s.split('|'); if(!DB.resources.some(r=>r.name===name)) DB.resources.push({id:uid(),name,kind,type,field,service}); });
 
-  const fam=[{rel:'본인',name:NM,sex:'여',birth:BD,cohab:'동거',job:'무직(전 식당 주방보조)',dis:'고혈압, 치매 의심'},{rel:'배우자',name:'박덕수',sex:'남',birth:'1943-02-10',alive:'사망',cohab:'비동거'},{rel:'아들',name:'박정호',sex:'남',birth:'1972-08-03',cohab:'비동거',job:'일용직'},{rel:'딸',name:'박정미',sex:'여',birth:'1976-11-21',cohab:'비동거',job:'주부(부산 거주)'},{rel:'부',name:'김순만',birth:'1920-01-01',alive:'사망',cohab:'비동거'},{rel:'모',name:'이복례',birth:'1924-03-03',alive:'사망',cohab:'비동거'},{rel:'자매',name:'김순이',sex:'여',birth:'1942-07-07',cohab:'비동거'}];
+  const fam=[{rel:'본인',name:NM,sex:'여',birth:BD,cohab:'동거',job:'무직(전 식당 주방보조)',dis:'고혈압, 치매 의심'},{rel:'배우자',name:'박덕수',sex:'남',birth:'1943-02-10',alive:'사망',cohab:'비동거'},{rel:'아들',name:'박정호',sex:'남',birth:'1972-08-03',cohab:'비동거',job:'일용직'},{rel:'딸',name:'박정미',sex:'여',birth:'1976-11-21',cohab:'비동거',job:'주부(부산 거주)'},{rel:'부',name:'김순만',birth:'1920-01-01',alive:'사망',cohab:'비동거'},{rel:'모',name:'이복례',birth:'1924-03-03',alive:'사망',cohab:'비동거'},{rel:'자매(여)',name:'김순이',sex:'여',birth:'1942-07-07',cohab:'비동거'}];
 
   /* --- 사정기록지 --- */
   const a=D('2025-07-14',{dt:'2025-07-14T14:00',kind:'신규',worker:W,route:'사례관리자 직접 발굴',routeEtc:'길거리 아웃리치',name:NM,birth:BD,gender:'여',addr:ADDR,phone:PH,religion:'기독교',edu:'초등학교',eduSt:'중퇴',job:'무직',target:'노인',
