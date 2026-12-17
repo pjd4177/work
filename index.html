@@ -263,6 +263,20 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
 }
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.store{display:flex;flex-direction:column;gap:3px;min-width:170px;font-size:11.5px;color:var(--ink2);line-height:1.2}
+.store .sbar{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.store .sbar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+.store .sbar i.warn{background:#f5a524} .store .sbar i.bad{background:#f0567a}
+.sync{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.sync.err{color:#f0567a;font-weight:700}
+#login{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg)}
+#login .box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 32px;width:min(360px,92vw);box-shadow:0 20px 50px rgba(30,30,80,.08)}
+#login input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:10px}
+#login .msg{min-height:18px;font-size:12.5px;color:#f0567a;margin-bottom:6px}
+@media print{.store,.sync{display:none}}
+</style>
 </head>
 <body>
 <header class="top noprint">
@@ -275,18 +289,107 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
   <button class="btn ghost sm" onclick="loadDemo()" title="홍길동 사례로 접수부터 종결까지 전체 과정을 채웁니다">👀 예시 데이터 넣기</button>
   <button class="btn ghost sm" onclick="openResources()">📚 자원목록</button>
   <button class="btn ghost sm" onclick="backupMenu()">💾 백업/복원</button>
+  <div class="store" id="store" title="Supabase 무료 저장공간 500MB 기준"><span id="storeTxt">저장공간 확인 중…</span><div class="sbar"><i id="storeBar" style="width:0"></i></div></div>
+  <span class="sync" id="sync"></span>
+  <button class="btn ghost sm" onclick="logout()">로그아웃</button>
 </header>
+<div id="login" style="display:none"><div class="box">
+  <div class="logo" style="font-size:26px;margin-bottom:4px"><span class="J">J</span>ust <span class="D">D</span>o it</div>
+  <p style="margin:0 0 18px;color:var(--ink2);font-size:13.5px">사회복지의 꽃은 사례관리 · 로그인 후 사용하세요</p>
+  <form onsubmit="event.preventDefault();doLogin()">
+    <input id="lgEmail" type="email" placeholder="이메일" autocomplete="username" required>
+    <input id="lgPw" type="password" placeholder="비밀번호" autocomplete="current-password" required>
+    <div class="msg" id="lgMsg"></div>
+    <button class="btn pri" style="width:100%" id="lgBtn">로그인</button>
+  </form>
+</div></div>
 <main class="wrap" id="app"></main>
 <script>
 /* ================= Just Do it · core ================= */
 const LS = 'jdi.v1';
-let DB = loadDB();
-function loadDB(){
-  try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && d.clients) return Object.assign({resources:[],draft:null},d); }catch(e){}
-  return {clients:[], resources:[], draft:null};
+/* ---- Supabase 저장 ---- */
+const SB_URL='https://rethjqwebqrbniakpqxi.supabase.co';
+const SB_KEY='sb_publishable_dKXdrO1kF_WyKKDRNQfDPw_rIn71E5k';
+const SB_LIMIT=500*1024*1024; // 무료 요금제 DB 500MB
+const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+let USER=null, REMOTE_AT=null, SAVE_T=null, SAVING=false, DIRTY=false;
+let DB = {clients:[], resources:[], draft:null};
+function localDB(){ try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && d.clients) return Object.assign({resources:[],draft:null},d); }catch(e){} return null; }
+function setSync(t,err){ const e=document.getElementById('sync'); if(e){ e.textContent=t; e.classList.toggle('err',!!err); } }
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify(DB)); }catch(e){}
+  DIRTY=true; setSync('저장 대기…'); clearTimeout(SAVE_T); SAVE_T=setTimeout(pushDB,800);
 }
-let SAVE_WARNED=false;
-function save(){ try{ localStorage.setItem(LS, JSON.stringify(DB)); }catch(e){ if(!SAVE_WARNED){ SAVE_WARNED=true; toast('이 환경에서는 브라우저 자동저장이 되지 않습니다. [백업/복원]으로 파일 저장하세요.'); } } }
+async function pushDB(force){
+  if(!USER||!sb) return; if(SAVING){ clearTimeout(SAVE_T); SAVE_T=setTimeout(pushDB,500); return; }
+  SAVING=true; setSync('저장 중…');
+  try{
+    if(!force){
+      const {data:cur,error:e1}=await sb.from('app_data').select('updated_at').eq('user_id',USER.id).maybeSingle();
+      if(e1) throw e1;
+      if(cur && REMOTE_AT && cur.updated_at!==REMOTE_AT){
+        SAVING=false;
+        if(confirm('다른 PC(또는 다른 창)에서 더 최근에 저장한 기록이 있습니다.\n\n[확인] 이 화면의 내용으로 덮어쓰기\n[취소] 최근 기록 불러오기(이 화면에서 방금 고친 내용은 사라짐)')) return pushDB(true);
+        await pullDB(); route(); toast('최근 기록을 불러왔습니다'); return;
+      }
+    }
+    const at=new Date().toISOString();
+    const {error}=await sb.from('app_data').upsert({user_id:USER.id,data:DB,updated_at:at});
+    if(error) throw error;
+    REMOTE_AT=at; DIRTY=false;
+    const t=new Date(); setSync('☁ 저장됨 '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'));
+    refreshUsage();
+  }catch(e){ console.error(e); setSync('⚠ 저장 실패 – 인터넷 확인',true); clearTimeout(SAVE_T); SAVE_T=setTimeout(pushDB,15000); }
+  SAVING=false;
+}
+async function pullDB(){
+  const {data,error}=await sb.from('app_data').select('data,updated_at').eq('user_id',USER.id).maybeSingle();
+  if(error) throw error;
+  if(data){ DB=Object.assign({clients:[],resources:[],draft:null},data.data||{}); REMOTE_AT=data.updated_at; return true; }
+  return false;
+}
+function fmtMB(b){ return b>=1024*1024? (b/1024/1024).toFixed(1)+'MB' : Math.max(1,Math.round(b/1024))+'KB'; }
+async function refreshUsage(){
+  let used=null;
+  try{ const {data,error}=await sb.rpc('db_size'); if(!error&&data!=null) used=Number(data); }catch(e){}
+  const exact=used!=null; if(!exact) used=new Blob([JSON.stringify(DB)]).size;
+  const pct=Math.min(100,used/SB_LIMIT*100), left=Math.max(0,SB_LIMIT-used);
+  const t=document.getElementById('storeTxt'), b=document.getElementById('storeBar');
+  if(t) t.textContent=`저장공간 남음 ${fmtMB(left)} / 500MB (${pct<0.1?'0.1% 미만':pct.toFixed(1)+'%'} 사용)`;
+  if(b){ b.style.width=Math.max(pct,1)+'%'; b.className=pct>=90?'bad':pct>=70?'warn':''; }
+  const s=document.getElementById('store'); if(s) s.title=exact?'Supabase 데이터베이스 전체 사용량 기준 (무료 500MB)':'기록 데이터 크기 기준 (무료 500MB)';
+}
+async function startApp(){
+  document.getElementById('login').style.display='none';
+  setSync('불러오는 중…');
+  try{
+    const has=await pullDB();
+    const loc=localDB();
+    if(!has){
+      if(loc && loc.clients.length && confirm(`이 브라우저에 저장된 기록(이용자 ${loc.clients.length}명)이 있습니다.\nSupabase로 옮길까요?`)) DB=loc;
+      await pushDB(true);
+    }
+    setSync('☁ 연결됨');
+  }catch(e){ console.error(e); setSync('⚠ 불러오기 실패',true); toast('Supabase에서 기록을 불러오지 못했습니다. 인터넷 연결을 확인하세요.'); const loc=localDB(); if(loc) DB=loc; }
+  refreshUsage(); route();
+}
+function showLogin(msg){ document.getElementById('login').style.display='grid'; document.getElementById('lgMsg').textContent=msg||''; setTimeout(()=>document.getElementById('lgEmail').focus(),50); }
+async function doLogin(){
+  const btn=document.getElementById('lgBtn'); btn.disabled=true; btn.textContent='로그인 중…';
+  const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('lgEmail').value.trim(),password:document.getElementById('lgPw').value});
+  btn.disabled=false; btn.textContent='로그인';
+  if(error){ document.getElementById('lgMsg').textContent='이메일 또는 비밀번호가 맞지 않습니다'; return; }
+  document.getElementById('lgPw').value=''; USER=data.user; startApp();
+}
+async function logout(){
+  if(DIRTY){ clearTimeout(SAVE_T); await pushDB(); }
+  if(DIRTY && !confirm('아직 저장되지 않은 내용이 있습니다. 그래도 로그아웃할까요?')) return;
+  await sb.auth.signOut(); USER=null; DB={clients:[],resources:[],draft:null};
+  try{ localStorage.removeItem(LS); }catch(e){}
+  document.getElementById('app').innerHTML=''; showLogin();
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&DIRTY){ clearTimeout(SAVE_T); pushDB(); } });
+window.addEventListener('beforeunload',e=>{ if(DIRTY){ e.preventDefault(); e.returnValue=''; } });
 const uid = () => Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-5);
 function today(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
 function nowLocal(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); }
@@ -368,7 +471,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
 /* ---------- router ---------- */
 let RENDER = ()=>{};
 function rerender(){ const y=scrollY; RENDER(); scrollTo(0,y); }
-window.addEventListener('hashchange',()=>{ route(); scrollTo(0,0); });
+window.addEventListener('hashchange',()=>{ if(!USER) return; route(); scrollTo(0,0); });
 function route(){
   const p=(location.hash.slice(1)||'/').split('/').filter(Boolean);
   closeModal();
@@ -379,7 +482,11 @@ function route(){
   go('#/');
 }
 function crumb(html){ document.getElementById('crumb').innerHTML=html; }
-function boot(){ route(); }
+async function boot(){
+  if(!sb){ document.getElementById('app').innerHTML='<div class="card pad" style="margin:40px auto;max-width:520px">인터넷에 연결되어 있지 않아 저장소(Supabase)를 불러오지 못했습니다. 연결 후 새로고침하세요.</div>'; return; }
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){ USER=session.user; startApp(); } else showLogin();
+}
 
 /* ================= HOME ================= */
 const STAGES=[
@@ -686,7 +793,7 @@ function sigPad(o,key,label){
   const id='sg'+(++NC);
   setTimeout(()=>initSig(id,o,key),0);
   return `<div class="f"><label>${label}</label>
-    ${o[key]?`<img class="sigimg" src="${o[key]}" alt="서명"><div class="btns noprint" style="margin-top:6px"><button class="btn sm" onclick="downloadImg('${key}')">⬇ 서명 이미지 저장</button><button class="btn sm ghost danger" onclick="CUR.doc['${key}']='';save();rerender()">다시 서명</button></div>`
+    ${o[key]?`<img class="sigimg" src="${o[key]}" alt="서명"><div class="btns noprint" style="margin-top:6px"><button class="btn sm ghost danger" onclick="CUR.doc['${key}']='';save();rerender()">다시 서명</button></div>`
     :`<canvas class="sig noprint" id="${id}"></canvas><div class="btns noprint" style="margin-top:6px"><button class="btn sm ghost" onclick="clearSig('${id}')">지우기</button><button class="btn sm teal" onclick="commitSig('${id}','${key}')">✓ 서명 확정</button></div>`}</div>`;
 }
 function initSig(id){
@@ -700,11 +807,10 @@ function initSig(id){
 }
 function clearSig(id){ const cv=document.getElementById(id); cv.getContext('2d').clearRect(0,0,cv.width,cv.height); cv._dirty=false; }
 function commitSig(id,key){ const cv=document.getElementById(id); if(!cv._dirty){ toast('서명을 해 주세요'); return; } CUR.doc[key]=cv.toDataURL('image/png'); CUR.doc[key+'At']=nowLocal(); save(); toast('서명이 저장되었습니다'); rerender(); }
-function downloadImg(key){ const d=CUR.doc[key]; const a=document.createElement('a'); a.href=d; a.download=`${CUR.c.intake.name}_서명_${key}_${today()}.png`; a.click(); }
 
 /* ================= backup ================= */
 function backupMenu(){
-  modal(`<h2>백업 / 복원</h2><p class="sub">모든 기록은 이 브라우저에만 저장됩니다. 정기적으로 백업 파일을 내려받아 보관하세요.</p>
+  modal(`<h2>백업 / 복원</h2><p class="sub">모든 기록은 Supabase(클라우드)에 자동 저장됩니다. 만일을 위해 가끔 백업 파일도 내려받아 보관하세요.</p>
   <div class="btns"><button class="btn pri" onclick="doBackup()">⬇ 전체 백업 파일 저장(.json)</button><label class="btn">⬆ 백업 파일 불러오기<input type="file" accept=".json" hidden onchange="doRestore(this.files[0])"></label></div>
   <div class="note warn" style="margin-top:16px">불러오기를 하면 현재 기록이 백업 파일 내용으로 바뀝니다.</div>`);
 }
