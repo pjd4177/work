@@ -299,48 +299,44 @@ function makeLevel(i){
   const B=(x,y)=>L.blocks.push({x,y,w:40,h:40,used:false,bump:0});
   const E=(x,a,b)=>L.enemies.push({x,y:GROUND,vx:-60,a,b,alive:true,w:38,h:36});
   const sign=(x,text)=>L.signs.push({x,y:GROUND,text});
-  if(i===0){ L.theme='morning'; L.name='1. 아침 골목길'; L.proc=0;
-    G(0,1300); G(1420,900); G(2440,1700); L.end=3900;
-    sign(140,'시장 골목 →'); L.trees.push(420,1700,2700);
-    row(300,380,5); arc(1250,360,6); F(700,320,160); row(720,280,4); B(980,290); B(1020,290);
-    E(900,800,1250); E(1800,1500,2200); F(2050,330,200,'log'); arc(2070,290,5); B(2600,300); E(2900,2600,3200); arc(3100,380,6,40,70);
-    L.props.push({type:'bench',x:3650,y:GROUND}); L.npc={x:3640,y:GROUND-46,mood:'sad'};
-    L.triggers.push({x:3560,id:'meet',end:1}); }
+  if(i===0){ L.theme='morning'; L.name='1. 아침 골목길'; L.proc=0;  // 짧게: 약 20초
+    G(0,2000); L.end=1900;
+    sign(140,'시장 골목 →'); L.trees.push(480);
+    row(280,380,4); B(560,300); E(800,700,1000); arc(900,370,5);
+    L.props.push({type:'bench',x:1650,y:GROUND}); L.npc={x:1640,y:GROUND-46,mood:'sad'};
+    L.triggers.push({x:1560,id:'meet',end:1}); }
   if(i===1){ L.theme='day'; L.name='2. 복지관 가는 길'; L.proc=1;
-    G(0,900); G(1040,600); G(1780,500); G(2400,1900); L.end=4000;
-    sign(150,'복지관 →'); L.trees.push(600,2000,2650);
-    arc(400,370,6); F(880,320,120,'log'); F(1660,300,110,'log'); row(1670,260,3); B(1200,300); B(1240,300); B(1280,300);
-    E(600,300,880); E(1300,1060,1620); E(2600,2420,3000); arc(2800,360,7,38,80); F(3050,330,160); row(3070,290,4);
-    L.buildings=[{x:3450,y:GROUND,w:340,h:300,col:'#ffe3ef',roof:'#ff8ab3',label:'우리동네 복지관',icon:'🌟',glow:1,stripes:1,doorCol:'#fff3b0'}];
-    L.triggers.push({x:3600,id:'office',door:1,end:1}); }
+    G(0,800); G(900,1300); L.end=2100;
+    sign(150,'복지관 →'); L.trees.push(500);
+    arc(300,370,5); F(760,320,130,'log'); row(775,280,3); B(1100,300); E(1250,1000,1350);
+    L.buildings=[{x:1580,y:GROUND,w:340,h:300,col:'#ffe3ef',roof:'#ff8ab3',label:'우리동네 복지관',icon:'🌟',glow:1,stripes:1,doorCol:'#fff3b0'}];
+    L.triggers.push({x:1730,id:'office',door:1,end:1}); }
   if(i===2){ L.theme='after'; L.name='3. 어르신 댁 가는 길'; L.proc=3;
-    G(0,1100); G(1240,500); G(1880,2200); L.end=3900;
-    sign(140,'김말이 어르신 댁 →'); L.trees.push(520,2100,2900);
-    arc(300,370,5); F(1080,310,170,'log'); row(1100,270,5); F(1760,300,120); B(2200,300); B(2240,300);
-    E(700,400,1050); E(1500,1260,1720); E(2400,1900,2800); E(3000,2800,3300); arc(2600,360,7,36,70);
-    L.props.push({type:'semi',x:3500,y:GROUND});
-    L.triggers.push({x:3640,id:'home',door:1,end:1}); }
+    G(0,2100); L.end=2000;
+    sign(140,'김말이 어르신 댁 →'); L.trees.push(560);
+    arc(300,370,5); F(700,320,150,'log'); row(715,280,4); E(1100,950,1300); B(1150,300);
+    L.props.push({type:'semi',x:1600,y:GROUND});
+    L.triggers.push({x:1740,id:'home',door:1,end:1}); }
   if(i===3){ L.theme='bright'; L.name='4. 자원 연계 거리'; L.proc=4;
-    G(0,5400); L.end=5300;
-    sign(140,'자원 연계 출발! →');
-    L.buildings=[{x:380,y:GROUND,w:280,h:250,col:'#e3f1ff',roof:'#5f9bff',label:'동주민센터',icon:'🏛'},{x:1180,y:GROUND,w:300,h:290,col:'#e6fff0',roof:'#2fbf74',label:'LH(주택관리공단)',icon:'🏢'},{x:2000,y:GROUND,w:290,h:260,col:'#f3e8ff',roof:'#9a6bff',label:'치매안심센터',icon:'🧠'},{x:2800,y:GROUND,w:280,h:250,col:'#fff1e0',roof:'#ff9a4d',label:'보건소',icon:'🏥'}];
-    L.follow=1; L.triggers.push({x:520,id:'res1',bi:0},{x:1330,id:'res2',bi:1},{x:2145,id:'res3',bi:2},{x:2940,id:'res4',bi:3});
-    arc(760,370,6); F(900,320,140,'log'); B(1650,300); B(1690,300); arc(2420,360,6); F(2550,320,160); row(2570,280,4); arc(3200,370,6);
-    E(950,700,1100); E(1750,1550,1950); E(2500,2350,2750);
-    sign(3500,'⚠ 먹구름 주의');
-    L.boss={x:4400,y:GROUND,vx:-110,a:3800,b:5000,hp:4,alive:false,w:100,h:90,big:1,cleared:[0,0,0,0],hurt:0,jumpT:2,vy:0,yy:0};
-    L.triggers.push({x:3700,id:'bossStart'}); }
+    G(0,3300); L.end=3200;
+    sign(110,'자원 연계 출발! →');
+    L.buildings=[{x:260,y:GROUND,w:260,h:240,col:'#e3f1ff',roof:'#5f9bff',label:'동주민센터',icon:'🏛'},{x:700,y:GROUND,w:280,h:280,col:'#e6fff0',roof:'#2fbf74',label:'LH(주택관리공단)',icon:'🏢'},{x:1160,y:GROUND,w:270,h:250,col:'#f3e8ff',roof:'#9a6bff',label:'치매안심센터',icon:'🧠'},{x:1610,y:GROUND,w:260,h:240,col:'#fff1e0',roof:'#ff9a4d',label:'보건소',icon:'🏥'}];
+    L.follow=1; L.triggers.push({x:390,id:'res1',bi:0},{x:840,id:'res2',bi:1},{x:1295,id:'res3',bi:2},{x:1740,id:'res4',bi:3});
+    arc(560,370,4); arc(1000,370,4); arc(1450,370,4); E(1980,1920,2120);
+    sign(2050,'⚠ 먹구름 주의');
+    L.boss={x:2700,y:GROUND,vx:-100,a:2350,b:3050,hp:4,alive:false,w:100,h:90,big:1,cleared:[0,0,0,0],hurt:0,jumpT:2,vy:0,yy:0};
+    L.triggers.push({x:2200,id:'bossStart'}); }
   if(i===4){ L.theme='season'; L.name='5. 점검의 계절 (4월→10월)'; L.proc=5;
-    G(0,1500); G(1620,1100); G(2860,1700); L.end=4400;
-    sign(120,'점검 ① 4월 →'); L.trees.push(700,2200,3400);
-    L.flags=[{x:800,t:'4월 점검①'},{x:1800,t:'6월 점검②'},{x:2700,t:'8월 점검③'},{x:3600,t:'10월 점검④'}];
-    L.triggers.push({x:800,id:'ck1'},{x:1800,id:'ck2'},{x:2700,id:'ck3'},{x:3600,id:'ck4'},{x:4200,id:'eval',end:1});
-    arc(400,370,5); F(1420,320,180,'log'); row(1440,280,5); B(2100,300); B(2140,300); arc(2300,360,6); F(2700,330,140); E(1100,900,1450); E(2050,1700,2500); E(3100,2900,3450); arc(3800,370,6); }
+    G(0,2400); L.end=2300;
+    sign(110,'점검 ① 4월 →'); L.trees.push(1150);
+    L.flags=[{x:400,t:'4월 점검①'},{x:850,t:'6월 점검②'},{x:1300,t:'8월 점검③'},{x:1750,t:'10월 점검④'}];
+    L.triggers.push({x:400,id:'ck1'},{x:850,id:'ck2'},{x:1300,id:'ck3'},{x:1750,id:'ck4'},{x:2150,id:'eval',end:1});
+    arc(560,370,4); B(1050,300); arc(1450,370,4); E(1950,1850,2100); }
   if(i===5){ L.theme='night'; L.name='6. 햇살 아파트, 별빛 밤'; L.proc=7;
-    G(0,3000); L.end=2900; sign(120,'새 보금자리 →'); L.trees.push(900,1900);
-    for(let k=0;k<6;k++) arc(300+k*330,300-(k%2)*60,6,34,60); F(600,320,160,'log'); F(1200,280,160,'log'); F(1700,250,180); row(1720,210,5);
-    L.props.push({type:'apt',x:2450,y:GROUND}); L.npc={x:2380,y:GROUND,mood:'happy'};
-    L.triggers.push({x:2400,id:'ending',end:1}); }
+    G(0,1700); L.end=1600; sign(110,'새 보금자리 →');
+    for(let k=0;k<3;k++) arc(260+k*280,300-(k%2)*50,6,34,60); F(560,320,160,'log');
+    L.props.push({type:'apt',x:1200,y:GROUND}); L.npc={x:1130,y:GROUND,mood:'happy'};
+    L.triggers.push({x:1150,id:'ending',end:1}); }
   return L;
 }
 function solids(){ return [...LV.ground,...LV.floats.map(f=>({...f,oneway:true})),...LV.blocks]; }
@@ -515,17 +511,11 @@ const P_CK=(n,date,rows,res,col)=>card('📋',`점검 ${n} · ${date}`,rows,`<di
 /* ============ 이야기 ============ */
 const SCR={
  meet:[
-  ['nar','','아침 시장 골목. 벤치에 혼자 앉아 계신 어르신이 보여요.'],
-  ['jordan','smile','안녕하세요, 어르신! 저는 우리동네 복지관 사회복지사 조단이에요. 날이 쌀쌀한데 여기 오래 앉아 계셨어요?'],
-  ['kim','sad','아이고… 그냥 앉아 있었지. 집에 가 봐야 할 것도 없고.'],
-  ['jordan','smile','혹시 요즘 지내시기 어떠세요? 제가 잠깐 이야기 들어 드려도 될까요? 따뜻한 두유 하나 드세요 🥛'],
-  ['kim','sad','내가 식당 주방에서 오십 년을 일했어. 근데 작년 겨울부터 무릎도 아프고… 자꾸 깜빡깜빡해서 사장님이 그만 나오라대.'],
-  ['kim','sad','이제 일을 못 하니까 기초연금 34만 원이 다야. 반지하 월세가 석 달이나 밀려서, 주인이 나가라고…'],
-  ['jordan','wow','(일을 못 하게 되면서 소득이 끊겼고, 주거가 위태롭구나…)'],
-  ['kim','sad','밥? 하루 한 끼 라면 끓여 먹지. 그것도 잊어버리고 가스불 켜 놓고 나간 게 두 번이야. 이러다 치매 아닌가 몰라…'],
-  ['jordan','smile','말씀해 주셔서 정말 고마워요, 어르신. 혼자 다 버티지 않으셔도 돼요. 생활비, 집, 기억력, 식사… 하나씩 같이 풀어 봐요.','intake'],
-  ['jordan','happy','오늘 접수했어요! 어르신은 독거노인 집중 사례관리 대상이세요. 제가 사무실 가서 팀이랑 회의하고 다시 올게요!','intake'],
-  ['kim','smile','…그래 주면 고맙지. 조 선생, 꼭 다시 와.'],
+  ['jordan','smile','안녕하세요, 어르신! 우리동네 복지관 사회복지사 조단이에요. 요즘 지내시기 어떠세요?'],
+  ['kim','sad','식당 주방에서 오십 년을 일했는데, 무릎 아프고 깜빡깜빡해서 이제 일을 못 해. 기초연금 34만 원이 다야.'],
+  ['kim','sad','반지하 월세가 석 달 밀려서 나가라 하고… 밥은 하루 한 끼 라면. 가스불 켜 놓고 나간 게 두 번이야. 치매 아닌가 몰라.'],
+  ['jordan','smile','말씀해 주셔서 고마워요. 생활비, 집, 기억력, 식사… 하나씩 같이 풀어 봐요. 오늘 접수할게요!','intake'],
+  ['kim','smile','…그래 주면 고맙지. 조 선생, 꼭 다시 와.','intake'],
  ],
  office:[
   ['nar','','쏙! 복지관 회의실. 오늘의 사례회의가 시작됩니다.','',1],
