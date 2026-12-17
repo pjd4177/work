@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just Do it · 사회복지의 꽃은 사례관리</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Gaegu:wght@700&display=swap');
+
+:root{
+  --bg:#f5f6fb; --bg2:#eef0f8; --card:#ffffff; --ink:#1c2033; --ink2:#4a5068; --mute:#8a90a8; --line:#e4e7f2;
+  --pri:#5b5bf0; --pri2:#7c6cf7; --pri-soft:#eceafe; --teal:#13b5a6; --teal-soft:#dcf6f2;
+  --rose:#f0567a; --rose-soft:#fde6ec; --amber:#f5a524; --amber-soft:#fff2d9; --sky:#3b9cf5; --sky-soft:#e1f0fe;
+  --green:#22b573; --green-soft:#dcf5e9; --violet:#a35cf0;
+  --J:#ff5a7a; --D:#5b5bf0;
+  --r:18px; --r2:12px; --sh:0 1px 2px rgba(20,24,60,.04),0 8px 24px rgba(20,24,60,.06); --sh2:0 12px 40px rgba(40,40,120,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 500px at 8% -10%,#e5e3ff 0%,transparent 60%),
+  radial-gradient(700px 420px at 100% 0%,#d9f5f1 0%,transparent 55%),
+  radial-gradient(700px 500px at 60% 110%,#ffe4ec 0%,transparent 60%),var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--pri)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px 28px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(228,231,242,.8)}
+.brand{display:flex;align-items:baseline;gap:12px;cursor:pointer;user-select:none}
+.logo{font-family:'Dancing Script',cursive;font-size:34px;font-weight:700;letter-spacing:.5px;line-height:1;color:var(--ink)}
+.logo .J{color:var(--J);font-size:42px}
+.logo .D{color:var(--D);font-size:42px}
+.tag{font-family:'Gaegu','Pretendard',cursive;font-size:17px;color:var(--ink2);padding-left:12px;border-left:2px solid var(--line)}
+.tag b{color:var(--rose)}
+.top .sp{flex:1}
+.crumb{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13.5px}
+.crumb b{color:var(--ink)}
+.iconbtn{border:0;background:transparent;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--ink2)}
+.iconbtn:hover{background:var(--bg2)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:26px 28px 80px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:11px;cursor:pointer;font-weight:600;font-size:13.5px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#cfd3e6;transform:translateY(-1px);box-shadow:0 4px 12px rgba(30,30,90,.08)}
+.btn.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;box-shadow:0 6px 18px rgba(91,91,240,.3)}
+.btn.teal{background:linear-gradient(135deg,#13b5a6,#2bc7a0);color:#fff;border:0}
+.btn.rose{background:linear-gradient(135deg,#f0567a,#ff7f66);color:#fff;border:0}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:var(--bg2);box-shadow:none}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:9px}
+.btn.danger{color:var(--rose)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid rgba(228,231,242,.7)}
+.card.pad{padding:24px}
+.card h2{margin:0 0 4px;font-size:19px;letter-spacing:-.3px}
+.card .sub{color:var(--mute);font-size:13px;margin:0 0 18px}
+.sec{margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.sec h3{margin:0;font-size:16px;letter-spacing:-.2px}
+.sec .num{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri);font-weight:800;font-size:13px}
+.sec .line{flex:1;height:1px;background:var(--line)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--bg2);color:var(--ink2)}
+.pill.pri{background:var(--pri-soft);color:var(--pri)} .pill.teal{background:var(--teal-soft);color:#0c8f83}
+.pill.rose{background:var(--rose-soft);color:#d23a60} .pill.amber{background:var(--amber-soft);color:#b37200}
+.pill.green{background:var(--green-soft);color:#178a55} .pill.sky{background:var(--sky-soft);color:#1d78cc}
+
+/* ---------- home ---------- */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.hero h1{margin:0;font-size:28px;letter-spacing:-.6px}
+.hero p{margin:4px 0 0;color:var(--ink2)}
+.homegrid{display:grid;grid-template-columns:minmax(520px,1.05fr) 1fr;gap:22px;align-items:start}
+@media(max-width:1100px){.homegrid{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.stat .k{font-size:12px;color:var(--mute);font-weight:600}
+.stat .v{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:12px;padding:0 12px;margin-bottom:12px}
+.search input{border:0;background:transparent;padding:11px 0;outline:none;flex:1}
+.clist{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 330px);overflow:auto;padding:2px}
+.citem{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.18s}
+.citem:hover{border-color:#c9c6fb;box-shadow:0 10px 26px rgba(91,91,240,.12);transform:translateY(-2px)}
+.avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:17px}
+.citem .nm{font-weight:700;font-size:15.5px}
+.citem .meta{color:var(--mute);font-size:12.5px}
+.minibar{display:flex;gap:3px;margin-top:7px}
+.minibar i{width:22px;height:5px;border-radius:3px;background:var(--line)}
+.minibar i.on{background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.minibar i.cur{background:var(--amber)}
+.empty{padding:50px 20px;text-align:center;color:var(--mute)}
+.empty .big{font-size:40px;margin-bottom:6px}
+
+/* ---------- forms ---------- */
+.grid{display:grid;gap:12px 14px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.span2{grid-column:span 2} .span3{grid-column:span 3} .span4{grid-column:1/-1}
+.f label,.flab{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:5px}
+.f input,.f select,.f textarea,.inp{width:100%;border:1px solid var(--line);background:#fbfbfe;border-radius:10px;padding:9px 11px;outline:none;transition:.15s}
+.f textarea,.inp.ta{min-height:84px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus,.inp:focus{border-color:var(--pri);background:#fff;box-shadow:0 0 0 4px rgba(91,91,240,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;transition:.12s;user-select:none}
+.chip span:hover{border-color:#c5c9df}
+.chip input:checked+span{background:var(--pri-soft);border-color:var(--pri);color:var(--pri);font-weight:700}
+.chip.t input:checked+span{background:var(--teal-soft);border-color:var(--teal);color:#0c8f83}
+.chip.r input:checked+span{background:var(--rose-soft);border-color:var(--rose);color:#d23a60}
+.chip.a input:checked+span{background:var(--amber-soft);border-color:var(--amber);color:#9b6200}
+.chip.g input:checked+span{background:var(--green-soft);border-color:var(--green);color:#178a55}
+.etc{display:inline-flex;align-items:center;gap:6px}
+.etc input{width:140px;padding:5px 9px;border:1px dashed var(--line);border-radius:8px;background:#fff}
+.hint{font-size:12px;color:var(--mute)}
+.note{padding:12px 14px;border-radius:12px;background:var(--sky-soft);color:#1b5f9e;font-size:13px}
+.note.warn{background:var(--amber-soft);color:#8a5600}
+.note.rose{background:var(--rose-soft);color:#b02c50}
+.note.ok{background:var(--green-soft);color:#146c44}
+
+/* table editor */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.tbl th{background:#f6f7fc;font-size:12px;font-weight:700;color:var(--ink2);padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td input,.tbl td select,.tbl td textarea{width:100%;border:1px solid transparent;background:transparent;padding:6px 7px;border-radius:7px;outline:none}
+.tbl td textarea{min-height:56px;resize:vertical}
+.tbl td input:focus,.tbl td select:focus,.tbl td textarea:focus{border-color:var(--pri);background:#fff}
+.tbl td.x{width:34px;text-align:center}
+.tbl .rm{border:0;background:transparent;color:var(--mute);cursor:pointer;border-radius:6px;width:26px;height:26px}
+.tbl .rm:hover{background:var(--rose-soft);color:var(--rose)}
+.tbl.view td{padding:9px 10px}
+
+/* ---------- client page ---------- */
+.chead{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.chead .avatar{width:62px;height:62px;border-radius:18px;font-size:24px}
+.chead h1{margin:0;font-size:26px;letter-spacing:-.5px}
+.chead .meta{color:var(--ink2);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;margin-top:3px}
+.chead .sp{flex:1}
+.flow{padding:22px 22px 10px;overflow:hidden}
+.flow svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node .bx{transition:.2s}
+.node:hover .bx{filter:drop-shadow(0 10px 18px rgba(91,91,240,.28))}
+.node:hover{transform:translateY(-2px)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);padding:4px 4px 10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0}
+@media(max-width:1100px){.tools{grid-template-columns:repeat(3,1fr)}}
+.tool{padding:15px;border-radius:16px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.18s;display:flex;flex-direction:column;gap:6px}
+.tool:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:transparent}
+.tool .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px}
+.tool b{font-size:14px}
+.tool small{color:var(--mute);font-size:12px;line-height:1.35}
+.tool .cnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--mute)}
+
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.doc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#fff;cursor:pointer;transition:.15s}
+.doc:hover{border-color:#c9c6fb;background:#fbfaff}
+.doc .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:none}
+.doc b{display:block;font-size:13.5px}
+.doc small{color:var(--mute);font-size:12px}
+
+/* ---------- editor shell ---------- */
+.ed{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+.side{position:sticky;top:84px;padding:14px}
+.side a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:600;cursor:pointer}
+.side a:hover{background:var(--bg2)}
+.side a.on{background:var(--pri-soft);color:var(--pri)}
+.side .dot{width:7px;height:7px;border-radius:99px;background:var(--line)}
+.side a.on .dot{background:var(--pri)}
+.edhead{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.edhead h1{margin:0;font-size:23px;letter-spacing:-.4px}
+.edhead .sp{flex:1}
+.bar{position:sticky;bottom:16px;display:flex;justify-content:flex-end;gap:8px;margin-top:22px;padding:10px;border-radius:16px;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);box-shadow:var(--sh2);border:1px solid var(--line)}
+
+/* ADL table */
+.adl td,.adl th{text-align:center}
+.adl td:first-child,.adl th:first-child{text-align:left;font-weight:600;width:210px}
+.adl label{display:block;cursor:pointer;padding:6px;border-radius:8px;font-size:12px;border:1px solid transparent}
+.adl input{display:none}
+.adl input:checked+label{background:var(--pri-soft);border-color:var(--pri);color:var(--pri);font-weight:700}
+.adl .na{color:#d0d3e0}
+
+/* scales */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.scard{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.15s;position:relative}
+.scard:hover{border-color:#c9c6fb;box-shadow:0 8px 20px rgba(91,91,240,.1)}
+.scard b{display:block;font-size:14px}
+.scard small{color:var(--mute)}
+.scard .res{margin-top:8px}
+.scard.done{border-color:#bfe9dc;background:linear-gradient(180deg,#fff,#f4fcf9)}
+.qrow{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px dashed var(--line)}
+.qrow .qn{color:var(--mute);font-weight:700;font-size:12.5px}
+.qrow .opts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:inline-block;min-width:34px;text-align:center;padding:5px 9px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;cursor:pointer;background:#fff}
+.opt input:checked+span{background:var(--pri);color:#fff;border-color:var(--pri)}
+.scorebox{display:flex;align-items:center;gap:16px;padding:16px;border-radius:14px;background:linear-gradient(135deg,#f3f2ff,#eefaf8);margin:14px 0}
+.scorebox .sc{font-size:34px;font-weight:800;letter-spacing:-1px}
+
+/* drawings */
+.draw{border:1px solid var(--line);border-radius:14px;background:
+  linear-gradient(#fff,#fff) padding-box, radial-gradient(circle at 1px 1px,#e7e9f3 1px,transparent 1px) 0 0/18px 18px;overflow:auto}
+.draw svg{display:block;margin:auto}
+.jsonbox{font-family:ui-monospace,Consolas,monospace;font-size:12px;min-height:220px;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1222;color:#c8d0ff}
+.tabs{display:inline-flex;background:var(--bg2);padding:4px;border-radius:12px;gap:3px}
+.tabs button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink2)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+
+/* direction cards */
+.dircard{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}
+.dircard .h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dircard .h b{font-size:14.5px}
+
+/* signature */
+.sig{border:2px dashed #cfd3e6;border-radius:14px;background:#fcfcff;touch-action:none;cursor:crosshair;width:100%;height:170px;display:block}
+.sigimg{height:70px;border-bottom:1px solid var(--line)}
+
+/* timeline */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--pri),var(--teal))}
+.tli{position:relative;margin-bottom:14px}
+.tli::before{content:"";position:absolute;left:-23px;top:16px;width:12px;height:12px;border-radius:99px;background:#fff;border:3px solid var(--pri)}
+.tli .card{padding:14px 16px}
+
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(20,22,45,.38);backdrop-filter:blur(4px);z-index:100;display:grid;place-items:center;padding:30px;animation:fade .15s}
+.modal{background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(20,20,60,.3);width:min(880px,100%);max-height:calc(100vh - 60px);overflow:auto;padding:26px;animation:pop .2s}
+.modal.wide{width:min(1150px,100%)}
+.modal h2{margin:0 0 4px}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1c2033;color:#fff;padding:11px 20px;border-radius:12px;z-index:200;font-weight:600;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:pop .2s}
+
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:13.5px}
+.kv dt{color:var(--mute);font-weight:600}
+.kv dd{margin:0}
+.muted{color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center}
+.flex1{flex:1}
+hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+.logo,.tag{white-space:nowrap}
+@media(max-width:980px){
+  .ed{grid-template-columns:1fr} .side{display:none}
+  .top{padding:10px 14px;gap:10px} .tag{display:none} .crumb{display:none}
+  .wrap{padding:16px 14px 70px} .g4{grid-template-columns:1fr 1fr} .g3{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)} .tools{grid-template-columns:repeat(2,1fr)}
+  .chead{flex-wrap:wrap} .flow{overflow-x:auto} .flow svg{min-width:900px}
+}
+@media(max-width:620px){
+  .g2,.g3,.g4{grid-template-columns:1fr} .span2,.span3{grid-column:auto}
+  .homegrid{grid-template-columns:1fr} .qrow{grid-template-columns:28px 1fr} .qrow .opts{grid-column:1/-1;justify-content:flex-start}
+}
+@media print{
+  body::before,.top,.bar,.side,.noprint{display:none!important}
+  .ed{display:block}
+  .card{box-shadow:none;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top noprint">
+  <div class="brand" onclick="go('#/')">
+    <div class="logo"><span class="J">J</span>ust <span class="D">D</span>o it</div>
+    <div class="tag">사회복지의 꽃은 <b>사례관리</b></div>
+  </div>
+  <div class="crumb" id="crumb"></div>
+  <div class="sp"></div>
+  <button class="btn ghost sm" onclick="loadDemo()" title="홍길동 사례로 접수부터 종결까지 전체 과정을 채웁니다">👀 예시 데이터 넣기</button>
+  <button class="btn ghost sm" onclick="openResources()">📚 자원목록</button>
+  <button class="btn ghost sm" onclick="backupMenu()">💾 백업/복원</button>
+</header>
+<main class="wrap" id="app"></main>
+<script>
+/* ================= Just Do it · core ================= */
+const LS = 'jdi.v1';
+let DB = loadDB();
+function loadDB(){
+  try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && d.clients) return Object.assign({resources:[],draft:null},d); }catch(e){}
+  return {clients:[], resources:[], draft:null};
+}
+let SAVE_WARNED=false;
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(DB)); }catch(e){ if(!SAVE_WARNED){ SAVE_WARNED=true; toast('이 환경에서는 브라우저 자동저장이 되지 않습니다. [백업/복원]으로 파일 저장하세요.'); } } }
+const uid = () => Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-5);
+function today(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function nowLocal(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function nl(s){ return esc(s).replace(/\n/g,'<br>'); }
+function get(o,p){ if(!p) return o; return p.split('.').reduce((a,k)=>a==null?undefined:a[k],o); }
+function set(o,p,v){ const ks=p.split('.'); let a=o; ks.slice(0,-1).forEach((k,i)=>{ if(a[k]==null||typeof a[k]!=='object') a[k]= /^\d+$/.test(ks[i+1])?[]:{}; a=a[k]; }); a[ks[ks.length-1]]=v; }
+function age(b){ if(!b) return ''; const d=new Date(b); if(isNaN(d)) return ''; const t=new Date(); let a=t.getFullYear()-d.getFullYear(); if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate())) a--; return a; }
+function fmtD(d){ return d? String(d).slice(0,10).replace(/-/g,'.')+'.' : '—'; }
+function won(n){ n=Number(n)||0; return n.toLocaleString('ko-KR'); }
+const PALETTE=['#5b5bf0','#13b5a6','#f0567a','#f5a524','#3b9cf5','#a35cf0','#22b573','#ff7f66'];
+function colorOf(s){ let h=0; for(const ch of String(s)) h=(h*31+ch.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; }
+function toast(m){ const t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+function go(h){ if(location.hash===h) route(); else location.hash=h; }
+function getClient(id){ return DB.clients.find(c=>c.id===id); }
+
+/* ---------- binding ---------- */
+const ROOTS = {}; let RC=0;
+function root(obj,onchange){ const id='r'+(++RC); ROOTS[id]={obj,onchange}; return id; }
+function bindHandler(e){
+  const el=e.target, k=el.dataset && el.dataset.k; if(!k) return;
+  const r=el.closest('[data-root]'); if(!r) return; const R=ROOTS[r.dataset.root]; if(!R) return;
+  let v;
+  if(el.type==='checkbox'){
+    if('single' in el.dataset) v=el.checked;
+    else { let arr=get(R.obj,k); if(!Array.isArray(arr)) arr=[]; arr=arr.filter(x=>x!==el.value); if(el.checked) arr.push(el.value); v=arr; }
+  } else if(el.type==='radio'){ if(!el.checked) return; v=el.value; }
+  else v=el.value;
+  set(R.obj,k,v); save();
+  R.onchange && R.onchange(k,v,el,e.type);
+}
+document.addEventListener('input',bindHandler);
+document.addEventListener('change',bindHandler);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const r=b.closest('[data-root]'); const R=r&&ROOTS[r.dataset.root];
+  const act=b.dataset.act, path=b.dataset.path;
+  const re=()=>{ if(b.closest('#mask')&&MODAL_FN) MODAL_FN(); else rerender(); };
+  if(act==='addrow' && R){ const arr=get(R.obj,path)||[]; arr.push({}); set(R.obj,path,arr); save(); re(); }
+  if(act==='rmrow' && R){ const arr=get(R.obj,path)||[]; arr.splice(+b.dataset.i,1); save(); re(); }
+  if(act==='uprow' && R){ const arr=get(R.obj,path)||[]; const i=+b.dataset.i; if(i>0){ [arr[i-1],arr[i]]=[arr[i],arr[i-1]]; save(); rerender(); } }
+});
+
+/* ---------- field builders ---------- */
+let NC=0;
+const fv=(o,k)=>{ const v=get(o,k); return v==null?'':v; };
+const F = {
+  text:(o,l,k,a={})=>`<div class="f ${a.cls||''}"><label>${l}</label><input data-k="${k}" type="${a.type||'text'}" value="${esc(fv(o,k))}" placeholder="${esc(a.ph||'')}" ${a.ro?'readonly':''}></div>`,
+  date:(o,l,k,a={})=>F.text(o,l,k,Object.assign({type:'date'},a)),
+  dt:(o,l,k,a={})=>F.text(o,l,k,Object.assign({type:'datetime-local'},a)),
+  num:(o,l,k,a={})=>F.text(o,l,k,Object.assign({type:'number'},a)),
+  ta:(o,l,k,a={})=>`<div class="f ${a.cls||''}"><label>${l}</label><textarea data-k="${k}" placeholder="${esc(a.ph||'')}" style="${a.h?'min-height:'+a.h+'px':''}">${esc(fv(o,k))}</textarea></div>`,
+  sel:(o,l,k,opts,a={})=>`<div class="f ${a.cls||''}"><label>${l}</label><select data-k="${k}"><option value="">선택</option>${opts.map(x=>`<option ${fv(o,k)===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`,
+  selv:(o,l,k,pairs,a={})=>`<div class="f ${a.cls||''}"><label>${l}</label><select data-k="${k}"><option value="">선택</option>${pairs.map(([v,t])=>`<option value="${esc(v)}" ${fv(o,k)===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`,
+  radio:(o,l,k,opts,a={})=>{ const n='n'+(++NC); return `<div class="f ${a.cls||''}">${l?`<label>${l}</label>`:''}<div class="chips">${opts.map(x=>`<label class="chip ${a.c||''}"><input type="radio" name="${n}" data-k="${k}" value="${esc(x)}" ${fv(o,k)===x?'checked':''}><span>${esc(x)}</span></label>`).join('')}${a.etc?`<span class="etc"><input data-k="${a.etc}" value="${esc(fv(o,a.etc))}" placeholder="${esc(a.etcph||'직접 입력')}"></span>`:''}</div></div>`; },
+  checks:(o,l,k,opts,a={})=>{ const cur=get(o,k)||[]; return `<div class="f ${a.cls||''}">${l?`<label>${l}</label>`:''}<div class="chips">${opts.map(x=>`<label class="chip ${a.c||''}"><input type="checkbox" data-k="${k}" value="${esc(x)}" ${cur.includes(x)?'checked':''}><span>${esc(x)}</span></label>`).join('')}${a.etc?`<span class="etc"><input data-k="${a.etc}" value="${esc(fv(o,a.etc))}" placeholder="${esc(a.etcph||'기타 입력')}"></span>`:''}</div></div>`; },
+};
+function cell(o,k,c){
+  const v=fv(o,k);
+  if(c.t==='sel') return `<select data-k="${k}"><option value=""></option>${c.o.map(x=>`<option ${v===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  if(c.t==='ta') return `<textarea data-k="${k}" placeholder="${esc(c.ph||'')}">${esc(v)}</textarea>`;
+  if(c.t==='ro') return `<div style="padding:6px 7px;white-space:pre-wrap">${nl(v)||'<span class="muted">—</span>'}</div>`;
+  return `<input data-k="${k}" type="${c.t||'text'}" value="${esc(v)}" placeholder="${esc(c.ph||'')}">`;
+}
+function T(o,k,cols,a={}){
+  const rows=get(o,k)||[];
+  return `<table class="tbl"><thead><tr>${cols.map(c=>`<th style="${c.w?'width:'+c.w:''}">${c.l}</th>`).join('')}${a.fixed?'':'<th class="x noprint"></th>'}</tr></thead><tbody>
+  ${rows.length?rows.map((r,i)=>`<tr>${cols.map(c=>`<td>${cell(o,`${k}.${i}.${c.k}`,c)}</td>`).join('')}${a.fixed?'':`<td class="x noprint"><button class="rm" data-act="rmrow" data-path="${k}" data-i="${i}" title="삭제">✕</button></td>`}</tr>`).join(''):`<tr><td colspan="${cols.length+1}" class="muted" style="text-align:center;padding:14px">${a.empty||'행을 추가해 주세요'}</td></tr>`}
+  </tbody></table>${a.fixed?'':`<div class="noprint" style="margin-top:6px"><button class="btn sm ghost" data-act="addrow" data-path="${k}">＋ ${a.add||'행 추가'}</button></div>`}`;
+}
+const sec=(n,t,extra='')=>`<div class="sec" id="s-${n}"><div class="num">${n}</div><h3>${t}</h3><div class="line"></div>${extra}</div>`;
+
+/* ---------- modal ---------- */
+let MODAL_FN=null;
+function modal(html,cls=''){ closeModal(); MODAL_FN=null; const m=document.createElement('div'); m.className='mask'; m.id='mask'; m.innerHTML=`<div class="modal ${cls}">${html}</div>`; m.addEventListener('mousedown',e=>{ if(e.target===m) closeModal(); }); document.body.appendChild(m); return m.firstChild; }
+function closeModal(){ const m=document.getElementById('mask'); if(m) m.remove(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ---------- router ---------- */
+let RENDER = ()=>{};
+function rerender(){ const y=scrollY; RENDER(); scrollTo(0,y); }
+window.addEventListener('hashchange',()=>{ route(); scrollTo(0,0); });
+function route(){
+  const p=(location.hash.slice(1)||'/').split('/').filter(Boolean);
+  closeModal();
+  if(!p.length){ RENDER=renderHome; return renderHome(); }
+  if(p[0]==='c'){ const c=getClient(p[1]); if(!c) return go('#/');
+    if(!p[2]){ RENDER=()=>renderClient(c); return RENDER(); }
+    RENDER=()=>renderDoc(c,p[2],p[3]); return RENDER(); }
+  go('#/');
+}
+function crumb(html){ document.getElementById('crumb').innerHTML=html; }
+function boot(){ route(); }
+
+/* ================= HOME ================= */
+const STAGES=[
+  {k:'intake',t:'접수',ic:'📝'},{k:'meeting',t:'사례회의',ic:'👥'},{k:'assess',t:'사정',ic:'🔍'},{k:'plan',t:'개입계획',ic:'🎯'},
+  {k:'consent',t:'계약 및 동의',ic:'✍️'},{k:'check',t:'점검',ic:'📋'},{k:'eval',t:'평가',ic:'📊'},{k:'close',t:'종결',ic:'🏁'}];
+function stageDone(c,k){
+  switch(k){
+    case 'intake': return true;
+    case 'meeting': return (c.meeting||[]).length>0;
+    case 'assess': return (c.assess||[]).length>0;
+    case 'plan': return (c.plan||[]).length>0;
+    case 'consent': return (c.consent||[]).some(x=>x.sigClient);
+    case 'check': return (c.check||[]).length>0;
+    case 'eval': return (c.eval||[]).length>0;
+    case 'close': return (c.close||[]).length>0;
+  }
+}
+function curStage(c){ const s=STAGES.find(s=>!stageDone(c,s.k)); return s?s.k:'done'; }
+
+function renderHome(){
+  crumb('');
+  if(!DB.draft) DB.draft=newIntake();
+  const r=root(DB.draft);
+  const cs=DB.clients;
+  const active=cs.filter(c=>!stageDone(c,'close')).length;
+  const month=today().slice(0,7);
+  const thisMonth=cs.filter(c=>(c.created||'').startsWith(month)).length;
+  const counsels=cs.reduce((a,c)=>a+(c.counsel||[]).length,0);
+  document.getElementById('app').innerHTML=`
+  <div class="hero"><div><h1>오늘도, Just Do it 🌸</h1><p>접수기록을 작성하면 오른쪽 이용자 명부에 바로 등록됩니다. 이름을 누르면 사례관리 프로세스가 열립니다.</p></div></div>
+  <div class="homegrid">
+    <div class="card pad" data-root="${r}">
+      <div class="row" style="margin-bottom:6px"><div class="tool" style="padding:0;border:0;cursor:default"><div class="ic" style="background:var(--pri-soft)">📝</div></div><div><h2>접수기록지</h2><p class="sub" style="margin:0">초기면접 내용을 기록합니다</p></div><div class="flex1"></div><button class="btn ghost sm" onclick="if(confirm('작성 중인 접수기록을 비울까요?')){DB.draft=newIntake();save();rerender()}">초기화</button></div>
+      ${intakeForm(DB.draft)}
+      <div class="bar"><span class="hint flex1">작성 내용은 자동 저장됩니다</span><button class="btn pri" onclick="registerIntake()">✓ 접수 완료 · 명부 등록</button></div>
+    </div>
+    <div>
+      <div class="stats">
+        <div class="stat"><div class="k">전체 이용자</div><div class="v">${cs.length}</div></div>
+        <div class="stat"><div class="k">진행 중</div><div class="v" style="color:var(--pri)">${active}</div></div>
+        <div class="stat"><div class="k">이번 달 접수</div><div class="v" style="color:var(--teal)">${thisMonth}</div></div>
+        <div class="stat"><div class="k">누적 상담</div><div class="v" style="color:var(--rose)">${counsels}</div></div>
+      </div>
+      <div class="card pad">
+        <div class="row" style="margin-bottom:12px"><div><h2>이용자 명부</h2><p class="sub" style="margin:0">사례관리 대상자 대시보드</p></div></div>
+        <div class="search"><span>🔎</span><input id="q" placeholder="이름, 연락처, 주소로 검색" oninput="drawList()"></div>
+        <div class="row" style="margin-bottom:10px;gap:6px" id="filt">${['전체','진행 중','종결'].map((x,i)=>`<button class="btn sm ${i?'ghost':''}" data-f="${x}" onclick="LISTF='${x}';drawList()">${x}</button>`).join('')}</div>
+        <div class="clist" id="clist"></div>
+      </div>
+    </div>
+  </div>`;
+  drawList();
+}
+let LISTF='전체';
+function drawList(){
+  const q=(document.getElementById('q')||{}).value||'';
+  document.querySelectorAll('#filt button').forEach(b=>b.classList.toggle('ghost',b.dataset.f!==LISTF));
+  let cs=DB.clients.slice().reverse();
+  if(LISTF==='진행 중') cs=cs.filter(c=>!stageDone(c,'close'));
+  if(LISTF==='종결') cs=cs.filter(c=>stageDone(c,'close'));
+  if(q) cs=cs.filter(c=>JSON.stringify(c.intake).includes(q));
+  const el=document.getElementById('clist'); if(!el) return;
+  el.innerHTML=cs.length?cs.map(c=>{
+    const i=c.intake, cur=curStage(c), ci=STAGES.findIndex(s=>s.k===cur);
+    return `<div class="citem" onclick="go('#/c/${c.id}')">
+      <div class="avatar" style="background:${colorOf(i.name)}">${esc((i.name||'?').slice(0,1))}</div>
+      <div><div class="nm">${esc(i.name||'(이름 없음)')} <span class="muted" style="font-weight:500;font-size:13px">${i.gender||''} ${age(i.birth)!==''?age(i.birth)+'세':''}</span></div>
+        <div class="meta">${esc(i.phone||'')} ${i.addr2||i.addr1?'· '+esc((i.addr2||i.addr1).slice(0,24)):''} · 접수 ${fmtD(c.created)}</div>
+        <div class="minibar">${STAGES.map((s,k)=>`<i class="${k<ci||cur==='done'?'on':k===ci?'cur':''}" title="${s.t}"></i>`).join('')}</div></div>
+      <div style="text-align:right">${cur==='done'?'<span class="pill green">종결</span>':`<span class="pill pri">${STAGES[ci].t} 단계</span>`}<div class="meta" style="margin-top:6px">${(i.result||'')}</div></div>
+    </div>`;}).join(''):`<div class="empty"><div class="big">🌱</div>아직 등록된 이용자가 없습니다.<br>왼쪽 접수기록지를 작성해 보세요.<div style="margin-top:14px"><button class="btn sm" onclick="loadDemo()">👀 예시 사례(홍길동) 둘러보기</button></div></div>`;
+}
+function registerIntake(){
+  const d=DB.draft; if(!d.name){ toast('성명을 입력해 주세요'); return; }
+  const c={id:uid(),created:today(),intake:d,meeting:[],assess:[],plan:[],consent:[],check:[],eval:[],close:[],refer:[],reply:[],consult:[],counsel:[],eco:[]};
+  DB.clients.push(c); DB.draft=newIntake(); save(); toast(`${d.name}님이 이용자 명부에 등록되었습니다`); rerender();
+}
+
+/* ================= CLIENT ================= */
+function renderClient(c){
+  CUR={c,type:null,doc:null}; const i=c.intake;
+  crumb(`<span>›</span><b>${esc(i.name)}</b>`);
+  const cnt=k=>(c[k]||[]).length;
+  document.getElementById('app').innerHTML=`
+  <div class="chead">
+    <div class="avatar" style="background:${colorOf(i.name)}">${esc((i.name||'?')[0])}</div>
+    <div><h1>${esc(i.name)} <span class="muted" style="font-size:16px;font-weight:600">${i.gender||''} · ${age(i.birth)}세</span></h1>
+      <div class="meta"><span>🎂 ${fmtD(i.birth)}</span><span>📞 ${esc(i.phone||'-')}</span><span>🏠 ${esc(i.addr2||i.addr1||'-')}</span><span>📅 접수 ${fmtD(c.created)}</span></div>
+      <div class="btns" style="margin-top:8px">${(i.htype||[]).map(x=>`<span class="pill teal">${esc(x)}</span>`).join('')}${(i.aid||[]).map(x=>`<span class="pill amber">${esc(x)}</span>`).join('')}</div></div>
+    <div class="sp"></div>
+    <div class="btns"><button class="btn" onclick="go('#/c/${c.id}/intake')">📝 접수기록지</button><button class="btn danger ghost" onclick="delClient('${c.id}')">삭제</button></div>
+  </div>
+  <div class="card flow">
+    <div class="row"><div><h2 style="margin:0;font-size:18px">사례관리 프로세스</h2><p class="sub" style="margin:2px 0 0">단계를 누르면 해당 서식을 작성합니다 · 점검/평가에서 목표가 바뀌면 개입계획으로 돌아갑니다</p></div><div class="flex1"></div>
+    <div class="legend"><span><i style="background:linear-gradient(135deg,#5b5bf0,#7c6cf7)"></i>완료</span><span><i style="background:#fff;border:2px solid #f5a524"></i>현재 단계</span><span><i style="background:#fff;border:1px solid #d5d8e6"></i>예정</span><span><i style="background:#f0567a"></i>목표변경 순환</span><span><i style="background:#13b5a6"></i>종결 경로</span></div></div>
+    ${flowSVG(c)}
+  </div>
+  <div class="tools">
+    ${tool('💬','상담일지','목표별 상담 기록',cnt('counsel'),'var(--pri-soft)',`go('#/c/${c.id}/counsels')`)}
+    ${tool('📈','모니터링','기간별 상담·자원 정리','', 'var(--teal-soft)',`go('#/c/${c.id}/monitor')`)}
+    ${tool('🌐','생태도 변화','날짜별 사전-사후',cnt('eco'),'var(--sky-soft)',`go('#/c/${c.id}/eco')`)}
+    ${tool('👥','사례회의록','회의 기록',cnt('meeting'),'var(--amber-soft)',`stageSheet('${c.id}','meeting')`)}
+    ${tool('📤','의뢰 · 회신','타기관 의뢰와 회신',cnt('refer')+cnt('reply'),'var(--rose-soft)',`stageSheet('${c.id}','refer')`)}
+    ${tool('🧭','솔루션·자문','자문의뢰서',cnt('consult'),'#efe6fd',`stageSheet('${c.id}','consult')`)}
+  </div>
+  <div class="card pad">
+    <div class="row" style="margin-bottom:12px"><h2>작성된 서식</h2><span class="pill pri" id="docCnt"></span></div>
+    <div id="docTools">${docTools(c)}</div>
+    <div class="docs" id="docList" style="margin-top:12px">${docListHTML(c)}</div>
+  </div>`;
+}function tool(ic,t,s,n,bg,fn){ return `<div class="tool" onclick="${fn}"><div class="row"><div class="ic" style="background:${bg}">${ic}</div><span class="cnt">${n!==''?n+'건':''}</span></div><b>${t}</b><small>${s}</small></div>`; }
+function allDocs(c){
+  const out=[];
+  Object.keys(DOCS).forEach(t=>{ if(DOCS[t].list) (c[t]||[]).forEach((d,i)=>{ const date=String(d.date||d.created||'').slice(0,10), ver=DOCS[t].versioned?i+1:0;
+    out.push({type:t,id:d.id,date,ver,fname:`${date.replace(/-/g,'')}_${DOCS[t].t}${ver?'_'+ver+'차':''}`,sum:(DOCS[t].sum?String(DOCS[t].sum(d)||''):'')}); }); });
+  return out.sort((a,b)=>b.fname.localeCompare(a.fname,'ko'));
+}
+function delClient(id){ const c=getClient(id); if(!confirm(`${c.intake.name}님의 모든 기록을 삭제할까요? 되돌릴 수 없습니다.`)) return; DB.clients=DB.clients.filter(x=>x.id!==id); save(); go('#/'); }
+
+/* stage → sheet */
+function stageClick(cid,k){
+  const c=getClient(cid);
+  if(k==='intake') return go(`#/c/${cid}/intake`);
+  if(k==='counsel') return go(`#/c/${cid}/counsels`);
+  if(k==='monitor'||k==='eco') return go(`#/c/${cid}/${k}`);
+  stageSheet(cid,k);
+}
+function stageSheet(cid,k){
+  const c=getClient(cid);
+  const types = k==='refer'?['refer','reply']:[k];
+  const blocks=types.map(t=>{ const D=DOCS[t]; const arr=c[t]||[];
+    return `<div style="margin-bottom:18px"><div class="row" style="margin-bottom:10px"><div class="ic" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:${D.bg}">${D.ic}</div><b style="font-size:16px">${D.t}</b><span class="muted">${arr.length}건</span><div class="flex1"></div><button class="btn pri sm" onclick="newDoc('${cid}','${t}')">＋ 새로 작성</button></div>
+    ${D.guide?`<div class="note" style="margin-bottom:10px">${D.guide(c)}</div>`:''}
+    <div class="docs">${arr.map((d,i)=>`<div class="doc" onclick="go('#/c/${cid}/${t}/${d.id}')"><div class="ic" style="background:${D.bg}">${D.ic}</div><div><b>${D.t} ${D.versioned?`<span class="pill pri">${i+1}차</span>`:`#${i+1}`}</b><small>${fmtD(d.date)} ${D.sum?'· '+esc(D.sum(d,c)):''}</small></div></div>`).join('')||'<span class="muted">작성된 기록이 없습니다.</span>'}</div></div>`; }).join('');
+  modal(`<h2>${STAGES.find(s=>s.k===k)?STAGES.find(s=>s.k===k).t:DOCS[k].t}</h2><p class="sub">${esc(c.intake.name)}님</p>${blocks}<div class="btns" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">닫기</button></div>`);
+}
+function newDoc(cid,t,extra){
+  const c=getClient(cid); const D=DOCS[t];
+  const pre=D.precheck&&D.precheck(c); if(pre){ if(!confirm(pre+'\n\n그래도 작성할까요?')) return; }
+  const o=Object.assign({},D.create?D.create(c,extra):{},{id:uid(),date:today(),created:today()});
+  (c[t]=c[t]||[]).push(o); save(); closeModal(); go(`#/c/${cid}/${t}/${o.id}`);
+}
+
+/* ---------- process diagram ---------- */
+function flowSVG(c){
+  const W=1280,H=430,Y=180,bw=128,bh=66;
+  const xs=STAGES.map((s,i)=>90+i*157);
+  const cur=curStage(c);
+  const nodeOf=(i)=>{ const s=STAGES[i], x=xs[i], done=stageDone(c,s.k)&&!(s.k===cur), isCur=s.k===cur;
+    const n=(c[s.k]||[]).length; const sub = s.k==='intake'?fmtD(c.created):(n?`${n}건 작성`:'미작성');
+    return `<g class="node" onclick="stageClick('${c.id}','${s.k}')" style="transform-origin:${x}px ${Y}px">
+      ${isCur?`<rect x="${x-bw/2-7}" y="${Y-bh/2-7}" width="${bw+14}" height="${bh+14}" rx="24" fill="none" stroke="#f5a524" stroke-width="2" opacity=".5"><animate attributeName="opacity" values=".15;.7;.15" dur="2.2s" repeatCount="indefinite"/></rect>`:''}
+      <rect class="bx" x="${x-bw/2}" y="${Y-bh/2}" width="${bw}" height="${bh}" rx="19" fill="${done?'url(#gDone)':'#fff'}" stroke="${done?'none':isCur?'#f5a524':'#dcdfeb'}" stroke-width="${isCur?2.5:1.2}" filter="url(#sh)"/>
+      <text x="${x}" y="${Y-6}" text-anchor="middle" font-size="15.5" font-weight="800" fill="${done?'#fff':'#1c2033'}">${s.t}</text>
+      <text x="${x}" y="${Y+15}" text-anchor="middle" font-size="11.5" fill="${done?'rgba(255,255,255,.85)':isCur?'#b37200':'#8a90a8'}">${done?'✓ ':''}${sub}</text>
+      <circle cx="${x-bw/2+4}" cy="${Y-bh/2+4}" r="12" fill="${done?'#fff':isCur?'#f5a524':'#eef0f8'}"/><text x="${x-bw/2+4}" y="${Y-bh/2+8.5}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${done?'#5b5bf0':isCur?'#fff':'#8a90a8'}">${i+1}</text>
+    </g>`; };
+  const arrows=xs.slice(0,-1).map((x,i)=>`<line x1="${x+bw/2+4}" y1="${Y}" x2="${xs[i+1]-bw/2-6}" y2="${Y}" stroke="${stageDone(c,STAGES[i+1].k)?'#7c6cf7':'#c9cde0'}" stroke-width="2.4" marker-end="url(#aG)"/>`).join('');
+  const P=xs[3],CON=xs[4],CH=xs[5],EV=xs[6],CL=xs[7],AS=xs[2],ME=xs[1];
+  const top=Y-bh/2, bot=Y+bh/2;
+  const planVer=(c.plan||[]).length;
+  const nC=(c.counsel||[]).length, nR=(c.refer||[]).length, nRe=(c.reply||[]).length, nCo=(c.consult||[]).length;
+  const RX=(AS+P)/2;
+  const dots=Array.from({length:Math.min(nC,18)},(_,i)=>`<circle cx="${CON+130+i*13}" cy="${Y+92}" r="4.5" fill="#5b5bf0" opacity="${.35+.65*(i+1)/Math.min(nC,18)}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" font-family="Pretendard,Malgun Gothic,sans-serif">
+  <defs>
+    <linearGradient id="gDone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf0"/><stop offset="1" stop-color="#8b6cf7"/></linearGradient>
+    <linearGradient id="gRose" x1="0" x2="1"><stop offset="0" stop-color="#ff7f9c"/><stop offset="1" stop-color="#f0567a"/></linearGradient>
+    <linearGradient id="gBand" x1="0" x2="1"><stop offset="0" stop-color="#eceafe"/><stop offset="1" stop-color="#dcf6f2"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3c3c96" flood-opacity=".13"/></filter>
+    ${['G:#9aa0bd','R:#f0567a','T:#13b5a6','O:#f5a524','V:#a35cf0'].map(s=>{const [k,col]=s.split(':');return `<marker id="a${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${col}"/></marker>`;}).join('')}
+  </defs>
+  <!-- intervention zone -->
+  <rect x="${P-bw/2-18}" y="${Y-bh/2-22}" width="${EV-P+bw+36}" height="${bh+44}" rx="30" fill="none" stroke="#e2e0fb" stroke-dasharray="5 6"/>
+  <text x="${P-bw/2-6}" y="${Y-bh/2-30}" font-size="11.5" fill="#9a97d8" font-weight="700">개입 단계${planVer>1?` · 개입계획 ${planVer}차`:''}</text>
+  <!-- loops: goal change -->
+  <path d="M${CH-14},${top} C${CH-14},${top-80} ${P+14},${top-80} ${P+14},${top-4}" fill="none" stroke="url(#gRose)" stroke-width="2.6" marker-end="url(#aR)" stroke-dasharray="7 5"><animate attributeName="stroke-dashoffset" values="24;0" dur="1.2s" repeatCount="indefinite"/></path>
+  <path d="M${EV},${top} C${EV},${top-142} ${P-12},${top-142} ${P-12},${top-4}" fill="none" stroke="url(#gRose)" stroke-width="2.6" marker-end="url(#aR)" stroke-dasharray="7 5"><animate attributeName="stroke-dashoffset" values="24;0" dur="1.2s" repeatCount="indefinite"/></path>
+  <g font-size="12" font-weight="700"><rect x="${(CH+P)/2-78}" y="${top-76}" width="156" height="24" rx="12" fill="#fde6ec"/><text x="${(CH+P)/2}" y="${top-60}" text-anchor="middle" fill="#d23a60">↺ 점검 · 목표변경</text>
+  <rect x="${(EV+P)/2-92}" y="${top-130}" width="184" height="24" rx="12" fill="#fde6ec"/><text x="${(EV+P)/2}" y="${top-114}" text-anchor="middle" fill="#d23a60">↺ 평가 · 목표변경 → 계획 수정</text></g>
+  <!-- end paths -->
+  <path d="M${CH+16},${top} C${CH+40},${top-40} ${CL-40},${top-40} ${CL-12},${top-3}" fill="none" stroke="#13b5a6" stroke-width="2.2" marker-end="url(#aT)"/>
+  <rect x="${(CH+CL)/2-54}" y="${top-46}" width="108" height="22" rx="11" fill="#dcf6f2"/><text x="${(CH+CL)/2}" y="${top-31}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0c8f83">개입 종료 → 종결</text>
+  ${arrows}
+  <!-- counsel band -->
+  <g class="node" onclick="stageClick('${c.id}','counsel')">
+    <rect x="${CON-62}" y="${Y+74}" width="${EV-CON+124}" height="36" rx="18" fill="url(#gBand)" stroke="#d6d3fb"/>
+    <text x="${CON-46}" y="${Y+97}" font-size="12.5" font-weight="800" fill="#4b4bd8">💬 상담일지 · 모니터링</text>
+    ${dots}
+    <text x="${EV+52}" y="${Y+97}" text-anchor="end" font-size="12" font-weight="700" fill="#0c8f83">${nC}회</text>
+  </g>
+  <line x1="${CON}" y1="${bot+2}" x2="${CON}" y2="${Y+72}" stroke="#cdd0f6" stroke-dasharray="3 4"/>
+  <line x1="${EV}" y1="${bot+2}" x2="${EV}" y2="${Y+72}" stroke="#cdd0f6" stroke-dasharray="3 4"/>
+  <!-- referral branch -->
+  <path d="M${RX},${bot+3} L${RX},${Y+125}" fill="none" stroke="#f5a524" stroke-width="2.2" marker-end="url(#aO)"/>
+  <text x="${RX+8}" y="${Y+66}" font-size="11.5" fill="#b37200" font-weight="700">진행 어려움</text><text x="${RX+8}" y="${Y+81}" font-size="11.5" fill="#b37200" font-weight="700">→ 타기관 의뢰</text>
+  <g class="node" onclick="stageSheet('${c.id}','refer')">
+    <rect x="${RX-60}" y="${Y+128}" width="120" height="46" rx="14" fill="#fff" stroke="#f5a524" stroke-width="1.6" filter="url(#sh)"/>
+    <text x="${RX}" y="${Y+149}" text-anchor="middle" font-size="14" font-weight="800" fill="#1c2033">📤 의뢰서</text>
+    <text x="${RX}" y="${Y+166}" text-anchor="middle" font-size="11" fill="#b37200">${nR}건</text>
+  </g>
+  <line x1="${RX+62}" y1="${Y+151}" x2="${RX+114}" y2="${Y+151}" stroke="#f5a524" stroke-width="2.2" marker-end="url(#aO)"/>
+  <g class="node" onclick="stageSheet('${c.id}','refer')">
+    <rect x="${RX+116}" y="${Y+128}" width="120" height="46" rx="14" fill="#fff" stroke="#f5a524" stroke-width="1.6" filter="url(#sh)"/>
+    <text x="${RX+176}" y="${Y+149}" text-anchor="middle" font-size="14" font-weight="800" fill="#1c2033">📥 회신서</text>
+    <text x="${RX+176}" y="${Y+166}" text-anchor="middle" font-size="11" fill="#b37200">${nRe}건</text>
+  </g>
+  <path d="M${RX+238},${Y+151} L${CH+22},${Y+151} L${CH+22},${Y+116}" fill="none" stroke="#f5a524" stroke-width="2.2"/>
+  <path d="M${CH+22},${Y+72} L${CH+22},${bot+6}" fill="none" stroke="#f5a524" stroke-width="2.2" marker-end="url(#aO)"/>
+  <text x="${CH+30}" y="${Y+140}" font-size="11.5" fill="#b37200" font-weight="700">회신 → 개입 중간으로 재진입</text>
+  <!-- consult -->
+  <g class="node" onclick="stageSheet('${c.id}','consult')">
+    <rect x="${ME-62}" y="${Y+128}" width="160" height="46" rx="14" fill="#fff" stroke="#a35cf0" stroke-width="1.6" filter="url(#sh)"/>
+    <text x="${ME+18}" y="${Y+149}" text-anchor="middle" font-size="14" font-weight="800" fill="#1c2033">🧭 솔루션·자문의뢰</text>
+    <text x="${ME+18}" y="${Y+166}" text-anchor="middle" font-size="11" fill="#7d3fc4">${nCo}건</text>
+  </g>
+  <path d="M${ME},${bot+3} L${ME},${Y+124}" stroke="#a35cf0" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#aV)" marker-start="url(#aV)"/>
+  <path d="M${AS},${bot+3} C${AS},${Y+110} ${ME+110},${Y+110} ${ME+98},${Y+128}" stroke="#a35cf0" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#aV)"/>
+  ${STAGES.map((s,i)=>nodeOf(i)).join('')}
+  </svg>`;
+}
+
+/* ================= DOC SHELL ================= */
+let CUR=null; // {c,type,doc}
+function renderDoc(c,type,id){
+  const D=DOCS[type]; if(!D) return go(`#/c/${c.id}`);
+  let o;
+  if(type==='intake') o=c.intake;
+  else if(D.page){ CUR={c,type,doc:null}; crumb(`<span>›</span><a href="#/c/${c.id}" style="color:inherit">${esc(c.intake.name)}</a><span>›</span><b>${D.t}</b>`); return D.page(c); }
+  else { o=(c[type]||[]).find(x=>x.id===id); if(!o) return go(`#/c/${c.id}`); }
+  CUR={c,type,doc:o};
+  const idx=(c[type]||[]).indexOf(o);
+  crumb(`<span>›</span><a href="#/c/${c.id}" style="color:inherit">${esc(c.intake.name)}</a><span>›</span><b>${D.t}</b>`);
+  const r=root(o,(k,v,el,ev)=>{ if(D.onchange) D.onchange(c,o,k,v,el,ev); });
+  const side=(D.sections||[]);
+  document.getElementById('app').innerHTML=`
+  <div class="edhead"><button class="btn ghost" onclick="go('#/c/${c.id}')">← 프로세스</button>
+    <div class="ic" style="width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:${D.bg}">${D.ic}</div>
+    <div><h1>${D.t}${D.versioned&&idx>=0?` <span class="pill pri" style="font-size:13px">${idx+1}차</span>`:''}</h1><div class="hint">${esc(c.intake.name)} · ${fmtD(o.date||c.created)}</div></div>
+    <div class="sp"></div>
+    <div class="btns noprint"><button class="btn" onclick="exportDoc('print')">🖨 출력</button><button class="btn" onclick="exportDoc('word')">📄 워드 저장</button>${type!=='intake'?`<button class="btn ghost danger" onclick="delDoc()">삭제</button>`:''}</div>
+  </div>
+  <div class="${side.length?'ed':''}">
+    ${side.length?`<nav class="card side noprint">${side.map((s,i)=>`<a onclick="document.getElementById('s-${s[0]}').scrollIntoView({behavior:'smooth',block:'start'})"><span class="dot"></span>${s[1]}</a>`).join('')}</nav>`:''}
+    <div><div class="card pad" id="docbody" data-root="${r}" data-title="${esc(D.printTitle||D.t)}">${D.form(c,o)}</div>
+    ${D.footer?`<div class="bar noprint">${D.footer(c,o)}</div>`:''}</div>
+  </div>`;
+  D.after && D.after(c,o);
+}
+function delDoc(){ const {c,type,doc}=CUR; if(!confirm('이 서식을 삭제할까요?')) return; c[type]=c[type].filter(x=>x!==doc); save(); go(`#/c/${c.id}`); }
+
+/* ================= EXPORT (print / word) ================= */
+async function svgToPng(svg){
+  const bb=svg.viewBox.baseVal; const w=bb&&bb.width?bb.width:svg.clientWidth, h=bb&&bb.height?bb.height:svg.clientHeight;
+  const xml=new XMLSerializer().serializeToString(svg);
+  const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+  await new Promise(r=>{img.onload=r;img.onerror=r;});
+  const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(img,0,0,cv.width,cv.height);
+  return {src:cv.toDataURL('image/png'),w,h};
+}
+async function buildExport(src){
+  const title=src.dataset.title||'';
+  const clone=src.cloneNode(true);
+  const oi=[...src.querySelectorAll('input,select,textarea')], ci=[...clone.querySelectorAll('input,select,textarea')];
+  oi.forEach((el,i)=>{ const c=ci[i]; if(!c) return; let v=el.value; if(el.type==='datetime-local') v=v.replace('T',' '); if(el.type==='date'&&v) v=v.replace(/-/g,'.')+'.'; if(el.tagName==='SELECT') v=el.selectedIndex>0?el.options[el.selectedIndex].text:''; c.setAttribute('data-v',v); c.setAttribute('data-c',el.checked?'1':''); });
+  const os=[...src.querySelectorAll('svg.exp')], cs=[...clone.querySelectorAll('svg.exp')];
+  for(let i=0;i<os.length;i++){ const p=await svgToPng(os[i]); const im=document.createElement('img'); im.src=p.src; const mw=600; im.width=Math.min(mw,p.w); im.style.maxWidth='100%'; cs[i].replaceWith(im); }
+  clone.querySelectorAll('.noprint,button,canvas.sig,.jsonwrap').forEach(e=>e.remove());
+  clone.querySelectorAll('.chips').forEach(ch=>{ const parts=[...ch.querySelectorAll('label.chip')].map(l=>{ const inp=l.querySelector('input'); return (inp&&inp.getAttribute('data-c')?'■ ':'□ ')+l.textContent.trim(); }); const et=ch.querySelector('.etc input'); if(et&&et.getAttribute('data-v')) parts.push('('+et.getAttribute('data-v')+')'); const s=document.createElement('span'); s.textContent=parts.join('   '); ch.replaceWith(s); });
+  clone.querySelectorAll('input,select,textarea').forEach(el=>{ const s=document.createElement('span'); let v=el.getAttribute('data-v')||''; if(el.type==='checkbox'||el.type==='radio') v=el.getAttribute('data-c')?'■':'□'; s.innerHTML=nl(v); el.replaceWith(s); });
+  clone.querySelectorAll('.grid').forEach(g=>{ const t=document.createElement('table'); t.className='xt';
+    [...g.children].forEach(f=>{ const lab=f.querySelector(':scope>label'); const tr=document.createElement('tr'); if(lab){ const th=document.createElement('th'); th.textContent=lab.textContent; lab.remove(); tr.appendChild(th); } const td=document.createElement('td'); td.innerHTML=f.innerHTML; if(!lab) td.colSpan=2; tr.appendChild(td); t.appendChild(tr); });
+    g.replaceWith(t); });
+  clone.querySelectorAll('.f').forEach(f=>{ const lab=f.querySelector(':scope>label'); if(lab){ const t=document.createElement('table'); t.className='xt'; t.innerHTML=`<tr><th>${esc(lab.textContent)}</th><td></td></tr>`; lab.remove(); t.querySelector('td').innerHTML=f.innerHTML; f.replaceWith(t);} });
+  clone.querySelectorAll('.sec').forEach(s=>{ const h=document.createElement('h3'); h.textContent=(s.querySelector('.num')?s.querySelector('.num').textContent+'. ':'')+(s.querySelector('h3')?s.querySelector('h3').textContent:''); s.replaceWith(h); });
+  clone.querySelectorAll('.tbl').forEach(t=>t.className='xg');
+  return {title, body:clone.innerHTML};
+}
+const EXP_CSS=`body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;font-size:10.5pt;color:#000;margin:0}
+h1{text-align:center;font-size:18pt;margin:0 0 6px;letter-spacing:4px} .meta{text-align:right;font-size:9pt;color:#444;margin-bottom:10px}
+h3{font-size:11.5pt;margin:14px 0 6px;padding:4px 8px;background:#eef0f8;border-left:4px solid #5b5bf0}
+table{border-collapse:collapse;width:100%;margin:0 0 6px} th,td{border:1px solid #777;padding:5px 7px;vertical-align:top;text-align:left;font-size:10pt}
+table.xt th{width:22%;background:#f3f4f8;font-weight:bold} table.xg th{background:#f3f4f8}
+.hint,.sub{color:#666;font-size:9pt} .note{border:1px solid #bbb;padding:6px;margin:6px 0} img{max-width:100%} .pill{font-size:9pt} .card{border:0}
+.dircard{border:1px solid #999;padding:6px;margin:6px 0} .row{display:block} .sigimg{height:60px}
+@page{size:A4;margin:16mm 14mm}`;
+async function exportDoc(mode,node){
+  const src=node||document.getElementById('docbody'); if(!src) return;
+  toast(mode==='word'?'워드 파일을 만드는 중…':'출력 준비 중…');
+  const {title,body}=await buildExport(src);
+  const who=CUR&&CUR.c?CUR.c.intake.name:'';
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${EXP_CSS}</style></head><body><h1>${esc(title)}</h1><div class="meta">${esc(who)} · 출력일 ${fmtD(today())}</div>${body}</body></html>`;
+  if(mode==='word'){
+    const blob=new Blob(['﻿',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${who}_${title}_${today()}.doc`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  } else {
+    const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+    f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+    setTimeout(()=>{ f.contentWindow.focus(); f.contentWindow.print(); setTimeout(()=>f.remove(),2000); },400);
+  }
+}
+
+/* ================= signature pad ================= */
+function sigPad(o,key,label){
+  const id='sg'+(++NC);
+  setTimeout(()=>initSig(id,o,key),0);
+  return `<div class="f"><label>${label}</label>
+    ${o[key]?`<img class="sigimg" src="${o[key]}" alt="서명"><div class="btns noprint" style="margin-top:6px"><button class="btn sm" onclick="downloadImg('${key}')">⬇ 서명 이미지 저장</button><button class="btn sm ghost danger" onclick="CUR.doc['${key}']='';save();rerender()">다시 서명</button></div>`
+    :`<canvas class="sig noprint" id="${id}"></canvas><div class="btns noprint" style="margin-top:6px"><button class="btn sm ghost" onclick="clearSig('${id}')">지우기</button><button class="btn sm teal" onclick="commitSig('${id}','${key}')">✓ 서명 확정</button></div>`}</div>`;
+}
+function initSig(id){
+  const cv=document.getElementById(id); if(!cv) return; const r=cv.getBoundingClientRect(); cv.width=r.width*2; cv.height=r.height*2;
+  const g=cv.getContext('2d'); g.scale(2,2); g.lineWidth=2.4; g.lineCap='round'; g.lineJoin='round'; g.strokeStyle='#1c2033';
+  let draw=false,lx,ly; cv._dirty=false;
+  const pos=e=>{ const b=cv.getBoundingClientRect(); return [e.clientX-b.left,e.clientY-b.top]; };
+  cv.onpointerdown=e=>{ draw=true; [lx,ly]=pos(e); cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove=e=>{ if(!draw) return; const [x,y]=pos(e); g.beginPath(); g.moveTo(lx,ly); g.lineTo(x,y); g.stroke(); lx=x; ly=y; cv._dirty=true; };
+  cv.onpointerup=()=>{ draw=false; };
+}
+function clearSig(id){ const cv=document.getElementById(id); cv.getContext('2d').clearRect(0,0,cv.width,cv.height); cv._dirty=false; }
+function commitSig(id,key){ const cv=document.getElementById(id); if(!cv._dirty){ toast('서명을 해 주세요'); return; } CUR.doc[key]=cv.toDataURL('image/png'); CUR.doc[key+'At']=nowLocal(); save(); toast('서명이 저장되었습니다'); rerender(); }
+function downloadImg(key){ const d=CUR.doc[key]; const a=document.createElement('a'); a.href=d; a.download=`${CUR.c.intake.name}_서명_${key}_${today()}.png`; a.click(); }
+
+/* ================= backup ================= */
+function backupMenu(){
+  modal(`<h2>백업 / 복원</h2><p class="sub">모든 기록은 이 브라우저에만 저장됩니다. 정기적으로 백업 파일을 내려받아 보관하세요.</p>
+  <div class="btns"><button class="btn pri" onclick="doBackup()">⬇ 전체 백업 파일 저장(.json)</button><label class="btn">⬆ 백업 파일 불러오기<input type="file" accept=".json" hidden onchange="doRestore(this.files[0])"></label></div>
+  <div class="note warn" style="margin-top:16px">불러오기를 하면 현재 기록이 백업 파일 내용으로 바뀝니다.</div>`);
+}
+function doBackup(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'})); a.download=`JustDoIt_백업_${today()}.json`; a.click(); }
+function doRestore(f){ if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.clients) throw 0; if(!confirm('현재 기록을 백업 파일로 바꿀까요?')) return; DB=Object.assign({resources:[],draft:null},d); save(); closeModal(); go('#/'); toast('복원되었습니다'); }catch(e){ toast('올바른 백업 파일이 아닙니다'); } }; r.readAsText(f); }
+/* ---------- 작성된 서식: 정렬 · 필터 ---------- */
+function docView(c){ return c._dv=c._dv||{key:'fname',dir:'desc',types:[],q:'',from:'',to:''}; }
+function docFiltered(c){ const v=docView(c), q=v.q.trim().toLowerCase();
+  let L=allDocs(c).filter(d=>(!v.types.length||v.types.includes(d.type))&&(!v.from||d.date>=v.from)&&(!v.to||d.date<=v.to)&&(!q||(d.fname+' '+d.sum).toLowerCase().includes(q)));
+  const k=v.key, cmp=(a,b)=>k==='type'?(DOCS[a.type].t.localeCompare(DOCS[b.type].t,'ko')||a.date.localeCompare(b.date)||a.ver-b.ver):k==='date'?(a.date.localeCompare(b.date)||a.fname.localeCompare(b.fname,'ko')):a.fname.localeCompare(b.fname,'ko');
+  L.sort(cmp); if(v.dir==='desc') L.reverse(); return L; }
+function docTools(c){ const v=docView(c), all=allDocs(c); const cnt={}; all.forEach(d=>cnt[d.type]=(cnt[d.type]||0)+1);
+  const kb=(k,l)=>`<button class="btn sm ${v.key===k?'pri':'ghost'}" onclick="docSet('key','${k}')">${l}</button>`;
+  return `<div class="row" style="gap:8px;flex-wrap:wrap">
+    <span class="hint">정렬</span>${kb('fname','파일명')}${kb('date','작성일')}${kb('type','서식 종류')}
+    <button class="btn sm" onclick="docSet('dir','${v.dir==='desc'?'asc':'desc'}')" title="정렬 방향 바꾸기">${v.dir==='desc'?'↓ 내림차순':'↑ 올림차순'}</button>
+    <div class="flex1"></div>
+    <input id="docQ" placeholder="🔍 파일명·내용 검색" value="${esc(v.q)}" oninput="docSet('q',this.value,1)" style="width:200px">
+    <input type="date" value="${v.from}" onchange="docSet('from',this.value)" title="시작일" style="width:150px"><span class="hint">~</span><input type="date" value="${v.to}" onchange="docSet('to',this.value)" title="종료일" style="width:150px">
+  </div>
+  <div class="chips" style="margin-top:10px"><label class="chip ${!v.types.length?'on':''}" onclick="docSet('types',[])" style="${!v.types.length?'background:var(--pri);color:#fff;border-color:var(--pri)':''}"><span>전체 ${all.length}</span></label>
+    ${Object.keys(cnt).map(t=>{ const on=v.types.includes(t); return `<label class="chip" onclick="docToggle('${t}')" style="${on?'background:var(--pri-soft);border-color:var(--pri);color:var(--pri);font-weight:700':''}"><span>${DOCS[t].ic} ${DOCS[t].t} ${cnt[t]}</span></label>`; }).join('')}
+    ${(v.types.length||v.q||v.from||v.to)?`<button class="btn sm ghost" onclick="docReset()">필터 초기화</button>`:''}</div>`; }
+function docListHTML(c){ const L=docFiltered(c); setTimeout(()=>{ const e=document.getElementById('docCnt'); if(e) e.textContent=L.length+'건'; });
+  if(!allDocs(c).length) return '<div class="muted">아직 작성된 서식이 없습니다. 프로세스의 "사례회의"부터 시작해 보세요.</div>';
+  return L.map(d=>`<div class="doc" onclick="go('#/c/${c.id}/${d.type}/${d.id}')"><div class="ic" style="background:${DOCS[d.type].bg}">${DOCS[d.type].ic}</div><div style="min-width:0"><b style="word-break:keep-all">${esc(d.fname)}</b><small>${DOCS[d.type].t}${d.ver?` · ${d.ver}차`:''} · ${fmtD(d.date)}</small>${d.sum?`<small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px">${esc(d.sum)}</small>`:''}</div></div>`).join('')||'<div class="muted">조건에 맞는 서식이 없습니다.</div>'; }
+function docSet(k,val,onlyList){ const c=CUR.c, v=docView(c); v[k]=val; save();
+  document.getElementById('docList').innerHTML=docListHTML(c); if(!onlyList) document.getElementById('docTools').innerHTML=docTools(c); }
+function docToggle(t){ const v=docView(CUR.c); v.types=v.types.includes(t)?v.types.filter(x=>x!==t):[...v.types,t]; docSet('types',v.types); }
+function docReset(){ const c=CUR.c; c._dv={key:'fname',dir:'desc',types:[],q:'',from:'',to:''}; docSet('q',''); }
+</script>
+<script>
+/* ================= 척도 (사회복지공동모금회 척도집 기반) ================= */
+const L5A=['전혀 그렇지 않다','그렇지 않다','보통이다','어느 정도 그렇다','매우 그렇다'];
+const MH='정신건강(우울, 분노, 환각 등)';
+const SCALES = [
+ {key:'parent',name:'양육 스트레스 척도',for:'양육자',area:'자녀문제',opts:L5A,vals:[1,2,3,4,5],rev:[2,3,4,11,12,13],
+  guide:'양육을 하는데 있어서 스트레스를 묻는 질문입니다. 어머니(양육자)의 모습을 가장 잘 나타낸 부분에 체크하세요.',
+  items:['나는 외롭고 친구가 없다는 생각이 든다.','나는 우리 아이한테 좋은 부모라고 생각한다.','아이는 나를 기쁘게 하는 일을 잘한다.','아이는 나를 좋아하며 나와 가까이 있고 싶어 한다.','아이는 기대보다 나를 보고 잘 웃지 않는다.','아이는 때때로 나를 귀찮게 하려고 일을 저지른다.','아이는 기대보다 새로운 것을 배우는 속도가 느리다.','아이는 기대만큼 공부를 잘하지 못한다.','아이에게 좀 더 친밀한 감정을 갖지 못해서 괴롭다.','아이가 자기 일을 하지 않아서 결국은 내가 관여한다.','아이를 위해 어떤 일을 해주면 고마움을 아는 것 같다.','규칙적인 취침과 식습관을 가르치기가 힘들지 않았다.','아이는 아침에 잘 일어나며 기분도 괜찮아 보인다.','아이는 성가신 행동을 하는 편이다.','아이는 자기가 하기 싫어하는 일에 심하게 반발한다.','아이는 고집이 세서 친구와 잘 지내는데 문제가 있다.','아이는 변덕스럽고 기분이 쉽게 변한다.'],
+  judge(t,n){ const m=t/n; return m>=3.5?{lv:'높음',flag:2}:m>=3?{lv:'주의',flag:1}:m>=2.5?{lv:'보통',flag:0}:{lv:'낮음',flag:0}; },
+  unit:t=>`${t}점 / 85 (평균 ${(t/17).toFixed(2)})`, need:'양육 스트레스 완화 및 양육역량 강화'},
+ {key:'sgds',name:'한국판 단축형 노인 우울 척도 (SGDS-K)',for:'노인',area:MH,opts:['예','아니오'],binary:true,
+  guide:'어르신의 우울 정도에 대해 알아보고자 합니다. 해당 사항에 체크하세요.',
+  pos:[1,3,4,5,6,9,10,13,14,15],
+  items:['당신은 평소 자신의 생활에 만족합니까?','당신은 활동과 흥미가 저하되었습니까?','당신은 앞날에 대해서 희망적입니까?','당신은 대부분의 시간을 맑은 정신으로 지냅니까?','당신은 대부분의 시간이 행복하다고 느낍니까?','당신은 지금 살아있다는 것이 행복하다고 느낍니까?','당신은 가끔 낙담하고 우울하다고 느낍니까?','당신은 지금 자신의 인생이 매우 가치가 없다고 느낍니까?','당신은 인생이 매우 흥미롭다고 느낍니까?','당신은 활력이 충만하다고 느낍니까?','당신은 자주 사소한 일에 마음의 동요를 느낍니까?','당신은 자주 울고 싶다고 느낍니까?','당신은 아침에 일어나는 것이 즐겁습니까?','당신은 결정을 내리는 것이 수월합니까?','당신은 마음은 이전처럼 편안합니까?'],
+  judge(t){ return t>=8?{lv:'우울 의심',flag:2}:t>=5?{lv:'경도 우울 경향',flag:1}:{lv:'정상',flag:0}; },
+  unit:t=>`${t}점 / 15`, need:'노년기 우울감 완화 및 정서적 안정'},
+ {key:'kghq',name:'한국판 일반정신건강 척도 (KGHQ)',for:'성인',area:MH,opts:['매우 그렇다','그렇다','아니다','매우 아니다'],ghq:true,
+  guide:'최근 2~3주 동안의 상태를 그 이전과 비교하여 가장 가까운 응답 하나를 고르세요. (1~20번: KGHQ20, 21~30번: KGHQ30 추가 문항)',
+  pos:[1,3,4,7,8,11,15,16,17,18,19,20,21,22,25],
+  items:['하고 있는 일에 잘 집중할 수 있었습니까?','걱정 때문에 잠을 잘 못 잔 적이 많았습니까?','자신이 여러 면에서 쓸모 있는 역할을 잘 하고 있다고 느꼈습니까?','매사에 올바른 결정을 잘 내릴 수 있었습니까?','계속해서 긴장감을 느낀 적이 자주 있었습니까?','어려움을 극복할 수 없다고 느낀 적이 있습니까?','일상적인 활동을 즐겁게 할 수 있었습니까?','문제가 생기면 그것을 피하지 않고 맞서서 해결하려고 하였습니까?','우울감과 불행감을 느낀 적이 많습니까?','자신감이 없어졌다고 느꼈습니까?','그 전과 같은 정도로 외출을 하였습니까?','인생이 절망적이라고 느낀 적이 있습니까?','신경이 쓰여서 힘들게 느껴진 일이 많았습니까?','밤에 잠을 잘 못 이루거나 많이 설치곤 합니까?','어떤 일을 할 때 대부분의 다른 사람들이 하는 만큼 그 일을 잘 처리할 수 있었습니까?','당신과 가까운 사람들에게 따뜻함과 애정을 느낄 수 있었습니까?','자신의 미래를 희망적으로 느꼈습니까?','부지런히 생활하며 일에 전념할 수 있었습니까?','다른 사람들과 잘 지내는 것이 어렵지 않게 느껴졌습니까?','전반적으로 자신이 일을 잘 하고 있다고 느꼈습니까?','대체적으로 행복하다고 느꼈습니까?','사람들과의 대화시간을 많이 가진 편입니까?','인생이 항상 고생스러운 것으로 생각되었습니까?','자신이 가치 없는 사람이라는 생각을 자주 하였습니까?','자신의 일을 처리해온 방법에 만족하십니까?','모든 일이 한꺼번에 당신을 힘들게 한다고 느낀 적이 있습니까?','언제나 초조감이나 긴장감을 느끼는 편이었습니까?','때때로 신경이 쇠약해져서 아무것도 할 수 없던 적이 있습니까?','별 뚜렷한 이유도 없이 공포와 두려움을 느낀 적이 많습니까?','인생이 살 가치가 없게 느껴진 적이 있습니까?'],
+  judge(t,n){ const cut=n>20?9:5; return t>=cut?{lv:'정신건강 고위험',flag:2}:t>=cut-2?{lv:'경계',flag:1}:{lv:'양호',flag:0}; },
+  unit:(t,n)=>`${t}점 / ${n>20?30:20} (${n>20?'KGHQ30':'KGHQ20'})`, need:'심리·정서적 스트레스 완화 및 정신건강 회복'},
+ {key:'faces',name:'가족 적응성과 응집성 평가척도 (FACES Ⅲ)',for:'가족',area:'가족문제',opts:['거의 아니다','거의 그렇지 않다','보통이다','약간 그렇다','항상 그렇다'],vals:[1,2,3,4,5],faces:true,
+  guide:'평소 가족들과의 생활에서 느끼는 점입니다. 현재 귀하의 가족에 가장 가까운 곳에 체크하세요. (홀수 문항=응집성, 짝수 문항=적응성)',
+  items:['우리 가족은 서로에게 도움을 청한다.','우리 가족은 문제를 해결할 때 자녀들의 의견을 받아들인다.','우리 가족은 각자의 친구들을 서로 인정한다.','우리 가족은 자녀들도 자신들에 대한 교육문제 등에 대해서 어머니에게 이야기할 수 있다.','우리 가족은 우리 가족의 일에만 관심이 있다.','우리 가족은 어느 한 사람만이 아니라 식구 누구라도 가족 내에서 주도적인 역할을 할 수 있다.','우리 가족은 다른 사람들과 함께하는 것보다는 우리 가족끼리가 더 친하다.','우리 가족은 문제를 해결할 때 한 가지 방법이 아닌 여러 가지 방법을 쓴다.','우리 가족은 여가시간을 함께 보내기를 좋아한다.','우리 집에서는 자녀가 받을 벌에 대해 어머니와 자녀가 함께 이야기 나눈다.','우리 가족은 서로 매우 친하게 느낀다.','우리 집에서는 자녀들도 의사결정을 할 수 있다.','우리 집에서는 가족 행사가 있으면 가족이 모두 참여한다.','우리 집에서는 경우에 따라서는 규칙이 바뀐다.','우리 가족은 가족 모두가 함께할 수 있는 일을 쉽게 생각해 낼 수 있다.','우리 집에서는 집안일을 한 사람이 혼자 도맡아 하지 않고 식구 모두가 함께 돌아가며 한다.','우리 가족은 각자가 일을 결정할 때 다른 식구들과 상의한다.','우리 집에서는 누가 가족 내에서 주도적인 역할을 한다고 분명하게 말하기 어렵다.','가족의 단합은 매우 중요하다.','우리 집에서는 집안일에 대한 부담이 분명하게 정해져 있지 않다.'],
+  need:'가족 간 응집력 및 문제해결 적응력 향상'},
+ {key:'bdi',name:'성인 우울증 척도 (BDI)',for:'성인',area:MH,bdi:true,
+  guide:'요즈음(오늘을 포함하여 지난 일주일 동안)의 자신을 가장 잘 나타내는 문장 하나를 고르세요.',
+  items:[
+   ['나는 슬프지 않다.','나는 슬프다.','나는 항상 슬퍼서 그것을 떨쳐버릴 수 없다.','나는 너무나 슬프고 불행해서 도저히 견딜 수 없다.'],
+   ['나는 앞날에 대해서 별로 낙심하지 않는다.','나는 앞날에 대해서 비관적인 느낌이 든다.','나는 앞날에 대해 기대할 것이 아무것도 없다고 느낀다.','나의 앞날은 아주 절망적이고 나아질 가망이 없다고 느낀다.'],
+   ['나는 실패자라고 느끼지 않는다.','나는 보통 사람들보다 더 많이 실패한 것 같다.','내가 살아온 과거를 뒤돌아보면, 생각나는 것은 실패뿐이다.','나는 인간으로서 완전한 실패자인 것 같다.'],
+   ['나는 전과 같이 일상생활에 만족하고 있다.','나의 일상생활은 전처럼 즐겁지 않다.','나는 더이상 어떤 것에서도 참된 만족을 얻지 못한다.','나는 모든 것이 다 불만스럽고 지겹다.'],
+   ['나는 특별한 죄책감을 느끼지 않는다.','나는 죄책감을 느낄 때가 많다.','나는 거의 언제나 죄책감을 느낀다.','나는 항상 언제나 죄책감을 느낀다.'],
+   ['나는 벌을 받고 있다고 느끼지 않는다.','나는 아마 벌을 받을 것 같다.','나는 벌을 받아야 한다고 느낀다.','나는 지금 벌을 받고 있다고 느낀다.'],
+   ['나는 나 자신에게 실망하지 않는다.','나는 나 자신에게 실망하고 있다.','나는 나 자신이 혐오스럽다.','나는 나 자신을 증오한다.'],
+   ['내가 다른 사람보다 못한 것 같지는 않다.','나는 나의 약점이나 실수에 대해서 나 자신을 탓한다.','내가 한 일이 잘못되었을 때는 언제나 나를 탓한다.','일어나는 모든 나쁜 일들은 다 내 탓이다.'],
+   ['나는 자살 같은 것은 생각하지 않는다.','나는 자살할 생각은 하고 있으나, 실제로 하지는 않을 것이다.','나는 자살하고 싶다.','나는 기회만 있으면 자살하겠다.'],
+   ['나는 평소보다 더 울지는 않는다.','나는 전보다 더 많이 운다.','나는 요즈음 항상 운다.','나는 전에는 울고 싶을 때 울 수 있었지만, 요즈음은 울래야 울 기력조차 없다.'],
+   ['나는 요즈음 평소보다 더 짜증을 내는 편은 아니다.','나는 전보다 더 쉽게 짜증이 나고 귀찮아진다.','나는 요즈음 항상 짜증스럽다.','전에는 짜증스럽던 일이 요즈음은 너무 지쳐서 짜증조차 나지 않는다.'],
+   ['나는 다른 사람들에 대한 관심을 잃지 않고 있다.','나는 전보다 다른 사람들에 대한 관심이 줄었다.','나는 다른 사람들에 대한 관심이 거의 없어졌다.','나는 다른 사람들에 대한 관심이 없어졌다.'],
+   ['나는 평소처럼 결정을 잘 내린다.','나는 결정을 미루는 때가 전보다 더 많다.','나는 전에 비해 결정 내리는 데에 더 큰 어려움을 느낀다.','나는 더이상 아무 결정도 내릴 수가 없다.'],
+   ['나는 전보다 내 모습이 더 나빠졌다고 느끼지 않는다.','나는 나이 들어 보이거나 매력 없어 보일까봐 걱정한다.','나는 내 모습이 매력 없게 변해 버렸다고 느낀다.','나는 내가 추하게 보인다고 믿는다.'],
+   ['나는 전처럼 일을 할 수 있다.','어떤 일을 시작하려면 특별히 더 많은 노력이 든다.','무슨 일이든 하려면 나 자신을 매우 심하게 채찍질해야만 한다.','나는 전혀 아무 일도 할 수가 없다.'],
+   ['나는 평소처럼 잠을 잘 수 있다.','나는 전처럼 잠을 자지 못한다.','나는 전보다 한 두 시간 일찍 깨고 다시 잠들기 어렵다.','나는 평소보다 몇 시간이나 일찍 깨고 다시 잠들 수 없다.'],
+   ['나는 평소보다 더 피곤하지는 않다.','나는 전보다 더 쉽게 피곤해진다.','나는 무엇을 해도 언제나 피곤해진다.','나는 너무나 피곤해서 아무 일도 할 수 없다.'],
+   ['내 식욕은 평소와 다름없다.','나는 요즈음 전보다 식욕이 좋지 않다.','나는 요즈음 식욕이 많이 떨어졌다.','요즈음에는 전혀 식욕이 없다.'],
+   ['요즈음 체중이 별로 줄지 않았다.','전보다 몸무게가 2kg 가량 줄었다.','전보다 몸무게가 5kg 가량 줄었다.','전보다 몸무게가 7kg 가량 줄었다.'],
+   ['나는 건강에 대해 전보다 더 염려하고 있지는 않다.','나는 여러 가지 통증, 소화불량, 변비 등과 같은 신체적인 문제로 걱정하고 있다.','나는 건강이 매우 염려되어 다른 일은 생각하기 힘들다.','나는 건강이 너무 염려되어 다른 일은 아무것도 생각할 수 없다.'],
+   ['나는 요즈음 성(sex)에 대한 관심에 별다른 변화가 있는 것 같지는 않다.','나는 전보다 성(sex)에 대한 관심이 줄었다.','나는 전보다 성(sex)에 대한 관심이 상당히 줄었다.','나는 성(sex)에 대한 관심을 완전히 잃었다.']],
+  judge(t){ return t>=24?{lv:'심한 우울',flag:2}:t>=16?{lv:'중등도 우울',flag:2}:t>=10?{lv:'경미한 우울',flag:1}:{lv:'정상',flag:0}; },
+  unit:t=>`${t}점 / 63`, need:'우울감 완화 및 정신건강 서비스 연계'},
+ {key:'gse',name:'자기효능감 척도',for:'성인·청소년',area:MH,opts:['전혀 그렇지 않다','그렇지 않다','그렇다','매우 그렇다'],vals:[1,2,3,4],
+  guide:'귀하의 성향에 대한 생각입니다. 각 문항에 해당되는 곳에 체크하세요.',
+  items:['만약 내가 충분한 노력을 하면 나는 항상 문제를 해결할 수 있다.','어떤 어려움에도 불구하고 나는 항상 나의 목표를 달성한다.','나에게 있어 목표를 따르고 달성하는 것은 쉽다.','어떤 상황에서도 나는 자신감이 있다.','나의 능력으로 인해 나는 어떠한 예상하지 못한 상황에서도 무엇을 해야 할지를 안다.','만약 내가 노력을 한다면, 나는 나의 문제를 해결할 수 있다.','나는 어려움이 부딪히더라도 항상 평정을 유지한다.','어떤 문제에 처해도 나는 여러 가지 해결방법을 가지고 있다.','어떠한 문제에 부딪혀도 나는 해결 방법을 찾아낸다.','나는 어떤 상황이든지 그것을 다룰 수 있다.'],
+  judge(t){ return t<=20?{lv:'낮음',flag:2}:t<=25?{lv:'다소 낮음',flag:1}:t<=32?{lv:'보통',flag:0}:{lv:'높음',flag:0}; },
+  unit:t=>`${t}점 / 40`, need:'자기효능감 향상 및 문제해결 역량 강화'},
+ {key:'kadl',name:'한국형 일상생활 수행능력 척도 (K-ADL)',for:'노인·장애인',area:'일상생활',multi:true,
+  guide:'최근 1주간의 활동을 기준으로 해당되는 보기에 체크하세요. (점수가 높을수록 의존도가 높음)',
+  items:[
+   ['옷 입기','도움 없이 혼자서 옷을 옷장에서 꺼내어 입을 수 있다.','부분적으로 다른 사람의 도움을 받아 옷을 입을 수 있다.','전적으로 다른 사람의 도움에 의존한다.'],
+   ['세수하기','세 가지(세수·양치·머리감기) 모두 도움 없이 혼자서 할 수 있다.','세수와 양치질은 혼자 하지만 머리감기는 도움이 필요하다.','다른 사람의 도움 없이는 세수나 양치질을 할 수 없다.'],
+   ['목욕하기','도움 없이 혼자서 때 밀기와 샤워를 한다.','샤워는 혼자 하나, 때는 혼자 밀지 못하거나 일부 부위만 도움을 받는다.','전적으로 다른 사람의 도움에 의존한다.'],
+   ['식사하기','도움 없이 식사할 수 있다.','생선을 발라먹거나 음식을 잘라먹을 때는 도움이 필요하다.','식사 때 항상 도움이 필요하거나 튜브·수액으로 영양을 공급받는다.'],
+   ['이동','도움 없이 혼자서 방밖으로 나올 수 있다.','방밖으로 나오는데 다른 사람의 도움이나 부축이 필요하다.','들 것에 실리거나 업혀야 방밖으로 나올 수 있다.'],
+   ['화장실 사용','도움 없이 혼자서 화장실에 가고 대소변 후 닦고 옷을 입는다.','화장실 이용 과정 일부에 다른 사람의 도움을 받는다.','도움을 받아도 화장실 출입이나 실내용 변기 이용을 못한다.'],
+   ['대소변 조절','대변과 소변을 본인 스스로 조절한다.','대변이나 소변 조절을 가끔 실패할 때가 있다.','대변이나 소변을 전혀 조절하지 못한다.']],
+  judge(t,n){ return t>=n*2?{lv:'상당 의존',flag:2}:t>n?{lv:'부분 도움 필요',flag:1}:{lv:'완전 자립',flag:0}; },
+  unit:t=>`${t}점 (최소 7 ~ 최대 21)`, need:'일상생활 수행능력 유지 및 돌봄서비스 연계'},
+ {key:'kiadl',name:'한국형 수단적 일상생활 수행능력 척도 (K-IADL)',for:'노인·장애인',area:'일상생활',multi:true,
+  guide:'최근 1주간의 활동을 기준으로 해당되는 보기에 체크하세요. (점수가 높을수록 도움이 많이 필요)',
+  items:[
+   ['몸단장','(기구만 준비되면) 혼자서 빗질, 화장·면도, 손/발톱 깎기를 한다.','한 두 가지는 다른 사람의 도움을 받아야 한다.','다른 사람의 도움 없이는 모두 하지 못한다.'],
+   ['집안일','도움 없이 혼자서 집안일을 한다.','집안일을 할 때 부분적으로 다른 사람의 도움을 받는다.','집안일을 할 수 없어 전적으로 도움에 의존한다.'],
+   ['식사 준비','도움 없이 혼자서 밥과 반찬을 하고 상을 차린다.','식사준비에 부분적으로 다른 사람의 도움을 받는다.','식사준비를 할 수 없어 전적으로 도움에 의존한다.'],
+   ['빨래하기','도움 없이 혼자서 빨래를 한다.','빨래를 할 때 부분적으로 다른 사람의 도움을 받는다.','빨래를 할 수 없어 전적으로 도움에 의존한다.'],
+   ['근거리 외출','도움 없이 혼자서 근거리 외출을 한다.','혼자서는 못 하지만 도움을 받아 외출을 한다.','도움을 받아도 외출을 전혀 하지 못한다.'],
+   ['교통수단 이용','혼자서 모든 교통수단을 이용하거나 직접 운전한다.','도움을 받으면 버스나 전철은 이용할 수 있다.','도움을 받아야 택시나 승용차를 이용할 수 있다.','도움을 받아도 교통수단을 전혀 이용할 수 없다.'],
+   ['물건 사기','도움 없이 혼자서 필요한 물건을 모두 구입한다.','한두 가지는 혼자 사지만 여러 가지는 도움이 필요하다.','어떤 물건을 사든지 다른 사람이 동행해야 한다.','혼자서 쇼핑을 전혀 할 수 없어 대신 사다 주어야 한다.'],
+   ['금전관리','도움 없이 혼자서 모든 금전관리를 한다.','용돈 정도는 관리하나 큰 돈 관리는 도움을 받는다.','금전관리를 할 수 없어 전적으로 도움에 의존한다.'],
+   ['전화사용','혼자서 전화번호를 찾고 전화를 걸 수 있다.','알고 있는 전화번호 몇 개만 걸 수 있다.','전화는 받을 수 있지만 걸지는 못한다.','전화를 걸지도 받지도 못한다.'],
+   ['약 챙겨먹기','제 시간에 필요한 용량을 혼자서 챙겨먹을 수 있다.','약이 준비되어 있다면 제 시간에 혼자 먹을 수 있다.','약을 먹을 때마다 다른 사람이 항상 챙겨주어야 한다.']],
+  judge(t,n,ans){ const help=ans.filter(v=>v>1).length; return help>=4?{lv:`도움 필요 ${help}개 영역`,flag:2}:help>=1?{lv:`일부 도움 ${help}개 영역`,flag:1}:{lv:'자립',flag:0}; },
+  unit:t=>`${t}점 (최소 10)`, need:'수단적 일상생활 지원 및 재가서비스 연계'},
+ {key:'self',name:'자아존중감 척도',for:'아동·청소년',area:MH,opts:['전혀 그렇지 않다','약간 그런 것 같다','보통이다','대부분 그렇다','정말로 내 경우와 같다'],vals:[1,2,3,4,5],rev:[4,8,12,16,20,24,27,30],
+  guide:'자신에 대해 가지고 있는 생각에 대한 질문입니다. 생각과 일치하는 곳에 체크하세요.',
+  items:['나는 결심을 하고 그 결심대로 밀고 나갈 수 있다.','나는 내 또래의 친구들 사이에 인기가 있다.','부모님은 내 기분을 잘 맞춰 주신다.','나는 학교에서 실망하는 일이 가끔 있다.','나는 나에게 주어진 일에 최선을 다하려 한다.','나에겐 친구가 많다.','부모님은 나를 잘 이해해주신다.','내가 원하는 만큼 학교생활이 원만치 않다.','나는 주저하지 않고 결심할 수 있다.','누구든지 나를 좋아한다.','나는 집에서 상당히 행복하다.','나는 학교에서 가끔 화날 때가 있다.','내 문제는 주로 내가 해결할 수 있다.','나와 함께 있는 것을 다른 사람들은 좋아한다.','나는 부모님과 함께 즐거운 시간을 많이 가진다.','선생님은 나를 착하지 않다고 생각하시는 것 같다.','나는 나 자신을 잘 알고 있다.','나는 남을 재미있게 해주는 사람이다.','나는 가족들과 함께 있을 때 기분이 좋다.','나는 학교 성적에 실망이 든다.','나는 나 자신에 대해 매우 만족한다.','나는 남에게 좋은 친구이다.','우리 가족은 이 세상에서 제일 훌륭하다.','나는 학교에서 하는 일이 서툴다.','내 친구들은 내 생각을 귀담아 들어준다.','나는 좋은 딸(아들)이다.','내가 좀 더 나은 학생이면 좋겠다.','친구들은 주로 내 생각에 따른다.','부모님이 나를 자랑스러워 하실 만하다.','선생님이 설명하실 때 내가 좀 더 잘 이해할 수 있으면 좋겠다.','나는 원하면 항상 친구를 사귈 수 있다.','나는 우리 가족 중 중요한 사람이다.'],
+  judge(t,n){ const m=t/n; return m<2.5?{lv:'낮음',flag:2}:m<3?{lv:'다소 낮음',flag:1}:m<3.8?{lv:'보통',flag:0}:{lv:'높음',flag:0}; },
+  unit:(t,n)=>`${t}점 / 160 (평균 ${(t/n).toFixed(2)})`, need:'아동·청소년 자아존중감 향상'},
+];
+const SCALE=Object.fromEntries(SCALES.map(s=>[s.key,s]));
+
+/* 채점: ans = 문항별 선택 인덱스(0-based) */
+function scoreScale(s,ans){
+  ans=ans||[];
+  const n = s.key==='kghq' ? (ans.slice(20).some(v=>v!=null)?30:20) : s.items.length;
+  const answered=ans.slice(0,n).filter(v=>v!=null&&v!=='').length;
+  if(!answered) return null;
+  const complete = answered>=n;
+  let t=0;
+  if(s.faces){
+    let co=0,ad=0; ans.forEach((v,i)=>{ if(v==null) return; const x=s.vals[v]; if(i%2===0) co+=x; else ad+=x; });
+    const cl=co<=31?'유리(disengaged)':co<=37?'분리(separated)':co<=43?'연결(connected)':'밀착(enmeshed)';
+    const al=ad<=19?'경직(rigid)':ad<=24?'구조화(structured)':ad<=28?'융통(flexible)':'혼돈(chaotic)';
+    const ext=(co<=31||co>=44)+(ad<=19||ad>=29);
+    return {t:co+ad,complete,answered,n,text:`응집성 ${co}점 · ${cl} / 적응성 ${ad}점 · ${al}`,lv:ext===2?'극단형':ext===1?'중간형':'균형형',flag:ext===2?2:ext===1?1:0};
+  }
+  ans.slice(0,n).forEach((v,i)=>{ if(v==null||v==='') return; v=+v; const q=i+1;
+    if(s.binary){ const yes=v===0; t+= s.pos.includes(q)? (yes?0:1) : (yes?1:0); }
+    else if(s.ghq){ const agree=v<=1; t+= s.pos.includes(q)? (agree?0:1) : (agree?1:0); }
+    else if(s.bdi){ t+=v; }
+    else if(s.multi){ t+=v+1; }
+    else { let x=s.vals[v]; if(s.rev&&s.rev.includes(q)) x=s.vals[s.vals.length-1]+s.vals[0]-x; t+=x; }
+  });
+  const j=s.judge(t,n,ans.map(v=>v==null?0:(+v)+1));
+  const r={t,complete,answered,n,lv:j.lv,flag:j.flag,text:s.unit(t,n)};
+  if(s.bdi && +ans[8]>=1){ r.flag=2; r.alert='9번 문항(자살사고) 응답 → 즉시 위기 확인 및 전문기관 연계 필요'; }
+  return r;
+}
+
+function openScale(key){
+  const s=SCALE[key]; const o=CUR.doc; o.scales=o.scales||{}; const st=o.scales[key]=o.scales[key]||{ans:[],date:today()};
+  const r=root(st,()=>{ updScaleScore(key); save(); });
+  const n=s.items.length;
+  const rows=s.items.map((it,i)=>{
+    if(s.bdi||s.multi){ const opts=s.multi?it.slice(1):it; const lab=s.multi?it[0]:`${i+1}번`;
+      return `<div style="padding:12px 4px;border-bottom:1px dashed var(--line)"><div class="row" style="margin-bottom:7px"><span class="pill ${s.multi?'teal':'pri'}">${i+1}. ${esc(lab)}</span></div>
+      <div class="chips" style="flex-direction:column;align-items:stretch">${opts.map((x,j)=>`<label class="chip"><input type="radio" name="q${key}${i}" data-k="ans.${i}" value="${j}" ${String(st.ans[i])===String(j)?'checked':''}><span style="border-radius:10px;width:100%">${s.bdi?j:j+1}) ${esc(x)}</span></label>`).join('')}</div></div>`; }
+    return `<div class="qrow"><div class="qn">${i+1}</div><div>${esc(it)}${s.key==='kghq'&&i===20?'':''}</div><div class="opts">${s.opts.map((x,j)=>`<label class="opt" title="${esc(x)}"><input type="radio" name="q${key}${i}" data-k="ans.${i}" value="${j}" ${String(st.ans[i])===String(j)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div></div>`+(s.key==='kghq'&&i===19?`<div class="note" style="margin:12px 0">아래 21~30번은 KGHQ30 추가 문항입니다. (선택)</div>`:'');
+  }).join('');
+  modal(`<div data-root="${r}"><div class="row"><div><h2>${esc(s.name)}</h2><p class="sub" style="margin:2px 0 0">대상: ${s.for} · 관련 욕구영역: ${s.area}</p></div><div class="flex1"></div>${F.date(st,'검사일','date')}</div>
+   <div class="note" style="margin:12px 0">${esc(s.guide)}</div>
+   ${rows}</div>
+   <div class="scorebox" id="scbox"></div>
+   <div class="btns" style="justify-content:flex-end"><button class="btn ghost danger" onclick="delete CUR.doc.scales['${key}'];save();closeModal();rerender()">검사 삭제</button><button class="btn pri" onclick="closeModal();rerender()">완료</button></div>`,'wide');
+  updScaleScore(key);
+}
+function updScaleScore(key){
+  const s=SCALE[key], st=CUR.doc.scales[key], r=scoreScale(s,st.ans), el=document.getElementById('scbox'); if(!el) return;
+  el.innerHTML = r? `<div class="sc" style="color:${r.flag===2?'var(--rose)':r.flag?'#d48a00':'var(--teal)'}">${r.lv}</div><div><b>${esc(r.text)}</b><div class="hint">응답 ${r.answered}/${r.n}${r.complete?' · 완료':' · 진행 중'}</div>${r.alert?`<div class="note rose" style="margin-top:6px">⚠ ${r.alert}</div>`:''}</div>`:'<span class="muted">응답하면 결과가 자동 계산됩니다.</span>';
+}
+function scaleResults(o){
+  return SCALES.map(s=>{ const st=o.scales&&o.scales[s.key]; if(!st) return null; const r=scoreScale(s,st.ans); return r?{s,r,date:st.date}:null; }).filter(Boolean);
+}
+
+/* ================= 욕구영역 · 개입 라이브러리 ================= */
+const NEEDS=['가족문제','주거문제','알콜(약물)사용','일상생활','자녀문제','경제문제','대인관계','식생활(음식)','부부문제','고용/직업','교육','법률문제',MH,'위생문제','의료문제(질병, 장애, 건강 등)','여가·문화'];
+const NEED_LIB={
+ '여가·문화':{long:'여가·문화 활동을 통해 즐거움을 찾고 사회적 교류를 넓힌다',short:'지역 여가·문화 프로그램에 월 2회 이상 참여한다',plan:'관심 활동 탐색, 지역 프로그램·문화누리카드 정보 제공 및 참여 동행',svc:'여가·문화 프로그램',org:'복지관/주민센터 문화교실'},
+ '가족문제':{long:'가족 간 관계가 회복되어 서로 지지하는 가족이 된다',short:'가족 간 대화 시간을 주 1회 이상 갖는다',plan:'가족상담 및 가족관계 프로그램 연계, 가족 공동활동 지원',svc:'가족상담',org:'가족센터'},
+ '주거문제':{long:'안전하고 쾌적한 주거환경에서 생활한다',short:'주거환경 개선 및 주거지원 제도를 신청한다',plan:'주거실태 점검, 주거환경개선사업·임대주택 정보제공 및 신청 지원',svc:'주거환경개선',org:'행정복지센터/주거복지센터'},
+ '알콜(약물)사용':{long:'음주(약물) 문제를 조절하여 건강한 일상을 유지한다',short:'중독관리 전문기관 상담을 시작한다',plan:'중독관리통합지원센터 의뢰, 정기 상담 동행, 자조모임 연계',svc:'중독상담',org:'중독관리통합지원센터'},
+ '일상생활':{long:'일상생활을 안정적으로 유지하며 지역사회에서 생활한다',short:'일상생활 지원서비스(돌봄·가사)를 이용한다',plan:'노인맞춤돌봄·장기요양·활동지원 등 돌봄서비스 신청 및 연계',svc:'돌봄서비스',org:'행정복지센터/돌봄기관'},
+ '자녀문제':{long:'자녀가 건강하게 성장하고 안정적인 양육환경이 마련된다',short:'자녀 학습·정서 지원 서비스를 이용한다',plan:'지역아동센터·드림스타트 연계, 양육코칭 및 부모교육 제공',svc:'아동지원',org:'지역아동센터/드림스타트'},
+ '경제문제':{long:'안정적인 경제생활을 유지한다',short:'공적 급여 및 긴급지원을 신청하여 생계를 안정시킨다',plan:'수급자격 확인 및 신청 지원, 후원 연계, 가계부 작성·재무상담',svc:'공적부조/후원',org:'행정복지센터/금융복지상담센터'},
+ '대인관계':{long:'지지적인 사회관계망을 형성한다',short:'지역사회 모임·프로그램에 월 2회 이상 참여한다',plan:'자조모임·여가프로그램 연계, 이웃 관계망 형성 지원',svc:'관계망 형성',org:'지역 복지기관/주민모임'},
+ '식생활(음식)':{long:'규칙적이고 균형 잡힌 식생활을 유지한다',short:'하루 2끼 이상 규칙적인 식사를 한다',plan:'도시락·밑반찬·푸드뱅크 연계, 영양교육',svc:'식사지원',org:'푸드뱅크/급식기관'},
+ '부부문제':{long:'부부가 서로 존중하며 갈등을 건강하게 해결한다',short:'부부상담을 시작한다',plan:'부부상담 연계, 의사소통 교육 제공',svc:'부부상담',org:'가족센터/상담소'},
+ '고용/직업':{long:'안정적인 일자리를 통해 자립 기반을 마련한다',short:'취업상담 및 직업훈련에 참여한다',plan:'고용센터·자활센터 연계, 이력서 작성 및 면접 지원',svc:'취업지원',org:'고용센터/지역자활센터'},
+ '교육':{long:'필요한 교육 기회를 통해 역량을 강화한다',short:'교육 프로그램에 등록하여 참여한다',plan:'평생교육·학습지원 프로그램 정보제공 및 등록 지원',svc:'교육지원',org:'평생학습관/교육기관'},
+ '법률문제':{long:'법률문제가 해결되어 생활이 안정된다',short:'법률상담을 받는다',plan:'법률구조공단·무료법률상담 연계, 서류 준비 지원',svc:'법률상담',org:'대한법률구조공단'},
+ [MH]:{long:'심리·정서적으로 안정된 일상을 유지한다',short:'정신건강 상담을 월 2회 이상 받는다',plan:'정신건강복지센터 연계, 정서지원 상담, 위기 시 대응체계 마련',svc:'정신건강상담',org:'정신건강복지센터'},
+ '위생문제':{long:'청결한 생활환경을 유지한다',short:'집안 정리 및 청소를 주 1회 이상 실시한다',plan:'주거 청소·방역 지원, 위생관리 교육, 정기 점검',svc:'위생지원',org:'자원봉사단/행정복지센터'},
+ '의료문제(질병, 장애, 건강 등)':{long:'건강상태를 관리하며 필요한 의료서비스를 이용한다',short:'정기 진료 및 복약을 꾸준히 유지한다',plan:'의료기관 연계 및 진료 동행, 의료비 지원 신청, 복약관리',svc:'의료지원',org:'보건소/의료기관'},
+};
+function libOf(area){ return NEED_LIB[area]||{long:'욕구가 해소되어 안정된 생활을 유지한다',short:'관련 서비스를 이용한다',plan:'관련 자원 탐색 및 연계',svc:'',org:''}; }
+
+/* ================= 대상별 추가 욕구사정 (필수) ================= */
+const LV5=['매우양호','양호','보통','불량','매우불량'];
+const SUPPORT=['최대한 필요','부분 필요','불필요'];
+const LEISURE_P=['신체적 건강','심리적 안정','사회적 교류','문화적 표현가치'];
+const EDU_P=['기초문해교육','학력보완교육','직업능력향상교육','문화예술교육','인문교양교육','시민참여교육'];
+const T_COMMON_TAIL=[
+ {h:'여가문화'},
+ {t:'ta',l:'여가문화 욕구 파악 (희망 활동과 목적)',k:'leisureNeed',ph:'예) 등산 - 신체적 건강'},
+ {t:'checks',l:'여가 목적',k:'leisurePurpose',o:LEISURE_P},
+ {t:'text',l:'과거 여가문화활동 (1~3순위)',k:'leisurePast'},{t:'text',l:'현재 여가문화활동 (1~3순위)',k:'leisureNow'},
+];
+const T_EDU=[{h:'교육'},{t:'ta',l:'교육 욕구 파악 (희망 교육과 목적)',k:'eduNeed',ph:'예) 한글교실 - 기초문해교육'},{t:'checks',l:'교육 목적',k:'eduPurpose',o:EDU_P},{t:'text',l:'과거 교육활동 (1~3순위)',k:'eduPast'},{t:'text',l:'현재 교육활동 (1~3순위)',k:'eduNow'}];
+const T_INCOME_ADULT=[{h:'소득재정'},{t:'text',l:'월평균 수입액 (정부지원/본인수입/자녀도움/후원금/기타, 만원)',k:'income'},{t:'text',l:'월평균 지출액 (월세/공과금/연료비/의료비/식료품비/기타, 만원)',k:'expense'},{t:'radio',l:'경제상태',k:'econ',o:['상','중','하']},{t:'radio',l:'서비스 지원필요 (소득재정)',k:'supIncome',o:SUPPORT,req:1}];
+const TARGETS={
+ '아동·청소년':{ic:'🧒',color:'var(--sky)',fields:[
+  {h:'소득재정 (용돈)'},
+  {t:'radio',l:'총 받는 금액(월)',k:'pocketIn',o:['5천원 이하','5천~1만원','1만~5만원','5만~10만원','10만~15만원','기타'],req:1},
+  {t:'checks',l:'용돈 수입처',k:'pocketFrom',o:['모','부','(외)조모','(외)조부','(외)삼촌','이모·고모','기타']},
+  {t:'checks',l:'용돈 사용처',k:'pocketUse',o:['간식','식사','학용품','교재','취미활동','기타']},
+  {t:'radio',l:'총 사용금액(월)',k:'pocketOut',o:['5천원 이하','5천~1만원','1만~5만원','5만~10만원','10만~15만원','기타']},
+  {h:'보건의료'},
+  {t:'checks',l:'출생상태',k:'birthState',o:['정상','미숙아','과숙아','선천성 기형','선천성 질환']},
+  {t:'radio',l:'건강/발육상태',k:'growth',o:LV5,req:1},{t:'radio',l:'영양상태',k:'nutrition',o:LV5,req:1},
+  {t:'text',l:'장애유무 (질환명·발생시기)',k:'disab'},{t:'text',l:'질병유무 (질환명·발생시기)',k:'disease'},
+  {t:'text',l:'현재 약물복용 / 기타 치료상황',k:'meds'},
+  {t:'radio',l:'주 이용 의료기관',k:'hospital',o:['보건소','개인병원','종합병원']},
+  {t:'ta',l:'특징 (신체적 · 정서적 · 대인관계·행동)',k:'trait'},
+  {h:'가정생활'},
+  {t:'checks',l:'주양육자',k:'caregiver',o:['모','부','(외)조모','(외)조부','친척','기타'],req:1},
+  {t:'radio',l:'모 취업상태',k:'momJob',o:['가사','종일 취업','반나절 취업','심야까지 취업','기타']},
+  {t:'radio',l:'양육태도',k:'parenting',o:['엄격한 편','보통','허용','방임'],req:1},
+  {t:'radio',l:'가정생활습관 - 청결',k:'clean',o:LV5},{t:'radio',l:'가정생활습관 - 취침',k:'sleep',o:LV5},
+  ...T_COMMON_TAIL,
+  {h:'교육 (학교생활)'},
+  {t:'text',l:'학교명 / 학년',k:'school',req:1},
+  {t:'radio',l:'학교적응상태',k:'schoolAdj',o:LV5,req:1},{t:'radio',l:'교우관계',k:'peer',o:['매우원만','원만','보통','불량','매우불량'],req:1},
+  {t:'radio',l:'학업성취도',k:'achieve',o:['상','중상','보통','중하','하']},
+  {t:'checks',l:'문제경험',k:'problems',o:['없음','상습결석/지각','성적 부진','수업태도불량/산만','폭력(피해/가해)','도벽','집단따돌림(피해/가해)','인터넷/게임중독','기타']},
+  {h:'방과후 활동'},
+  {t:'radio',l:'주 활동 장소',k:'afterPlace',o:['외부 방과후지도기관','집','친구집','놀이터','학교','기타']},
+  {t:'checks',l:'외부 방과후 지도기관 종류',k:'afterOrg',o:['학교특기적성','복지관','공부방','사설학원','기타']},
+  {t:'radio',l:'학습지도/숙제',k:'homework',o:['가정에서 지도','가정에서 혼자','방과후 기관의 지도','하지 않는다']},
+  {t:'radio',l:'저녁식사',k:'dinner',o:['가정에서 가족과','가정에서 혼자','방과후 지도기관에서']},
+ ]},
+ '노인':{ic:'👵',color:'var(--amber)',fields:[
+  ...T_INCOME_ADULT,
+  {h:'보건의료'},
+  {t:'checks',l:'현재 병력',k:'diseases',o:['고혈압','심장질환','혈관성질환','빈혈','퇴행성관절염','디스크','골절','골다공증','류마티스','뇌혈관질환(뇌경색)','파킨슨병','마비/장애','천식','기관지질환','폐렴','결핵','백내장','녹내장','난청','신장질환','전립선질환','요실금','피부염','욕창','위장질환','간/담도질환','당뇨병','갑상선질환','우울증','불면증','치매','기타']},
+  {t:'ta',l:'병력 추가설명',k:'diseaseNote'},
+  {t:'radio',l:'통증 종류',k:'painType',o:['무통','급성','만성','국소','전신']},{t:'radio',l:'통증 강도',k:'painLv',o:['약','중','강','부정확']},
+  {t:'checks',l:'보장구',k:'aids',o:['휠체어','지팡이/워커','보청기','돋보기/안경','틀니','기타']},
+  {t:'ta',l:'투약 (현재 복용약·복용기간·병원명·진료주기·병원동행인)',k:'meds'},
+  {t:'radio',l:'건강상태',k:'health',o:['정상','요주의','이상'],req:1},
+  {t:'radio',l:'서비스 지원필요 (보건의료)',k:'supHealth',o:SUPPORT,req:1},
+  {h:'정신건강'},
+  {t:'text',l:'치매 측정도구명 / 측정결과',k:'dementia',ph:'예) K-MMSE 19점'},
+  {t:'radio',l:'치매 서비스 지원필요',k:'supDementia',o:SUPPORT,req:1},
+  {t:'text',l:'우울증 측정도구명 / 측정결과',k:'depress',ph:'예) SGDS-K 9점 (잠재적 욕구 척도와 연동 가능)'},
+  {t:'radio',l:'우울증 서비스 지원필요',k:'supDepress',o:SUPPORT,req:1},
+  {t:'ta',l:'소견',k:'mentalNote'},
+  {h:'영양'},
+  {t:'checks',l:'식사 여부',k:'meals',o:['아침','점심','저녁'],req:1},
+  {t:'checks',l:'식사 준비',k:'mealPrep',o:['본인','도시락','밑반찬','영양식','자녀','기타']},
+  {t:'radio',l:'저작 상태',k:'chew',o:['양호','불편','불량']},{t:'radio',l:'연하 상태',k:'swallow',o:['양호','불편','불량']},
+  {t:'radio',l:'영양 상태',k:'nutri',o:['상','중','하']},{t:'radio',l:'서비스 지원필요 (영양)',k:'supNutri',o:SUPPORT,req:1},
+  ...T_COMMON_TAIL, ...T_EDU,
+ ]},
+ '장애인':{ic:'♿',color:'var(--violet)',fields:[
+  ...T_INCOME_ADULT,
+  {h:'보건의료 · 치료/교육력'},
+  {t:'ta',l:'과거 치료/교육력 (병원·기관명 / 주기 / 진료내용 / 종결이유)',k:'histPast'},
+  {t:'ta',l:'현재 치료/교육 (병원·기관명 / 주기 / 진료내용)',k:'histNow',req:1},
+  {t:'text',l:'건강상태 - 현재질병',k:'disease'},{t:'ta',l:'보충설명',k:'diseaseNote'},
+  {h:'기초능력 · 일상생활능력(신변처리)'},
+  {t:'radio',l:'외모/청결유지',k:'groom',o:['자립','부분도움','전적도움']},{t:'radio',l:'일상생활(요리·빨래·청소)',k:'house',o:['자립','부분도움','전적도움'],req:1},
+  {t:'radio',l:'식사습관',k:'eat',o:['자립','부분도움','전적도움']},{t:'radio',l:'용변처리',k:'toilet',o:['자립','부분도움','전적도움'],req:1},
+  {t:'radio',l:'옷 입고 벗기',k:'dress',o:['자립','부분도움','전적도움']},
+  {t:'radio',l:'쓰기',k:'write',o:['가능','일부 가능','불가']},{t:'radio',l:'읽기',k:'read',o:['가능','일부 가능','불가']},
+  {t:'radio',l:'시간',k:'time',o:['가능','일부 가능','불가']},{t:'radio',l:'셈하기 / 돈계산',k:'count',o:['가능','일부 가능','불가']},
+  {t:'radio',l:'주로 사용하는 손',k:'hand',o:['오른손','왼손','양손']},
+  {t:'text',l:'가정 안에서 이동방법 / 주로 취하는 자세',k:'homeMove'},
+  {h:'이동능력 · 의사소통'},
+  {t:'radio',l:'대중교통 이용정도',k:'transit',o:['혼자 이용','동행 시 이용','이용 불가']},{t:'radio',l:'독립적 이동',k:'indep',o:['가능','부분 가능','불가'],req:1},
+  {t:'radio',l:'말하기',k:'speak',o:['가능','일부 가능','불가']},{t:'radio',l:'말 알아듣기',k:'listen',o:['가능','일부 가능','불가'],req:1},
+  {t:'checks',l:'말하기 안되는 경우 표현방법',k:'aac',o:['고갯짓','손짓','소리','단어']},
+  {h:'사회심리 / 사회성'},
+  {t:'ta',l:'심리적 어려움',k:'psy'},{t:'ta',l:'행동 문제 어려움',k:'behav'},{t:'ta',l:'가족 간 어려움',k:'famDiff'},{t:'ta',l:'대인관계',k:'rel'},
+  {t:'text',l:'추가 측정도구명 / 측정결과',k:'tool',ph:'예) 분야별 진단지(의료,교육,심리,언어,청력,직업)'},
+  {t:'ta',l:'종합의견',k:'summary',req:1},
+  ...T_COMMON_TAIL, ...T_EDU,
+ ]},
+};
+function targetForm(o,tg){
+  const TG=TARGETS[tg]; if(!TG) return '';
+  const base='tform';
+  let html='', open=false;
+  TG.fields.forEach(f=>{
+    if(f.h){ if(open) html+='</div>'; html+=`<div class="flab" style="margin:16px 0 8px;font-size:13.5px;color:var(--ink)">▸ ${f.h}</div><div class="grid g2">`; open=true; return; }
+    const k=`${base}.${f.k}`, l=f.l+(f.req?' <span style="color:var(--rose)">*</span>':''), cls=(f.t==='ta'||f.t==='checks'||(f.o&&f.o.length>5))?'span2':'';
+    if(f.t==='radio') html+=F.radio(o,l,k,f.o,{cls,c:'t'});
+    else if(f.t==='checks') html+=F.checks(o,l,k,f.o,{cls,c:'t'});
+    else if(f.t==='ta') html+=F.ta(o,l,k,{cls,ph:f.ph});
+    else html+=F.text(o,l,k,{cls,ph:f.ph});
+  });
+  if(open) html+='</div>';
+  html+=`<div class="flab" style="margin:18px 0 8px;font-size:13.5px;color:var(--ink)">▸ 영역별 욕구사정 (소득재정 · 보건의료 · 여가문화 · 교육)</div>`+T(o,`${base}.areaNeeds`,[{k:'area',l:'욕구 영역',t:'sel',o:['소득재정','보건의료','여가문화','교육','가정생활','기타'],w:'150px'},{k:'need',l:'욕구 내용',t:'ta'},{k:'rank',l:'우선순위',t:'sel',o:['1','2','3','4','5'],w:'90px'}],{add:'영역 욕구 추가'});
+  return html;
+}
+function targetProgress(o){
+  const tg=o.target; const T=TARGETS[tg]; if(!T) return null;
+  const req=T.fields.filter(f=>f.req); const d=o.tform||{};
+  const done=req.filter(f=>{ const v=d[f.k]; return Array.isArray(v)?v.length:!!v; }).length;
+  const hasArea=(d.areaNeeds||[]).some(r=>r.need);
+  return {done:done+(hasArea?1:0), total:req.length+1, ok:done===req.length&&hasArea};
+}
+
+</script>
+<script>
+/* ================= 가계도 · 생태도 ================= */
+/* 관계 enum : 사정기록지 가족사항 전용 */
+const REL = {
+  '본인':{g:2}, '배우자':{g:2,sp:1},
+  '부':{g:1,sex:'M',par:1}, '모':{g:1,sex:'F',par:1}, '계부':{g:1,sex:'M',par:1}, '계모':{g:1,sex:'F',par:1},
+  '조부':{g:0,sex:'M',side:'P'}, '조모':{g:0,sex:'F',side:'P'}, '외조부':{g:0,sex:'M',side:'M'}, '외조모':{g:0,sex:'F',side:'M'},
+  '형제(남)':{g:2,sex:'M',sib:1}, '자매(여)':{g:2,sex:'F',sib:1},
+  '삼촌(친가)':{g:1,sex:'M',side:'P',unc:1}, '고모':{g:1,sex:'F',side:'P',unc:1}, '외삼촌':{g:1,sex:'M',side:'M',unc:1}, '이모':{g:1,sex:'F',side:'M',unc:1},
+  '배우자의 부':{g:1,sex:'M',side:'S'}, '배우자의 모':{g:1,sex:'F',side:'S'},
+  '아들':{g:3,sex:'M',ch:1}, '딸':{g:3,sex:'F',ch:1}, '며느리':{g:3,sex:'F',inlaw:1}, '사위':{g:3,sex:'M',inlaw:1},
+  '손자':{g:4,sex:'M',gc:1}, '손녀':{g:4,sex:'F',gc:1},
+  '동거인':{g:2,other:1}, '기타 친척':{g:2,other:1},
+};
+const REL_LIST=Object.keys(REL);
+function guessRel(s){ s=String(s||'').trim(); if(REL[s]) return s;
+  const m=[['본인',/본인|당사자/],['배우자',/배우자|남편|아내|처$/],['외조부',/외조부|외할아버지/],['외조모',/외조모|외할머니/],['조부',/조부|할아버지/],['조모',/조모|할머니/],['부',/^부$|아버지|아빠|父/],['모',/^모$|어머니|엄마|母/],['아들',/아들|장남|차남|子/],['딸',/딸|장녀|차녀/],['손자',/손자/],['손녀',/손녀/],['며느리',/며느리|자부/],['사위',/사위/],['형제(남)',/형|오빠|남동생/],['자매(여)',/누나|언니|여동생|자매/],['이모',/이모/],['고모',/고모/],['외삼촌',/외삼촌/],['삼촌(친가)',/삼촌|숙부|백부/]];
+  for(const [k,re] of m) if(re.test(s)) return k; return '기타 친척'; }
+
+function buildGeno(o){
+  const fam=(o.family||[]).filter(r=>r.rel||r.name);
+  let ppl=fam.map((r,i)=>({id:'p'+i,rel:r.rel||'기타 친척',name:r.name||'',birth:r.birth||'',age:age(r.birth),sex:(REL[r.rel]&&REL[r.rel].sex)||(r.sex==='남'?'M':r.sex==='여'?'F':'U'),alive:r.alive!=='사망',cohab:r.cohab==='동거',info:[r.job,r.dis].filter(Boolean).join(' · ')}));
+  let self=ppl.find(p=>p.rel==='본인');
+  if(!self){ self={id:'self',rel:'본인',name:o.name||'본인',birth:o.birth,age:age(o.birth),sex:o.gender==='여'?'F':o.gender==='남'?'M':'U',alive:true,cohab:true,info:''}; ppl.unshift(self); }
+  if(self.sex==='U') self.sex=o.gender==='여'?'F':o.gender==='남'?'M':'U';
+  self.index=true;
+  const by=r=>ppl.filter(p=>p.rel===r);
+  const sp=by('배우자')[0]; if(sp&&sp.sex==='U') sp.sex=self.sex==='M'?'F':self.sex==='F'?'M':'U';
+  const S=118, ord=(a,b)=>String(a.birth||'9999').localeCompare(String(b.birth||'9999'));
+  // gen2
+  const sibs=[self,...ppl.filter(p=>REL[p.rel]&&REL[p.rel].sib)].sort(ord);
+  const others=ppl.filter(p=>REL[p.rel]&&REL[p.rel].other);
+  let x=0; const row2=[];
+  sibs.forEach(p=>{ p.x=x; p.g=2; row2.push(p); x+=S; if(p===self&&sp){ sp.x=x; sp.g=2; row2.push(sp); x+=S; } });
+  const sibCenter=sibs.reduce((a,p)=>a+p.x,0)/sibs.length;
+  // gen1 parents (ghost if grandparents exist without parent)
+  let fa=by('부')[0]||by('계부')[0], mo=by('모')[0]||by('계모')[0];
+  const hasP=by('조부').length||by('조모').length||by('삼촌(친가)').length||by('고모').length, hasM=by('외조부').length||by('외조모').length||by('외삼촌').length||by('이모').length;
+  if(!fa&&(hasP||mo)){ fa={id:'gf',rel:'부',name:'',sex:'M',ghost:1,alive:true}; ppl.push(fa); }
+  if(!mo&&(hasM||fa&&!fa.ghost)){ mo={id:'gm',rel:'모',name:'',sex:'F',ghost:1,alive:true}; ppl.push(mo); }
+  if(fa&&mo){ fa.x=sibCenter-S/2; mo.x=sibCenter+S/2; } else if(fa) fa.x=sibCenter; else if(mo) mo.x=sibCenter;
+  [fa,mo].forEach(p=>p&&(p.g=1));
+  const pu=ppl.filter(p=>REL[p.rel]&&REL[p.rel].unc&&REL[p.rel].side==='P').sort(ord), mu=ppl.filter(p=>REL[p.rel]&&REL[p.rel].unc&&REL[p.rel].side==='M').sort(ord);
+  pu.forEach((p,i)=>{ p.g=1; p.x=(fa?fa.x:sibCenter)-S*(pu.length-i); });
+  mu.forEach((p,i)=>{ p.g=1; p.x=(mo?mo.x:sibCenter)+S*(i+1); });
+  // spouse parents
+  const sps=[by('배우자의 부')[0],by('배우자의 모')[0]].filter(Boolean);
+  if(sps.length&&sp){ let bx=Math.max(sp.x-S/2*(sps.length-1), ...[fa,mo,...mu].filter(Boolean).map(p=>p.x+S)); sps.forEach((p,i)=>{p.g=1;p.x=bx+i*S;}); } else sps.forEach(p=>{p.g=1;p.x=x;x+=S;});
+  // gen0
+  const pg=[by('조부')[0],by('조모')[0]].filter(Boolean), mg=[by('외조부')[0],by('외조모')[0]].filter(Boolean);
+  const pGroup=[fa,...pu].filter(Boolean), mGroup=[mo,...mu].filter(Boolean);
+  const cen=g=>g.length?g.reduce((a,p)=>a+p.x,0)/g.length:sibCenter;
+  let pc=cen(pGroup), mc=cen(mGroup);
+  if(pg.length&&mg.length&&mc-pc<S*2){ pc-=(S*2-(mc-pc))/2; mc=pc+S*2; }
+  pg.forEach((p,i)=>{p.g=0;p.x=pc+(pg.length>1?(i?S/2:-S/2):0);});
+  mg.forEach((p,i)=>{p.g=0;p.x=mc+(mg.length>1?(i?S/2:-S/2):0);});
+  // gen3 children + in-laws
+  const kids=ppl.filter(p=>REL[p.rel]&&REL[p.rel].ch).sort(ord);
+  const inl=ppl.filter(p=>REL[p.rel]&&REL[p.rel].inlaw);
+  const row3=[]; kids.forEach(k=>{ row3.push(k); const m=inl.find(p=>!p.used&&((p.rel==='며느리'&&k.sex==='M')||(p.rel==='사위'&&k.sex==='F'))); if(m){ m.used=1; m.spouseOf=k.id; row3.push(m);} });
+  inl.filter(p=>!p.used).forEach(p=>row3.push(p));
+  const cc=sp?(self.x+sp.x)/2:self.x;
+  row3.forEach((p,i)=>{p.g=3;p.x=cc+(i-(row3.length-1)/2)*S;});
+  const gks=ppl.filter(p=>REL[p.rel]&&REL[p.rel].gc).sort(ord);
+  const anchor=row3.find(p=>p.spouseOf)||row3[0];
+  const gc0=anchor?(anchor.spouseOf?(anchor.x+row3.find(q=>q.id===anchor.spouseOf).x)/2:anchor.x):cc;
+  gks.forEach((p,i)=>{p.g=4;p.x=gc0+(i-(gks.length-1)/2)*S;});
+  // others (동거인 등) to far right of gen2
+  const maxX=Math.max(...ppl.filter(p=>p.x!=null).map(p=>p.x));
+  others.forEach((p,i)=>{p.g=2;p.x=maxX+S*(i+1);});
+  // normalize
+  const used=ppl.filter(p=>p.x!=null);
+  const gens=[...new Set(used.map(p=>p.g))].sort();
+  const minX=Math.min(...used.map(p=>p.x)), maxX2=Math.max(...used.map(p=>p.x));
+  const gy={}; gens.forEach((g,i)=>gy[g]=70+i*150);
+  used.forEach(p=>{ p.x=Math.round(p.x-minX+80); p.y=gy[p.g]; delete p.used; });
+  const G=o.geno||{};
+  const unions=[];
+  if(fa&&mo) unions.push({a:fa.id,b:mo.id,status:G.parentMarriage||'혼인',children:sibs.map(p=>p.id)});
+  else if(fa||mo) unions.push({a:(fa||mo).id,b:null,children:sibs.map(p=>p.id)});
+  if(pg.length) unions.push({a:pg[0].id,b:pg[1]&&pg[1].id,status:'혼인',children:pGroup.map(p=>p.id)});
+  else if(pu.length&&fa) {}
+  if(mg.length) unions.push({a:mg[0].id,b:mg[1]&&mg[1].id,status:'혼인',children:mGroup.map(p=>p.id)});
+  if(sps.length===2) unions.push({a:sps[0].id,b:sps[1].id,status:'혼인',children:sp?[sp.id]:[]});
+  unions.push({a:self.id,b:sp?sp.id:null,status:sp?(G.selfMarriage||'혼인'):null,children:row3.filter(p=>!REL[p.rel].inlaw).map(p=>p.id)});
+  row3.filter(p=>p.spouseOf).forEach(p=>unions.push({a:p.spouseOf,b:p.id,status:'혼인',children:anchor&&anchor.id===p.id?gks.map(q=>q.id):[]}));
+  if(!row3.some(p=>p.spouseOf)&&gks.length&&row3[0]) unions.push({a:row3[0].id,b:null,children:gks.map(q=>q.id)});
+  const rels=(G.rels||[]).filter(r=>r.a&&r.b&&r.type).map(r=>({a:(used.find(p=>p.name===r.a||p.rel===r.a)||{}).id,b:(used.find(p=>p.name===r.b||p.rel===r.b)||{}).id,type:r.type})).filter(r=>r.a&&r.b);
+  return {width:maxX2-minX+160,height:70+gens.length*150,people:used,unions,relations:rels};
+}
+
+function genoSVG(m){
+  if(!m||!m.people||!m.people.length) return '<div class="empty">가족사항을 입력하면 가계도가 자동으로 그려집니다.</div>';
+  const P=Object.fromEntries(m.people.map(p=>[p.id,p])), R=23;
+  let out='';
+  // household boundary
+  const hh=m.people.filter(p=>p.cohab&&!p.ghost);
+  if(hh.length>1){ const xs=hh.map(p=>p.x), ys=hh.map(p=>p.y); out+=`<rect x="${Math.min(...xs)-48}" y="${Math.min(...ys)-40}" width="${Math.max(...xs)-Math.min(...xs)+96}" height="${Math.max(...ys)-Math.min(...ys)+108}" rx="26" fill="rgba(19,181,166,.06)" stroke="#13b5a6" stroke-dasharray="6 5" stroke-width="1.5"/>`; }
+  // unions
+  m.unions.forEach(u=>{
+    const a=P[u.a], b=u.b&&P[u.b]; if(!a) return;
+    const ly=a.y+R+16; let mx=a.x;
+    if(b){ mx=(a.x+b.x)/2;
+      out+=`<path d="M${a.x},${a.y+R} V${ly} H${b.x} V${b.y+R}" fill="none" stroke="#3a3f5c" stroke-width="2" ${u.status==='동거'?'stroke-dasharray="6 4"':''}/>`;
+      if(u.status==='이혼') out+=`<path d="M${mx-8},${ly+9} l8,-18 M${mx},${ly+9} l8,-18" stroke="#f0567a" stroke-width="2.2"/>`;
+      if(u.status==='별거') out+=`<path d="M${mx-4},${ly+9} l8,-18" stroke="#f0567a" stroke-width="2.2"/>`;
+      if(u.status==='사별') out+=`<text x="${mx}" y="${ly-4}" text-anchor="middle" font-size="10" fill="#8a90a8">사별</text>`;
+    }
+    const ch=(u.children||[]).map(id=>P[id]).filter(Boolean); if(!ch.length) return;
+    const sy=ch[0].y-R-22, top=b?ly:a.y+R;
+    out+=`<path d="M${mx},${top} V${sy}" stroke="#3a3f5c" stroke-width="2" fill="none"/>`;
+    const xs=ch.map(c=>c.x).concat([mx]); out+=`<path d="M${Math.min(...xs)},${sy} H${Math.max(...xs)}" stroke="#3a3f5c" stroke-width="2"/>`;
+    ch.forEach(c=>out+=`<path d="M${c.x},${sy} V${c.y-R}" stroke="#3a3f5c" stroke-width="2"/>`);
+  });
+  // emotional relations
+  const RS={'친밀':'#13b5a6','갈등':'#f0567a','단절':'#8a90a8','소원':'#a35cf0','밀착':'#3b9cf5'};
+  (m.relations||[]).forEach(r=>{ const a=P[r.a], b=P[r.b]; if(!a||!b) return;
+    const dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L; let px=-uy, py=ux; if(py>0||(py===0&&px>0)){ px=-px; py=-py; } if(Math.abs(dy)>Math.abs(dx)){ px=-Math.abs(uy); py=0; }
+    const off=Math.min(70,30+L/6), mx=(a.x+b.x)/2+px*off, my=(a.y+b.y)/2+py*off;
+    const sx=a.x+ux*(R+6)+px*10, sy=a.y+uy*(R+6)+py*10, ex=b.x-ux*(R+6)+px*10, ey=b.y-uy*(R+6)+py*10;
+    const d=`M${sx},${sy} Q${mx},${my} ${ex},${ey}`; const col=RS[r.type]||'#999';
+    if(r.type==='갈등') out+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="2 3 8 3"/>`;
+    else if(r.type==='단절') out+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="10 8"/>`;
+    else if(r.type==='소원') out+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="2 4"/>`;
+    else out+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="${r.type==='밀착'?5:3.5}" opacity=".85"/>`;
+    const lx=(sx+2*mx+ex)/4, ly=(sy+2*my+ey)/4; out+=`<rect x="${lx-16}" y="${ly-9}" width="32" height="17" rx="8" fill="#fff" stroke="${col}" stroke-width="1"/><text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${col}">${esc(r.type)}</text>`; });
+  // people
+  m.people.forEach(p=>{
+    const fill=p.ghost?'#fff':p.alive===false?'#e9eaf0':p.index?'#eceafe':'#fff', st=p.ghost?'#b8bdd3':p.index?'#5b5bf0':'#3a3f5c', da=p.ghost?'stroke-dasharray="4 3"':'';
+    let sh='';
+    if(p.sex==='M') sh=`<rect x="${p.x-R}" y="${p.y-R}" width="${R*2}" height="${R*2}" rx="3" fill="${fill}" stroke="${st}" stroke-width="2.2" ${da}/>`+(p.index?`<rect x="${p.x-R-5}" y="${p.y-R-5}" width="${R*2+10}" height="${R*2+10}" rx="5" fill="none" stroke="${st}" stroke-width="1.6"/>`:'');
+    else if(p.sex==='F') sh=`<circle cx="${p.x}" cy="${p.y}" r="${R}" fill="${fill}" stroke="${st}" stroke-width="2.2" ${da}/>`+(p.index?`<circle cx="${p.x}" cy="${p.y}" r="${R+5}" fill="none" stroke="${st}" stroke-width="1.6"/>`:'');
+    else sh=`<path d="M${p.x},${p.y-R-3} L${p.x+R+3},${p.y} L${p.x},${p.y+R+3} L${p.x-R-3},${p.y} Z" fill="${fill}" stroke="${st}" stroke-width="2.2" ${da}/>`;
+    if(p.alive===false) sh+=`<path d="M${p.x-R+3},${p.y-R+3} L${p.x+R-3},${p.y+R-3} M${p.x+R-3},${p.y-R+3} L${p.x-R+3},${p.y+R-3}" stroke="#3a3f5c" stroke-width="2"/>`;
+    out+=`<g>${sh}<text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${p.index?'#5b5bf0':'#1c2033'}">${p.ghost?'?':(p.age!==''&&p.age!=null?p.age:'')}</text>
+      <text x="${p.x}" y="${p.y+R+(p.index?22:18)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2033">${esc(p.name||'')}</text>
+      <text x="${p.x}" y="${p.y+R+(p.index?36:32)}" text-anchor="middle" font-size="10.5" fill="#8a90a8">${esc(p.rel)}${p.info?' · '+esc(p.info.slice(0,14)):''}</text></g>`;
+  });
+  const W=Math.max(m.width,420), H=m.height+30;
+  return `<svg class="exp" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" font-family="Pretendard,Malgun Gothic,sans-serif"><rect width="${W}" height="${H}" fill="#fff" opacity="0"/>${out}</svg>`;
+}
+const GENO_LEGEND=`<div class="legend"><span>□ 남성</span><span>○ 여성</span><span>◇ 미상</span><span>⧈ 이중테두리 = 주사례 대상자</span><span>✕ 사망</span><span>// 이혼 · / 별거 · ┄ 동거(사실혼)</span><span style="color:#13b5a6">┄ 녹색 점선 박스 = 동거 가구</span><span>도형 안 숫자 = 나이</span></div>`;
+
+/* ---------- 생태도 ---------- */
+const STRENGTH=['강함','보통','약함','갈등'];
+const DIRS=['자원→당사자','당사자→자원','상호'];
+function ecoSVG(eco,opt={}){
+  const W=860,H=540,cx=W/2,cy=H/2,CR=78,NR=50;
+  const nodes=(eco.nodes||[]).filter(n=>n.name);
+  const base=opt.base?Object.fromEntries((opt.base.nodes||[]).filter(n=>n.name).map(n=>[n.name,n])):null;
+  const removed=base?Object.values(base).filter(b=>!nodes.some(n=>n.name===b.name)):[];
+  const all=[...nodes.map(n=>({...n})),...removed.map(n=>({...n,gone:1}))];
+  const L=all.filter(n=>n.kind!=='formal'), Rr=all.filter(n=>n.kind==='formal');
+  const place=(arr,a0,a1)=>arr.forEach((n,i)=>{ const t=arr.length===1?(a0+a1)/2:a0+(a1-a0)*i/(arr.length-1); const rad=t*Math.PI/180; const rx=300, ry=205; n.x=cx+rx*Math.cos(rad); n.y=cy+ry*Math.sin(rad); });
+  place(Rr,-62,62); place(L,242,118);
+  let lines='', circles='';
+  all.forEach(n=>{
+    const dx=n.x-cx, dy=n.y-cy, d=Math.hypot(dx,dy), ux=dx/d, uy=dy/d;
+    const x1=cx+ux*(CR+4), y1=cy+uy*(CR+4), x2=n.x-ux*(NR+4), y2=n.y-uy*(NR+4);
+    const s=n.strength||'보통'; const col=n.gone?'#c5c9da':s==='갈등'?'#f0567a':n.kind==='formal'?'#13b5a6':'#7c6cf7';
+    let attr=`stroke="${col}" fill="none" stroke-linecap="round"`;
+    if(n.gone) attr+=` stroke-width="2" stroke-dasharray="3 6"`;
+    else if(s==='강함') attr+=` stroke-width="6"`; else if(s==='보통') attr+=` stroke-width="2.8"`; else if(s==='약함') attr+=` stroke-width="2.4" stroke-dasharray="7 7"`; else attr+=` stroke-width="2.6"`;
+    const ms=n.dir==='당사자→자원'?'':(n.dir==='자원→당사자'||n.dir==='상호')?`marker-start="url(#eArr${n.kind==='formal'?'T':'V'}${s==='갈등'?'R':''})"`:'';
+    const me=(n.dir==='당사자→자원'||n.dir==='상호')?`marker-end="url(#eArr${n.kind==='formal'?'T':'V'}${s==='갈등'?'R':''})"`:'';
+    if(s==='갈등'&&!n.gone){ // zigzag
+      const seg=12, len=Math.hypot(x2-x1,y2-y1), k=Math.floor(len/seg); let p=`M${x1},${y1}`; const px=-uy, py=ux;
+      for(let i=1;i<k;i++){ const t=i/k, sx=x1+(x2-x1)*t, sy=y1+(y2-y1)*t, o=(i%2?6:-6); p+=` L${sx+px*o},${sy+py*o}`; } p+=` L${x2},${y2}`;
+      lines+=`<path d="${p}" ${attr} ${ms} ${me}/>`;
+    } else lines+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${n.gone?attr:attr+' '+ms+' '+me}/>`;
+    let badge='';
+    if(base&&!n.gone){ const b=base[n.name]; if(!b) badge=['NEW','#22b573']; else if((b.strength||'보통')!==(n.strength||'보통')||(b.dir||'')!==(n.dir||'')) badge=['변화','#f5a524']; }
+    if(n.gone) badge=['종료','#8a90a8'];
+    const fill=n.gone?'#f6f7fa':n.kind==='formal'?'#e6f8f5':'#efedfe', stc=n.gone?'#d3d6e3':n.kind==='formal'?'#13b5a6':'#7c6cf7';
+    const nm=String(n.name); const l1=nm.length>6?nm.slice(0,6):nm, l2=nm.length>6?nm.slice(6,12):'';
+    circles+=`<g><circle cx="${n.x}" cy="${n.y}" r="${NR}" fill="${fill}" stroke="${stc}" stroke-width="2" ${n.gone?'stroke-dasharray="4 4"':''}/>
+      <text x="${n.x}" y="${n.y-(l2?6:0)+(n.type?-4:4)}" text-anchor="middle" font-size="13" font-weight="800" fill="${n.gone?'#9aa0b8':'#1c2033'}">${esc(l1)}</text>
+      ${l2?`<text x="${n.x}" y="${n.y+10+(n.type?-4:0)}" text-anchor="middle" font-size="13" font-weight="800" fill="#1c2033">${esc(l2)}</text>`:''}
+      ${n.type?`<text x="${n.x}" y="${n.y+(l2?24:16)}" text-anchor="middle" font-size="10.5" fill="#8a90a8">${esc(n.type)}</text>`:''}
+      ${badge?`<rect x="${n.x+22}" y="${n.y-NR-4}" width="38" height="18" rx="9" fill="${badge[1]}"/><text x="${n.x+41}" y="${n.y-NR+9}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${badge[0]}</text>`:''}</g>`;
+  });
+  const mem=(eco.members||[]).slice(0,5);
+  const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
+  return `<svg class="exp" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" font-family="Pretendard,Malgun Gothic,sans-serif">
+   <defs>${mk('eArrT','#13b5a6')}${mk('eArrV','#7c6cf7')}${mk('eArrTR','#f0567a')}${mk('eArrVR','#f0567a')}
+   <radialGradient id="eC"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1f0ff"/></radialGradient></defs>
+   <text x="40" y="32" font-size="13" font-weight="800" fill="#7c6cf7">◀ 비공식적 자원</text>
+   <text x="${W-40}" y="32" text-anchor="end" font-size="13" font-weight="800" fill="#13b5a6">공식적 자원 ▶</text>
+   ${eco.date?`<text x="${cx}" y="32" text-anchor="middle" font-size="12" fill="#8a90a8">${fmtD(eco.date)} ${esc(eco.label||'')}</text>`:''}
+   ${lines}
+   <circle cx="${cx}" cy="${cy}" r="${CR}" fill="url(#eC)" stroke="#5b5bf0" stroke-width="3"/>
+   <circle cx="${cx}" cy="${cy}" r="${CR+7}" fill="none" stroke="#5b5bf0" stroke-width="1.2" opacity=".5"/>
+   <text x="${cx}" y="${cy-(mem.length?14:0)+5}" text-anchor="middle" font-size="16" font-weight="800" fill="#1c2033">${esc(eco.center||'당사자')}</text>
+   ${mem.length?`<text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="10.5" fill="#6b7090">${esc(mem.slice(0,3).join(' · '))}</text>${mem.length>3?`<text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="10.5" fill="#6b7090">${esc(mem.slice(3).join(' · '))}</text>`:''}`:''}
+   ${circles}
+  </svg>`;
+}
+const ECO_LEGEND=`<div class="legend"><span><b style="display:inline-block;width:26px;border-top:6px solid #555;vertical-align:middle"></b> 강한 관계</span><span><b style="display:inline-block;width:26px;border-top:3px solid #555;vertical-align:middle"></b> 보통</span><span><b style="display:inline-block;width:26px;border-top:3px dashed #555;vertical-align:middle"></b> 약한 관계</span><span style="color:#f0567a">∿∿ 갈등</span><span>→ 화살표 = 자원(에너지)의 흐름</span><span style="color:#13b5a6">● 공식(오른쪽)</span><span style="color:#7c6cf7">● 비공식(왼쪽)</span></div>`;
+function ecoFromAssess(c,a){
+  const toN=(arr,kind)=>(arr||[]).filter(r=>r.name).map(r=>({name:r.name,kind,type:r.type||'',strength:r.strength||'보통',dir:r.dir||'자원→당사자',note:r.note||''}));
+  return {center:c.intake.name, members:(a.family||[]).filter(f=>f.cohab==='동거'&&f.rel!=='본인').map(f=>`${f.rel}${f.name?'('+f.name+')':''}`), nodes:[...toN(a.resFormal,'formal'),...toN(a.resInformal,'informal')]};
+}
+
+</script>
+<script>
+/* ================= 서식 정의 ================= */
+const ROUTES=['당사자 직접 요청','사례관리자 직접 발굴','기관 내 타 부서 의뢰','타기관 의뢰','주변권유','기타'];
+const CTYPE=['지역사회기관 방문','가정방문','내방','전화'];
+const HTYPE=['소년소녀가구','독거노인','조손가구','한부모세대','북한이탈주민','공동체가구','노인부부가구','청장년1인가구','부부중심가구','미혼모부가구','장애인가구','다문화가구','기타'];
+const AID=['생계급여수급자','생계급여조건부수급자','의료급여 1종','의료급여 2종','주거급여수급자','교육급여수급자','차상위','저소득','일반','특례자'];
+const RESULT=['사례관리(위기)','사례관리(집중)','사례관리(일반)','서비스(무료급식·프로그램·일시지원)','정보제공','의뢰','미선정','기타'];
+const RES_TYPES=['공공기관','행정복지센터','의료기관','복지기관','교육기관','종교단체','자원봉사','후원','가족·친척','이웃','친구','직장','자조모임','기타'];
+const latest=(c,t)=>{ const a=c[t]||[]; return a[a.length-1]; };
+const clone=o=>JSON.parse(JSON.stringify(o||null));
+const famCols=(enumRel)=>[
+  enumRel?{k:'rel',l:'관계',t:'sel',o:REL_LIST,w:'118px'}:{k:'rel',l:'관계',w:'90px',ph:'예) 본인, 모'},
+  {k:'name',l:'성명',w:'90px'}, ...(enumRel?[{k:'sex',l:'성별',t:'sel',o:['남','여'],w:'68px'}]:[]),
+  {k:'birth',l:'생년월일',t:'date',w:'138px'},{k:'job',l:'직업'},{k:'dis',l:'장애/질병'},
+  {k:'cohab',l:'동거여부',t:'sel',o:['동거','비동거'],w:'92px'}, ...(enumRel?[{k:'alive',l:'생존',t:'sel',o:['생존','사망'],w:'80px'}]:[]),{k:'note',l:'비고'}];
+
+/* ---------- 접수기록지 ---------- */
+function newIntake(){ return {dt:nowLocal(),family:[{rel:'본인',cohab:'동거'}],gender:''}; }
+function intakeForm(o){
+  return `${sec(1,'상담 정보')}
+  <div class="grid g2">${F.dt(o,'상담일시','dt')}${F.text(o,'상담자','worker')}
+  ${F.radio(o,'접수경로','route',ROUTES,{cls:'span2',etc:'routeEtc',etcph:'의뢰부서/기관/권유자'})}
+  ${F.radio(o,'상담유형','ctype',CTYPE,{cls:'span2',c:'t'})}</div>
+  ${sec(2,'인적사항')}
+  <div class="grid g3">${F.text(o,'성명 *','name')}${F.date(o,'생년월일','birth')}${F.radio(o,'성별','gender',['남','여'])}
+  ${F.text(o,'등본주소','addr1',{cls:'span3'})}${F.text(o,'실거주주소','addr2',{cls:'span3'})}
+  ${F.text(o,'연락처 (집/직장)','tel')}${F.text(o,'휴대전화','phone')}</div>
+  ${sec(3,'가족사항')}${T(o,'family',famCols(false),{add:'가족 추가'})}
+  ${sec(4,'가구 및 공공부조')}
+  <div class="grid">${F.checks(o,'가구유형','htype',HTYPE,{c:'t',etc:'htypeEtc'})}${F.checks(o,'공공부조','aid',AID,{c:'a'})}</div>
+  ${sec(5,'당사자 욕구 및 결과')}
+  <div class="grid">${F.ta(o,'당사자 욕구','need',{h:96})}
+  ${F.radio(o,'결과','result',RESULT,{c:'r',etc:'resultEtc'})}${F.ta(o,'스크리닝 판정결과','screening')}</div>`;
+}
+
+/* ---------- 사정기록지 ---------- */
+const ADL_ITEMS=[
+ ['대변 가리기',['거의 가리지 못한다(관장)','가끔 실수한다(주1회)','정상']],['소변 가리기',['거의 가리지 못한다(요도관)','가끔 실수한다(주1회)','정상']],
+ ['세수/머리빗기/양치질/면도',['도움이 필요하다','(도구가 주어지면) 혼자서 가능']],['화장실 사용',['도움이 필요하다','도움이 필요하지만 혼자 할 수 있다','혼자서 가능하다']],
+ ['식사',['혼자서는 불가능하다','약간의 도움이 필요하다','혼자서 가능하다']],['바닥↔의자 옮겨가기',['전적으로 도움 필요, 앉지도 못함','상당한 도움 필요, 앉을 수는 있음','약간의 도움이 필요하다','혼자서 가능하다']],
+ ['보행',['보행이 불가능하다','휠체어로 혼자 이동 가능','한 사람의 부축으로 보행 가능','혼자서 보행 가능']],['옷입기',['전적으로 도움이 필요하다','약간의 도움이 필요하다','혼자서 옷입기 가능']],
+ ['계단 오르내리기',['불가능하다','부축을 받으면 가능하다','혼자서 가능하다']],['목욕하기',['혼자서 불가능하다','혼자서 가능하다']],
+ ...['시장 보기, 쇼핑','교통수단 이용','돈 관리','집안 일하기, 기구사용','음식준비','전화사용','약복용'].map(x=>[x,['불가능','많은 도움이 필요','약간 도움이 필요','혼자서 가능']])];
+const ADL_MAX=ADL_ITEMS.reduce((a,x)=>a+x[1].length-1,0);
+function adlTotal(o){ return ADL_ITEMS.reduce((a,x,i)=>a+(o.adl&&o.adl[i]!==undefined&&o.adl[i]!==''?+o.adl[i]:0),0); }
+const INC=[['inc_salary','월급'],['inc_public','공적부조'],['inc_support','후원금'],['inc_family','자녀(친척)의 경제적 지원'],['inc_etc','기타수입(폐품수집 등)']];
+const EXP=[['ex_rent','집세(임대료)'],['ex_house','주거관리비(수도·전기·가스·난방 등)'],['ex_debt','부채 상환'],['ex_med','의료비'],['ex_edu','교육비'],['ex_tel','통신비(인터넷·핸드폰 등)'],['ex_food','식비(외식비 포함)'],['ex_save','저축·보험'],['ex_etc','기타']];
+const sum=(o,arr)=>arr.reduce((a,[k])=>a+(Number(String(o[k]||'').replace(/,/g,''))||0),0);
+
+function assessForm(c,o){
+  const g=buildGeno(o);
+  const model=o.genoCustom||g;
+  const eco=ecoFromAssess(c,o);
+  const sr=scaleResults(o), flags=sr.filter(x=>x.r.flag>0);
+  const tp=targetProgress(o);
+  const sugg=age(o.birth)!==''&&age(o.birth)<19?'아동·청소년':age(o.birth)>=65?'노인':o.disYN==='장애'?'장애인':'';
+  return `
+  ${sec(1,'의뢰 및 상담자')}
+  <div class="grid g3">${F.dt(o,'상담일시','dt')}${F.text(o,'상담자','worker')}${F.radio(o,'유형','kind',['신규','재사정'])}
+  ${F.radio(o,'접수경로','route',ROUTES,{cls:'span3',etc:'routeEtc'})}</div>
+
+  ${sec(2,'일반적인 특성')}
+  <div class="grid g4">${F.text(o,'성명','name')}${F.date(o,'생년월일','birth')}<div class="f"><label>나이</label><input readonly value="${age(o.birth)!==''?age(o.birth)+'세':''}"></div>${F.radio(o,'성별','gender',['남','여'])}
+  ${F.text(o,'주소','addr',{cls:'span4'})}
+  ${F.radio(o,'종교','religion',['기독교','천주교','불교','없다','기타'],{cls:'span2'})}${F.radio(o,'학력','edu',['무학','초등','중학교','고등학교','대학 재학','대졸이상'],{cls:'span2'})}
+  ${F.radio(o,'학력 상태','eduSt',['졸업','재학','중퇴'],{cls:'span2'})}${F.text(o,'직업','job',{cls:'span2'})}</div>
+  <div class="dircard" style="margin-top:14px;border-color:#d6d3fb;background:linear-gradient(180deg,#fbfaff,#fff)">
+    <div class="h"><span class="pill pri">주 대상</span><b>사정 주 대상 선택</b><span class="hint">선택 시 대상별 추가 사정이 <b style="color:var(--rose)">필수</b>로 활성화됩니다${sugg?` · 추천: <b>${sugg}</b>`:''}</span></div>
+    ${F.radio(o,'','target',['해당없음','아동·청소년','노인','장애인'],{c:'r'})}
+  </div>
+  <div class="flab" style="margin-top:16px">가족사항 <span class="hint">· 관계는 목록에서 선택하세요 (가계도 자동 작성용)</span>${(c.intake.family||[]).length?` <button class="btn sm ghost noprint" onclick="importFamily()">↺ 접수기록지 가족사항 불러오기</button>`:''}</div>
+  ${T(o,'family',famCols(true),{add:'가족 추가'})}
+  <div class="grid g3" style="margin-top:12px">${F.text(o,'전화번호','phone')}${F.text(o,'긴급연락처 성명','emName')}${F.text(o,'긴급연락처 관계 / 번호','emRel')}
+  ${F.radio(o,'세대유형','htype',['독거노인','노부부','조손','한부모','장애인','일반','기타'],{cls:'span3',c:'t',etc:'htypeEtc'})}
+  ${F.checks(o,'보호구분','protect',['국민기초생활보장수급자','의료보호 1종','의료보호 2종','자활사업','보훈대상','조건부수급자','교육특례','의료특례','저소득','일반','기타'],{cls:'span3',c:'a'})}
+  ${F.radio(o,'주거소유','house',['자가','전세','영구임대','월세','기타'],{cls:'span2',etc:'houseEtc',etcph:'보증금/월세 등'})}${F.text(o,'경제상황 - 수입원','incSrc',{ph:'예) 근로+공공부조'})}</div>
+
+  ${sec('G','가계도','<span class="pill teal">가족사항으로 자동 작성</span>')}
+  <div class="row noprint" style="margin-bottom:8px;flex-wrap:wrap">${F.sel(o,'본인-배우자 관계','geno.selfMarriage',['혼인','동거','별거','이혼','사별'])}${F.sel(o,'부-모 관계','geno.parentMarriage',['혼인','동거','별거','이혼','사별'])}
+   <div class="flex1"></div><div class="tabs"><button class="on" onclick="toggleJson('geno',this)">그림</button><button onclick="toggleJson('geno',this,1)">JSON</button></div></div>
+  <div class="draw" id="genoBox" style="padding:12px">${genoSVG(model)}</div>
+  <div class="jsonwrap noprint" id="genoJson" style="display:none"><textarea class="jsonbox" id="genoTxt">${esc(JSON.stringify(model,null,1))}</textarea>
+   <div class="btns" style="margin-top:6px"><button class="btn sm pri" onclick="applyGenoJson()">JSON 적용</button><button class="btn sm" onclick="CUR.doc.genoCustom=null;save();rerender()">가족사항 기준으로 재생성</button><span class="hint">${o.genoCustom?'⚠ 직접 수정한 JSON이 적용 중입니다':'좌표(x,y)·관계(unions)·정서관계(relations)를 직접 고칠 수 있습니다'}</span></div></div>
+  ${GENO_LEGEND}
+  <div class="flab" style="margin-top:10px">정서적 관계선 <span class="hint">(선택) 성명 또는 관계로 입력</span></div>
+  ${T(o,'geno.rels',[{k:'a',l:'구성원 A',ph:'예) 모'},{k:'b',l:'구성원 B',ph:'예) 본인'},{k:'type',l:'관계',t:'sel',o:['친밀','밀착','갈등','소원','단절'],w:'120px'}],{add:'관계선 추가'})}
+  ${F.ta(o,'가계도 설명','genoNote',{ph:'결혼상태, 형제순위, 가족 구성과 구조 분석'})}
+
+  ${sec('E','생태도','<span class="pill teal">6. 자원활용상황으로 자동 작성</span>')}
+  <div class="draw" id="ecoBox" style="padding:8px">${ecoSVG(eco)}</div>${ECO_LEGEND}
+  <div class="hint">이 생태도가 <b>사전(기준) 생태도</b>가 됩니다. 이후 변화는 [생태도 변화]에서 날짜별로 기록합니다.</div>
+
+  ${sec('F','가족사회 관계망')}
+  <div class="grid">${F.ta(o,'1) 개인력 — 본인 life history (출생, 학력, 건강, 직업, 결혼 등 시차 순)','hist1',{h:110})}
+  ${F.ta(o,'2) 가족력 및 관계망 — 가족 구성원의 life history와 영향력, 역할관계','hist2',{h:110})}
+  ${F.ta(o,'3) 사회적 관계망 — 갈등·친밀·협조·지원 관계 (경제적 / 심리·정서적)','hist3',{h:110})}</div>
+
+  ${sec(3,'신체·정신건강 영역',qButton(o,'health'))}
+  <div class="row" style="margin-bottom:8px"><b>일상생활 수행</b><span class="pill pri" id="adlSum">${adlTotal(o)} / ${ADL_MAX}</span><span class="hint">Barthel ADL index 참고 · 해당 칸을 누르세요</span></div>
+  <table class="tbl adl"><thead><tr><th>항목</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+  ${ADL_ITEMS.map((it,i)=>`<tr><td>${it[0]}</td>${[0,1,2,3].map(s=>it[1][s]?`<td><input type="radio" id="adl${i}_${s}" name="adl${i}" data-k="adl.${i}" value="${s}" ${String((o.adl||[])[i])===String(s)?'checked':''}><label for="adl${i}_${s}">${it[1][s]}</label></td>`:'<td class="na">—</td>').join('')}</tr>`).join('')}
+  </tbody></table>
+  <div class="grid g3" style="margin-top:14px">${F.radio(o,'건강정도','healthLv',['건강','허약','질환'])}${F.radio(o,'장애유무','disYN',['장애','비장애'])}${F.radio(o,'장애인 등록여부','disReg',['예','아니오'])}
+  ${F.text(o,'장애종류','disKind')}${F.text(o,'장애등급(정도)','disGrade')}${F.text(o,'장애시기 / 원인','disWhen')}
+  ${F.radio(o,'입원력','hosp',['유','무'],{etc:'hospWhy',etcph:'사유'})}${F.checks(o,'사용중인 보장구','aidsUse',['무','목발','의족','의수','Brace','전동휠체어','보행보조차','기타'],{cls:'span2'})}
+  ${F.text(o,'필요한 보장구','aidsNeed',{cls:'span3'})}
+  ${F.checks(o,'과거력','pastHx',['약물 부작용','관절염','요통, 좌골통','천식','결핵','고혈압','당뇨','알레르기','간염','뇌졸중'],{cls:'span3',c:'a',etc:'pastHxEtc'})}
+  ${F.checks(o,'현병력','curHx',['악성 종양','관절염','요통, 좌골통','당뇨','간염, 간경변','갑상선질환','고혈압','뇌졸중','치매','협심증','천식','결핵','만성기관지염','소화성 궤양','디스크','백내장','만성 신장질환','골절'],{cls:'span3',c:'a',etc:'curHxEtc'})}
+  ${F.text(o,'치료기관','clinic')}${F.text(o,'현재복용약물','meds',{cls:'span2'})}
+  ${F.checks(o,'주호소','complaint',['불면증','weakness','오한','고열','두통','현기증','호흡곤란','기침','식욕부진','변비','설사','관절통','구토','배뇨곤란','안구건조'],{cls:'span3',etc:'complaintEtc'})}
+  ${F.text(o,'정신사회력 - 흡연 (pack/day × years)','smoke')}${F.text(o,'정신사회력 - 음주 (병 × years)','drink')}${F.radio(o,'지남력','orient',['유','무'])}
+  ${F.checks(o,'지남력 저하 영역','orientArea',['사람','시간','장소'])}${F.text(o,'정서','mood',{cls:'span2',ph:'예) 불안, 초조, 안정'})}
+  ${F.ta(o,'종합평가','healthSum',{cls:'span3'})}</div>
+
+  ${sec(4,'경제영역',qButton(o,'econ'))}
+  <div class="grid g2"><table class="tbl"><thead><tr><th>수입</th><th style="width:150px">금액(원)</th></tr></thead><tbody>${INC.map(([k,l])=>`<tr><td>${l}</td><td><input data-k="${k}" value="${esc(o[k]||'')}" inputmode="numeric" placeholder="0"></td></tr>`).join('')}<tr><td><b>합계</b></td><td><b id="incSum">${won(sum(o,INC))}</b></td></tr></tbody></table>
+  <table class="tbl"><thead><tr><th>지출</th><th style="width:150px">금액(원)</th></tr></thead><tbody>${EXP.map(([k,l])=>`<tr><td>${l}</td><td><input data-k="${k}" value="${esc(o[k]||'')}" inputmode="numeric" placeholder="0"></td></tr>`).join('')}<tr><td><b>합계</b></td><td><b id="expSum">${won(sum(o,EXP))}</b></td></tr></tbody></table></div>
+  <div id="econNote" style="margin-top:8px">${econNote(o)}</div>
+  <div class="grid g2" style="margin-top:10px">${F.text(o,'부채현황 - 금액','debtAmt')}${F.text(o,'부채현황 - 사유','debtWhy')}${F.ta(o,'종합평가','econSum',{cls:'span2'})}</div>
+
+  ${sec(5,'욕구',qButton(o,'need'))}
+  ${F.checks(o,'대상자 주요욕구','needsChecked',NEEDS,{c:'r',etc:'needsEtc'})}
+  <div class="flab" style="margin-top:12px">합의된 욕구 <span class="hint">· 2개 이상, 1~3순위</span></div>
+  ${T(o,'needs',[{k:'rank',l:'우선순위',t:'sel',o:['1','2','3','4','5'],w:'84px'},{k:'area',l:'욕구영역',t:'sel',o:[...NEEDS,'기타'],w:'150px'},{k:'content',l:'욕구내용',t:'ta'},{k:'pref',l:'탐색된 선호',t:'ta'},{k:'barrier',l:'장애물 사정',t:'ta'},{k:'plan',l:'장애물 극복을 위한 실천계획',t:'ta'}],{add:'합의된 욕구 추가'})}
+
+  ${sec('P','잠재적 욕구 (척도 검사)','<span class="pill rose">해당 시 체크</span>')}
+  <p class="hint" style="margin-top:-4px">필요한 척도를 눌러 검사하세요. 결과가 위험·주의 수준이면 잠재적 욕구로 표시되고, 개입계획 방향에 반영할 수 있습니다.</p>
+  <div class="sgrid">${SCALES.map(s=>{ const st=o.scales&&o.scales[s.key]; const r=st&&scoreScale(s,st.ans);
+    return `<div class="scard ${r?'done':''}" onclick="openScale('${s.key}')"><b>${esc(s.name)}</b><small>${s.for} · ${s.items.length}문항</small>
+     <div class="res">${r?`<span class="pill ${r.flag===2?'rose':r.flag?'amber':'green'}">${esc(r.lv)}</span> <span class="hint">${esc(r.text)}</span>`:'<span class="hint">미검사</span>'}</div></div>`; }).join('')}</div>
+  <div style="margin-top:14px">${flags.length?`<div class="flab">🔎 확인된 잠재적 욕구</div>${flags.map(x=>{ const added=(o.needs||[]).some(n=>n.src===x.s.key);
+    return `<div class="dircard"><div class="h"><span class="pill ${x.r.flag===2?'rose':'amber'}">${esc(x.r.lv)}</span><b>${esc(x.s.need)}</b><span class="hint">${esc(x.s.name)} · ${esc(x.r.text)} · ${fmtD(x.date)}</span><div class="flex1"></div>
+    ${added?'<span class="pill green">✓ 욕구 반영됨</span>':`<button class="btn sm rose noprint" onclick="addPotential('${x.s.key}')">＋ 합의된 욕구로 추가</button>`}</div>${x.r.alert?`<div class="note rose">⚠ ${esc(x.r.alert)}</div>`:''}<div class="hint">관련 영역: ${esc(x.s.area)}</div></div>`; }).join('')}`:'<div class="note ok">현재 위험·주의 수준의 척도 결과가 없습니다.</div>'}</div>
+
+  ${sec('T','대상별 추가 사정', o.target&&o.target!=='해당없음'?`<span class="pill ${tp&&tp.ok?'green':'rose'}">${tp?(tp.ok?'✓ 필수항목 완료':`필수 ${tp.done}/${tp.total}`):''}</span>`:'')}
+  ${o.target&&o.target!=='해당없음'?`<div class="note ${tp&&tp.ok?'ok':'rose'}" style="margin-bottom:10px">${TARGETS[o.target].ic} <b>${o.target}</b> 대상 추가 욕구사정은 <b>의무</b>입니다. <span style="color:var(--rose)">*</span> 표시 항목과 영역별 욕구를 반드시 작성해 주세요.</div>${targetForm(o,o.target)}`:`<div class="note">2. 일반적인 특성에서 <b>주 대상</b>(아동·청소년 / 노인 / 장애인)을 선택하면 해당 추가 사정지가 열립니다.</div>`}
+
+  ${sec(6,'자원활용상황','<span class="pill teal">→ 생태도 자동 반영</span>')}
+  <div class="flab">공식적 자원 <span class="hint">(국가·지자체 관리·감독·운영 – 공공·민간자원) · 생태도 오른쪽</span> <button class="btn sm ghost noprint" onclick="pickResource('resFormal','공식')">📚 자원목록에서 선택</button></div>
+  ${T(o,'resFormal',resCols(),{add:'공식 자원 추가'})}
+  <div class="flab" style="margin-top:14px">비공식적 자원 <span class="hint">(친구·친척·이웃·자원봉사자·종교단체 등) · 생태도 왼쪽</span> <button class="btn sm ghost noprint" onclick="pickResource('resInformal','비공식')">📚 자원목록에서 선택</button></div>
+  ${T(o,'resInformal',resCols(),{add:'비공식 자원 추가'})}
+
+  ${sec(7,'당사자의 강점 및 사회복지사 의견')}
+  <div class="grid">
+  <div class="f"><label>척도활용 유무</label><div class="note">${sr.length?sr.map(x=>`■ ${esc(x.s.name)} : ${esc(x.r.text)} (${esc(x.r.lv)})`).join('<br>'):'□ 미사용'}</div></div>
+  ${F.ta(o,'척도활용 이유','scaleWhy')}
+  ${F.radio(o,'사례관리 수준','level',['일반 사례관리','집중 사례관리','위기 사례관리'],{c:'r'})}
+  ${F.ta(o,'당사자 강점','strength',{h:96})}
+  ${F.ta(o,"W'er Comment (사회복지사 의견)",'comment',{h:120})}</div>
+
+  ${sec('D','개입계획 방향','<span class="pill pri">자동 생성 → 개입계획서로 연결</span>')}
+  <div class="note" style="margin-bottom:10px">욕구 · 잠재적 욕구(척도) · 대상별 추가 사정 · 경제/ADL · 강점 · 자원을 분석해 <b>욕구–장기목표–단기목표–실행계획–욕구점수–우선순위</b>를 제안합니다. 자유롭게 수정하세요.</div>
+  <div class="btns noprint" style="margin-bottom:10px"><button class="btn pri" onclick="genDirection()">✨ 개입계획 방향 자동 생성</button><button class="btn teal" onclick="planFromAssess()">🎯 이 방향으로 개입계획서 작성</button></div>
+  ${o.dirSummary?`<div class="dircard" style="background:#fbfaff"><div class="h"><span class="pill pri">요약</span><b>개입 방향</b></div><div style="white-space:pre-wrap">${nl(o.dirSummary)}</div></div>`:''}
+  ${T(o,'direction',[{k:'prio',l:'우선순위',w:'70px'},{k:'need',l:'욕구',t:'ta'},{k:'long',l:'장기목표',t:'ta'},{k:'short',l:'단기목표',t:'ta'},{k:'plan',l:'실행계획',t:'ta'},{k:'score',l:'욕구점수 (1~10)',w:'80px',t:'number'}],{add:'방향 추가',empty:'[✨ 자동 생성]을 누르세요'})}`;
+}
+const resCols=()=>[{k:'name',l:'자원명',w:'150px'},{k:'type',l:'유형',t:'sel',o:RES_TYPES,w:'120px'},{k:'note',l:'지원 내용'},{k:'strength',l:'관계 강도',t:'sel',o:STRENGTH,w:'96px'},{k:'dir',l:'흐름',t:'sel',o:DIRS,w:'128px'}];
+function econNote(o){ const i=sum(o,INC), e=sum(o,EXP); if(!i&&!e) return ''; const d=i-e; return `<div class="note ${d<0?'rose':'ok'}">월 수입 ${won(i)}원 − 지출 ${won(e)}원 = <b>${d<0?'적자 ':'잉여 '}${won(Math.abs(d))}원</b>${d<0?' → 경제문제가 개입계획 방향에 반영됩니다':''}</div>`; }
+function toggleJson(k,btn,show){ btn.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===btn)); document.getElementById(k+'Json').style.display=show?'block':'none'; document.getElementById(k+'Box').style.display=show?'none':'block'; }
+function applyGenoJson(){ try{ CUR.doc.genoCustom=JSON.parse(document.getElementById('genoTxt').value); save(); rerender(); toast('JSON이 적용되었습니다'); }catch(e){ toast('JSON 형식이 올바르지 않습니다'); } }
+function importFamily(){ const o=CUR.doc, c=CUR.c; if((o.family||[]).filter(f=>f.name).length&&!confirm('현재 가족사항을 접수기록지 내용으로 바꿀까요?')) return;
+  o.family=(c.intake.family||[]).map(f=>({...f,rel:guessRel(f.rel),sex:''})); if(!o.family.some(f=>f.rel==='본인')) o.family.unshift({rel:'본인',name:o.name,birth:o.birth,cohab:'동거'}); save(); rerender(); }
+function addPotential(key){ const s=SCALE[key], o=CUR.doc, st=o.scales[key], r=scoreScale(s,st.ans);
+  o.needs=o.needs||[]; o.needs.push({rank:String(o.needs.length+1),area:s.area,content:`[잠재적 욕구] ${s.need} — ${s.name} ${r.lv} (${r.text})`,src:key});
+  o.needsChecked=o.needsChecked||[]; if(!o.needsChecked.includes(s.area)) o.needsChecked.push(s.area); save(); rerender(); toast('합의된 욕구에 추가되었습니다'); }
+
+/* 개입계획 방향 자동 생성 */
+const AREA_MAP={'소득재정':'경제문제','보건의료':'의료문제(질병, 장애, 건강 등)','여가문화':'대인관계','교육':'교육','가정생활':'가족문제'};
+function genDirection(){
+  const c=CUR.c, o=CUR.doc;
+  if((o.direction||[]).some(d=>d.need)&&!confirm('기존 개입계획 방향을 새로 생성한 내용으로 바꿀까요?')) return;
+  const items={};
+  const put=(area,need,score,plan,srcTag)=>{ const k=area||need; const L=libOf(area);
+    const svcRes=DB.resources.find(r=>r.field===area);
+    const cur=items[k]; if(cur&&cur.score>=score){ if(srcTag&&!cur.tags.includes(srcTag)) cur.tags.push(srcTag); return; }
+    items[k]={area,need,score,long:L.long,short:L.short,plan:[plan,L.plan].filter(Boolean).join(' / '),svc:svcRes?svcRes.service||L.svc:L.svc,org:svcRes?svcRes.name:L.org,tags:[...(cur?cur.tags:[]),srcTag].filter(Boolean)}; };
+  (o.needs||[]).filter(n=>n.area||n.content).forEach(n=>{ const r=+n.rank||4; put(n.area,n.content||n.area,Math.max(5,10-r),n.plan,n.src?'척도':'합의욕구'); });
+  scaleResults(o).filter(x=>x.r.flag>0).forEach(x=>put(x.s.area,`[잠재] ${x.s.need}`,x.r.flag===2?8:6,'',`척도:${x.s.name}`));
+  if(o.target&&TARGETS[o.target]) ((o.tform||{}).areaNeeds||[]).filter(r=>r.need).forEach(r=>{ const a=AREA_MAP[r.area]||r.area; put(a,`[${o.target}] ${r.need}`,Math.max(5,10-(+r.rank||4)),'',`대상별:${o.target}`); });
+  if(sum(o,EXP)>sum(o,INC)&&sum(o,INC)>=0&&sum(o,EXP)>0) put('경제문제','월 지출이 수입보다 많아 생계 안정이 필요함',7,'','경제영역');
+  const adl=adlTotal(o), adlN=(o.adl||[]).filter(v=>v!==undefined&&v!=='').length; if(adlN>=8&&adl<ADL_MAX*0.6) put('일상생활',`일상생활 수행 지원 필요 (ADL ${adl}/${ADL_MAX})`,7,'','ADL');
+  (o.needsChecked||[]).forEach(a=>{ if(!Object.values(items).some(i=>i.area===a)) put(a,a,5,'','주요욕구'); });
+  const arr=Object.values(items).sort((a,b)=>b.score-a.score).slice(0,7);
+  o.direction=arr.map((x,i)=>({prio:String(i+1),need:x.need,area:x.area,long:x.long,short:x.short,plan:x.plan,score:String(x.score),svc:x.svc,org:x.org,tags:x.tags.join(', ')}));
+  const st=(o.strength||'').split(/\n|\./).map(s=>s.trim()).filter(Boolean)[0];
+  const flagN=scaleResults(o).filter(x=>x.r.flag>0).length;
+  o.dirSummary=`${c.intake.name}님은 ${st?`"${st}" 등의 강점을 지니고 있으며, `:''}사정 결과 ${arr.length}개의 개입 욕구가 확인되었습니다.${flagN?` 척도 검사에서 ${flagN}건의 잠재적 욕구가 발견되었습니다.`:''}
+우선 「${arr[0]?arr[0].need:'-'}」${arr[1]?`, 「${arr[1].need}」`:''}을(를) 중심으로 개입하며, ${(o.resFormal||[]).filter(r=>r.name).length?'기존 공식 자원':'공식 자원'}과 ${(o.resInformal||[]).filter(r=>r.name).length?'비공식 지지체계':'새로운 비공식 지지체계'}를 활용해 당사자가 주체적으로 목표를 달성하도록 지원합니다.${o.level?` (${o.level})`:''}`;
+  save(); rerender(); toast('개입계획 방향이 생성되었습니다');
+}
+function planFromAssess(){ const o=CUR.doc; if(!(o.direction||[]).some(d=>d.need)){ toast('먼저 개입계획 방향을 생성해 주세요'); return; } newDoc(CUR.c.id,'plan',{fromAssess:o.id}); }
+
+/* ---------- 개입계획서 ---------- */
+const PLAN_COLS=[{k:'need',l:'욕구',t:'ta'},{k:'long',l:'장기목표',t:'ta'},{k:'short',l:'단기목표',t:'ta'},{k:'plan',l:'실행계획',t:'ta'},{k:'svc',l:'서비스',w:'90px'},{k:'org',l:'기관',w:'100px'},{k:'period',l:'기간 및 주기',w:'110px',ph:'예) 1~6월 / 월2회'},{k:'role',l:'당사자 역할',t:'ta'},{k:'score',l:'욕구점수',w:'64px',t:'number'},{k:'prio',l:'순위',w:'54px'}];
+const dirToPlan=d=>({need:d.need,long:d.long,short:d.short,plan:d.plan,svc:d.svc||'',org:d.org||'',period:'',role:'',score:d.score,prio:d.prio,area:d.area});
+function changedRows(src){ // 점검/평가 → 계획 행
+  return (src.rows||[]).filter(r=>r.status!=='종결').map(r=>({need:r.need,long:r.long,short:r.status==='변경'&&r.newShort?r.newShort:r.short,plan:r.status==='변경'&&r.change?r.change:r.plan,svc:r.svc||'',org:r.org||'',period:'',role:r.role||'',score:r.after||r.score||'',prio:r.prio||'',area:r.area,changed:r.status==='변경'}));
+}
+function lastChangeSource(c){ const all=[...(c.check||[]).map(x=>({...x,_t:'check'})),...(c.eval||[]).map(x=>({...x,_t:'eval'}))].filter(x=>(x.rows||[]).some(r=>r.status&&r.status!=='유지')||x.result==='실행계획 재수립').sort((a,b)=>String(b.date).localeCompare(String(a.date))); return all[0]; }
+function planForm(c,o){
+  const a=latest(c,'assess'), src=lastChangeSource(c);
+  return `${sec(1,'기본정보')}
+  <div class="grid g4">${F.text(o,'성명','name')}${F.date(o,'생년월일','birth')}${F.date(o,'일시','date')}${F.text(o,'사례관리자','worker')}</div>
+  ${o.srcNote?`<div class="note" style="margin-top:10px">📎 ${esc(o.srcNote)}</div>`:''}
+  ${sec(2,'욕구 및 목표 · 실행계획')}
+  <div class="btns noprint" style="margin-bottom:10px">${a?`<button class="btn" onclick="planLoad('assess')">↺ 사정기록지 개입계획 방향 불러오기</button>`:''}${src?`<button class="btn rose" onclick="planLoad('change')">↺ 전차 ${src._t==='check'?'점검':'평가'}기록지 불러오기 (${fmtD(src.date)})</button>`:''}<button class="btn ghost" onclick="planSort()">↕ 욕구점수로 순위 정렬</button></div>
+  ${T(o,'rows',PLAN_COLS,{add:'욕구 추가',empty:'사정기록지에서 불러오거나 행을 추가하세요'})}
+  <p class="hint">욕구점수: 가장 필요하다 10점 ~ 적게 필요하다 1점 · 가장 높은 점수가 1순위 · 가구원이 2인 이상이면 당사자 역할에 &lt;주사례당사자&gt;, &lt;당사자의 00&gt;으로 구분</p>
+  ${sec(3,'계약 및 동의')}
+  <div class="note">사례관리 동의서는 <b>별도 서식</b>으로 작성·출력하고 서명을 받습니다. <button class="btn sm teal noprint" onclick="consentFor('${o.id}')">✍️ 이 계획으로 동의서 작성</button></div>`;
+}
+function planLoad(kind){ const c=CUR.c,o=CUR.doc; if((o.rows||[]).some(r=>r.need)&&!confirm('현재 내용을 불러온 내용으로 바꿀까요?')) return;
+  if(kind==='assess'){ const a=latest(c,'assess'); o.rows=(a.direction||[]).map(dirToPlan); o.srcNote=`사정기록지(${fmtD(a.date)})의 개입계획 방향에서 불러옴`; }
+  else { const s=lastChangeSource(c); o.rows=changedRows(s); o.srcNote=`${s._t==='check'?'점검':'평가'}기록지(${fmtD(s.date)}) 결과 [${s.result||'-'}] 반영 — 변경된 목표를 수정하세요`; }
+  save(); rerender(); }
+function planSort(){ const o=CUR.doc; (o.rows||[]).sort((a,b)=>(+b.score||0)-(+a.score||0)).forEach((r,i)=>r.prio=String(i+1)); save(); rerender(); }
+function consentFor(pid){ newDoc(CUR.c.id,'consent',{planId:pid}); }
+
+/* ---------- 동의서 ---------- */
+function consentForm(c,o){
+  const p=(c.plan||[]).find(x=>x.id===o.planId)||latest(c,'plan');
+  return `<div style="max-width:760px;margin:0 auto">
+  <div class="grid g3">${F.text(o,'성명','name')}${F.date(o,'작성일','date')}${F.text(o,'사례관리자','worker')}</div>
+  ${p?`<div class="flab" style="margin-top:16px">합의된 개입계획 (${fmtD(p.date)})</div><table class="tbl view"><thead><tr><th>순위</th><th>욕구</th><th>단기목표</th><th>당사자 역할</th></tr></thead><tbody>${(p.rows||[]).map(r=>`<tr><td>${esc(r.prio)}</td><td>${nl(r.need)}</td><td>${nl(r.short)}</td><td>${nl(r.role)}</td></tr>`).join('')}</tbody></table>`:''}
+  <div class="dircard" style="margin-top:16px;padding:20px"><h3 style="text-align:center;margin:0 0 12px">사례관리 동의서</h3>
+   <b>- 사례관리자의 역할 -</b>
+   <p>· 귀하와 합의된 내용 이외의 목적으로 개인정보가 노출되지 않도록 하겠습니다.<br>· 모든 사례관리 내용은 귀하와의 합의하에 진행하도록 하겠습니다.<br>· 본 기관은 귀하의 사회복지 요구를 해결하기 위해 최선의 사례관리 서비스를 제공하도록 노력하겠습니다.</p>
+   <b>- 당사자 -</b>
+   <p>· 본인은 사례관리 서비스의 계획 및 진행내용에 대한 설명을 충분히 듣고 이해했습니다.<br>· 본인은 계획된 목표를 성취하기 위해 적극적으로 참여하고 협력하겠습니다.<br>· 본 동의서 작성일로부터 기관에서 제공하는 사례관리 서비스를 제공받는 것에 동의합니다.</p>
+  </div>
+  <div class="grid g3" style="margin-top:14px">${F.text(o,'당사자 성명','cname')}${F.text(o,'보호자 성명','gname')}${F.text(o,'보호자 관계','grel')}</div>
+  <div class="grid g3" style="margin-top:14px">${sigPad(o,'sigClient','당사자 서명')}${sigPad(o,'sigGuardian','보호자 서명 (해당 시)')}${sigPad(o,'sigWorker','사례관리자 서명')}</div>
+  <p class="hint">당사자가 미성년자이거나 직접 서명이 어려운 경우 보호자가 서명하고 관계를 적습니다. 서명은 이미지(PNG)로 별도 저장할 수 있습니다.</p></div>`;
+}
+
+/* ---------- 점검 / 평가 ---------- */
+const RESULT_ALL=['유지','재사정(재상정)','실행계획 재수립','종결'];
+function checkForm(c,o,isEval){
+  const anyChange=(o.rows||[]).some(r=>r.status&&r.status!=='유지');
+  const opts=anyChange?RESULT_ALL.slice(1):RESULT_ALL;
+  const v=validateCheck(o);
+  return `${sec(1,'기본정보')}
+  <div class="grid g4">${F.text(o,'성명','name')}${F.date(o,'생년월일','birth')}${F.date(o,isEval?'평가일자':'점검일자','date')}${F.text(o,'사례관리자','worker')}</div>
+  ${o.srcNote?`<div class="note" style="margin-top:10px">📎 ${esc(o.srcNote)}</div>`:''}
+  ${sec(2,'욕구별 '+(isEval?'평가':'점검'),'<span class="pill pri">개입계획서 연동</span>')}
+  <div class="btns noprint" style="margin-bottom:10px"><button class="btn" onclick="checkLoadPlan()">↺ 개입계획서 다시 불러오기</button><button class="btn teal" onclick="checkLoadMonitor()">📈 모니터링(상담일지)에서 실행내용 불러오기</button></div>
+  ${(o.rows||[]).map((r,i)=>`<div class="dircard" style="border-left:4px solid ${r.status==='변경'?'var(--amber)':r.status==='종결'?'var(--rose)':'var(--teal)'}">
+    <div class="h"><span class="pill pri">${esc(r.prio||i+1)}순위</span><b style="flex:1">${esc((r.need||'').slice(0,60))}</b>
+      ${F.radio(o,'',`rows.${i}.status`,['유지','변경','종결'],{c:r.status==='종결'?'r':r.status==='변경'?'a':'t'}).replace('class="f ','class="f noprint ')}</div>
+    <div class="grid g3">${F.ta(o,'욕구',`rows.${i}.need`)}${F.ta(o,'장기목표',`rows.${i}.long`)}${F.ta(o,'단기목표',`rows.${i}.short`)}
+    ${F.ta(o,'실행내용',`rows.${i}.exec`,{cls:'span2',h:90})}${F.ta(o,'당사자 및 사례관리자 의견',`rows.${i}.opinion`,{h:90})}
+    ${isEval?`${F.num(o,'욕구변화도 · 전 (/10)',`rows.${i}.before`)}${F.num(o,'욕구변화도 · 후 (/10)',`rows.${i}.after`)}${F.num(o,'목표달성도 (/10)',`rows.${i}.achieve`)}`:''}
+    <div class="f span3"><label>판정</label><div><span class="pill ${r.status==='변경'?'amber':r.status==='종결'?'rose':'teal'}">${esc(r.status||'유지')}</span></div></div>
+    ${r.status&&r.status!=='유지'?`${F.ta(o,`<span style="color:var(--rose)">*</span> ${r.status==='변경'?'변경 내용 (수정할 목표·실행계획)':'종결 사유'}`,`rows.${i}.change`,{cls:'span2',ph:r.status==='변경'?'변경된 실행계획/목표를 구체적으로 작성 — 다음 개입계획서로 불러옵니다':'목표 달성 등 종결 사유'})}${r.status==='변경'?F.ta(o,'변경할 단기목표 (선택)',`rows.${i}.newShort`):''}`:''}</div></div>`).join('')||'<div class="note warn">개입계획서가 없습니다. 개입계획서를 먼저 작성하세요.</div>'}
+  ${sec(3,isEval?'평가결과':'점검결과')}
+  ${anyChange?`<div class="note warn" style="margin-bottom:10px">유지가 아닌 <b>변경·종결</b> 판정이 있어 결과는 <b>재사정(재상정) · 실행계획 재수립 · 종결</b> 중에서만 선택할 수 있습니다.</div>`:''}
+  <div class="grid">${F.radio(o,'',`result`,opts,{c:'r'})}
+  ${o.result==='종결'?F.text(o,'종결 사유','resultEtc'):''}
+  ${F.ta(o,'사례관리자 comment','comment',{h:110})}</div>
+  <div id="chkVal" style="margin-top:10px">${v.html}</div>`;
+}
+function validateCheck(o){
+  const errs=[]; const anyChange=(o.rows||[]).some(r=>r.status&&r.status!=='유지');
+  (o.rows||[]).forEach((r,i)=>{ if(r.status&&r.status!=='유지'&&!String(r.change||'').trim()) errs.push(`${i+1}순위 욕구의 ${r.status==='변경'?'변경 내용을':'종결 사유를'} 작성하세요`); });
+  if(!o.result) errs.push('결과를 선택하세요'); else if(anyChange&&o.result==='유지') errs.push('변경·종결 판정이 있으면 유지를 선택할 수 없습니다');
+  return {ok:!errs.length,errs,html:errs.length?`<div class="note rose">${errs.map(e=>'• '+esc(e)).join('<br>')}</div>`:'<div class="note ok">✓ 작성 요건을 충족했습니다. 아래에서 다음 단계로 이동하세요.</div>'};
+}
+function checkFooter(c,o){
+  const v=validateCheck(o); const r=o.result;
+  const nxt = !v.ok?'' : r==='실행계획 재수립'?`<button class="btn rose" onclick="newDoc('${c.id}','plan',{fromChange:1})">🎯 개입계획서 수정 (새 차수 작성) →</button>`
+   : r==='재사정(재상정)'?`<button class="btn rose" onclick="newDoc('${c.id}','assess')">🔍 재사정기록지 작성 →</button><button class="btn" onclick="newDoc('${c.id}','meeting')">👥 사례회의 재상정 →</button>`
+   : r==='종결'?`<button class="btn teal" onclick="newDoc('${c.id}','close')">🏁 종결보고서 가기 →</button>`
+   : `<button class="btn" onclick="newDoc('${c.id}','counsel')">💬 상담일지 계속 작성 →</button>`;
+  return `<span class="hint flex1">${v.ok?'다음 단계':'요건 미충족 '+v.errs.length+'건'}</span>${nxt}`;
+}
+function checkRowsFromPlan(c){ const p=latest(c,'plan'); return p?(p.rows||[]).map(r=>({need:r.need,long:r.long,short:r.short,plan:r.plan,svc:r.svc,org:r.org,role:r.role,prio:r.prio,area:r.area,score:r.score,before:r.score,status:'유지'})):[]; }
+function checkLoadPlan(){ const o=CUR.doc; if(!confirm('개입계획서 내용으로 다시 채울까요? (작성한 실행내용은 지워집니다)')) return; o.rows=checkRowsFromPlan(CUR.c); save(); rerender(); }
+function checkLoadMonitor(){ const c=CUR.c,o=CUR.doc; const p=latest(c,'plan'); const prev=[...(c.check||[]),...(c.eval||[])].filter(x=>x!==o&&x.date<o.date).sort((a,b)=>String(b.date).localeCompare(a.date))[0];
+  const from=prev?prev.date:(p?p.date:c.created), to=o.date||today(); const M=monitorData(c,from,to);
+  (o.rows||[]).forEach((r,i)=>{ const g=M.goals.find(g=>g.short===r.short||g.need===r.need); if(g&&g.entries.length) r.exec=(r.exec?r.exec+'\n':'')+`[${fmtD(from)}~${fmtD(to)} 상담 ${g.entries.length}회] `+g.entries.map(e=>`${fmtD(e.date)} ${e.text}`).join(' / '); });
+  save(); rerender(); toast(`${fmtD(from)} ~ ${fmtD(to)} 상담 ${M.list.length}건을 반영했습니다`); }
+
+/* ---------- 상담일지 ---------- */
+function counselForm(c,o){
+  const p=(c.plan||[]).filter(x=>x.date<=String(o.date).slice(0,10)).pop()||latest(c,'plan');
+  if(p&&!o.planId){ o.planId=p.id; }
+  const rows=p?p.rows||[]:[];
+  o.goals=o.goals||[];
+  rows.forEach((r,i)=>{ if(!o.goals[i]) o.goals[i]={}; o.goals[i].need=r.need; o.goals[i].short=r.short; o.goals[i].prio=r.prio; });
+  const resNames=[...new Set([...DB.resources.map(r=>r.name),...ecoCurrent(c).nodes.map(n=>n.name)])].filter(Boolean);
+  return `${sec(1,'상담 정보')}
+  <div class="grid g4">${F.date(o,'상담일','date')}${F.text(o,'시간','time',{type:'time'})}${F.text(o,'장소','place')}${F.text(o,'참여자','who')}
+  ${F.radio(o,'상담방법','method',['가정방문','내방','전화','기관방문','동행','문자/SNS'],{cls:'span4',c:'t'})}</div>
+  ${sec(2,'목표에 따른 상담', p?`<span class="pill pri">개입계획 ${(c.plan||[]).indexOf(p)+1}차 (${fmtD(p.date)})</span>`:'')}
+  ${rows.length?rows.map((r,i)=>`<div class="dircard"><div class="h"><span class="pill pri">${esc(r.prio||i+1)}순위</span><b>${esc(r.short||r.need)}</b></div>
+    <div class="hint" style="margin:-4px 0 8px">욕구: ${esc(r.need)} · 장기목표: ${esc(r.long)}</div>
+    <div class="grid g4">${F.ta(o,'목표 관련 상담내용',`goals.${i}.text`,{cls:'span3',ph:'이 목표와 관련해 이번 상담에서 다룬 내용, 당사자의 변화, 실행 여부'})}
+    ${F.radio(o,'진행상황',`goals.${i}.prog`,['진행','달성','정체','미진행'],{c:'t'})}</div></div>`).join(''):`<div class="note warn">개입계획서가 없어 목표가 표시되지 않습니다. 목표 외 상담에 기록하세요.</div>`}
+  ${sec(3,'목표 외 상담')}
+  ${F.ta(o,'','other',{h:110,ph:'목표와 관계없는 일상 안부, 새로운 문제, 위기 상황 등 자유롭게'})}
+  ${sec(4,'자원 활용')}
+  ${F.checks(o,'이번 상담에서 활용·연계한 자원','res',resNames,{c:'g'})}
+  <div class="grid g2" style="margin-top:8px">${F.text(o,'새 자원 (쉼표로 구분)','newRes',{ph:'예) ○○푸드뱅크, 이웃 김○○'})}${F.text(o,'자원 활용 내용','resNote')}</div>
+  <div class="btns noprint" style="margin-top:8px"><button class="btn sm teal" onclick="counselToEco()">🌐 새로 연결된 자원을 생태도에 반영 (${fmtD(o.date)})</button></div>
+  ${sec(5,'향후 계획')}${F.ta(o,'','next')}`;
+}
+function counselToEco(){ const c=CUR.c,o=CUR.doc; const cur=ecoCurrent(c); const names=[...(o.res||[]),...String(o.newRes||'').split(',').map(s=>s.trim()).filter(Boolean)];
+  const add=names.filter(n=>!cur.nodes.some(x=>x.name===n)); if(!add.length){ toast('생태도에 새로 추가할 자원이 없습니다'); return; }
+  add.forEach(n=>{ if(!DB.resources.some(r=>r.name===n)) DB.resources.push({id:uid(),name:n,kind:'비공식',field:'',contact:'',service:'',note:'상담일지에서 추가'}); });
+  const snap={id:uid(),date:o.date,label:'상담일지 자원 연계',center:cur.center,members:cur.members,nodes:[...clone(cur.nodes),...add.map(n=>{ const R=DB.resources.find(r=>r.name===n)||{}; return {name:n,kind:R.kind==='공식'?'formal':'informal',type:R.type||'',strength:'보통',dir:'자원→당사자'}; })]};
+  c.eco.push(snap); save(); toast(`생태도에 ${add.length}개 자원이 반영되었습니다 (${fmtD(o.date)})`); }
+
+/* ---------- 모니터링 ---------- */
+function monitorData(c,from,to){
+  const list=(c.counsel||[]).filter(x=>x.date>=from&&x.date<=to).sort((a,b)=>String(a.date).localeCompare(b.date));
+  const goals={}; const res={}; const meth={}; const other=[];
+  list.forEach(x=>{ meth[x.method||'미기재']=(meth[x.method||'미기재']||0)+1;
+    (x.goals||[]).forEach(g=>{ const k=g.short||g.need; if(!k) return; goals[k]=goals[k]||{short:g.short,need:g.need,prio:g.prio,entries:[]}; if(g.text||g.prog) goals[k].entries.push({date:x.date,text:g.text||'',prog:g.prog||''}); });
+    [...(x.res||[]),...String(x.newRes||'').split(',').map(s=>s.trim()).filter(Boolean)].forEach(r=>{ res[r]=res[r]||{n:0,dates:[]}; res[r].n++; res[r].dates.push(x.date); });
+    if(x.other) other.push({date:x.date,text:x.other}); });
+  return {list,goals:Object.values(goals),res,meth,other};
+}
+function monitorPage(c){
+  const st=c._mon=c._mon||{}; const p=latest(c,'plan');
+  st.from=st.from||(p?p.date:c.created); st.to=st.to||today();
+  const M=monitorData(c,st.from,st.to);
+  const r=root(st,()=>rerender());
+  const progColor={진행:'sky',달성:'green',정체:'amber',미진행:'rose'};
+  const ecoA=ecoAt(c,st.from), ecoB=ecoAt(c,st.to);
+  document.getElementById('app').innerHTML=`
+  <div class="edhead"><button class="btn ghost" onclick="go('#/c/${c.id}')">← 프로세스</button><div class="ic" style="width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--teal-soft)">📈</div>
+   <div><h1>모니터링</h1><div class="hint">${esc(c.intake.name)} · 기간 내 상담일지를 목표별로 정리합니다</div></div><div class="sp"></div>
+   <div class="btns"><button class="btn" onclick="exportDoc('print')">🖨 출력</button><button class="btn" onclick="exportDoc('word')">📄 워드 저장</button><button class="btn pri" onclick="monitorToCheck()">📋 이 내용으로 점검기록지 작성</button><button class="btn" onclick="monitorToCheck(1)">📊 평가보고서 작성</button></div></div>
+  <div class="card pad" data-root="${r}" style="margin-bottom:16px"><div class="grid g4">${F.date(st,'시작일 (예: 계획일)','from')}${F.date(st,'종료일 (예: 점검일)','to')}
+   <div class="f span2"><label>빠른 선택</label><div class="btns">${(c.plan||[]).map((x,i)=>`<button class="btn sm" onclick="CUR.c._mon.from='${x.date}';rerender()">계획 ${i+1}차 (${fmtD(x.date)})</button>`).join('')}${[...(c.check||[]),...(c.eval||[])].map(x=>`<button class="btn sm ghost" onclick="CUR.c._mon.from='${x.date}';rerender()">${(c.check||[]).includes(x)?'점검':'평가'} ${fmtD(x.date)}</button>`).join('')}</div></div></div></div>
+  <div class="card pad" id="docbody" data-title="모니터링 보고 (${fmtD(st.from)} ~ ${fmtD(st.to)})">
+   <div class="stats">${[['상담 횟수',M.list.length+'회'],['다룬 목표',M.goals.length+'개'],['활용 자원',Object.keys(M.res).length+'개'],['목표 외 상담',M.other.length+'건']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+   <div class="hint" style="margin-bottom:10px">상담방법: ${Object.entries(M.meth).map(([k,v])=>`${k} ${v}회`).join(' · ')||'-'}</div>
+   ${sec(1,'목표별 진행 경과')}
+   ${M.goals.length?M.goals.map(g=>{ const last=g.entries.filter(e=>e.prog).pop(); return `<div class="dircard"><div class="h"><span class="pill pri">${esc(g.prio||'-')}순위</span><b>${esc(g.short||g.need)}</b><div class="flex1"></div>${last?`<span class="pill ${progColor[last.prog]}">최근: ${last.prog}</span>`:''}<span class="hint">${g.entries.length}회 기록</span></div>
+     <div class="row" style="gap:4px;margin-bottom:8px">${g.entries.map(e=>`<span title="${fmtD(e.date)} ${e.prog}" style="width:16px;height:8px;border-radius:4px;background:var(--${e.prog==='달성'?'green':e.prog==='정체'?'amber':e.prog==='미진행'?'rose':'sky'})"></span>`).join('')}</div>
+     <div class="tl">${g.entries.map(e=>`<div class="tli"><div class="hint">${fmtD(e.date)} ${e.prog?`· ${e.prog}`:''}</div><div>${nl(e.text)||'<span class="muted">(내용 없음)</span>'}</div></div>`).join('')}</div>
+     <div class="note" style="margin-top:6px"><b>정리</b> · ${fmtD(st.from)}~${fmtD(st.to)} 기간 중 ${g.entries.length}회 상담에서 다루었으며${last?`, 최근 진행상황은 '${last.prog}'`:''}입니다.</div></div>`; }).join(''):'<div class="note warn">기간 내 목표 관련 상담 기록이 없습니다.</div>'}
+   ${sec(2,'자원의 움직임')}
+   ${Object.keys(M.res).length?`<table class="tbl view"><thead><tr><th>자원</th><th>활용 횟수</th><th>활용일</th></tr></thead><tbody>${Object.entries(M.res).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${v.n}회</td><td>${v.dates.map(fmtD).join(', ')}</td></tr>`).join('')}</tbody></table>`:'<div class="muted">기록된 자원 활용이 없습니다.</div>'}
+   <div class="grid g2" style="margin-top:14px"><div><div class="flab">기간 시작 생태도 (${fmtD(st.from)})</div><div class="draw">${ecoSVG(ecoA)}</div></div><div><div class="flab">기간 종료 생태도 (${fmtD(st.to)})</div><div class="draw">${ecoSVG(ecoB,{base:ecoA})}</div></div></div>
+   ${sec(3,'목표 외 상담')}
+   ${M.other.length?`<div class="tl">${M.other.map(e=>`<div class="tli"><div class="hint">${fmtD(e.date)}</div><div>${nl(e.text)}</div></div>`).join('')}</div>`:'<div class="muted">없음</div>'}
+  </div>`;
+}
+function monitorToCheck(isEval){ const c=CUR.c, st=c._mon; const t=isEval?'eval':'check';
+  const o={id:uid(),date:st.to,created:today(),...DOCS[t].create(c)}; c[t].push(o);
+  const M=monitorData(c,st.from,st.to);
+  (o.rows||[]).forEach(r=>{ const g=M.goals.find(g=>g.short===r.short||g.need===r.need); if(g&&g.entries.length) r.exec=`[${fmtD(st.from)}~${fmtD(st.to)} 상담 ${g.entries.length}회] `+g.entries.map(e=>`${fmtD(e.date)} ${e.text}${e.prog?'('+e.prog+')':''}`).join(' / '); });
+  const rs=Object.entries(M.res).map(([k,v])=>`${k}(${v.n}회)`).join(', ');
+  o.comment=`모니터링 기간 ${fmtD(st.from)}~${fmtD(st.to)} 상담 ${M.list.length}회 진행.${rs?' 활용 자원: '+rs+'.':''}${M.other.length?` 목표 외 상담 ${M.other.length}건.`:''}`;
+  o.srcNote=`모니터링(${fmtD(st.from)}~${fmtD(st.to)})에서 자동 작성`;
+  save(); go(`#/c/${c.id}/${t}/${o.id}`); }
+
+/* ---------- 생태도 변화 ---------- */
+function ecoBase(c){ const a=(c.assess||[])[0]; return a?{id:'base',date:(a.dt||a.date||'').slice(0,10),label:'사정(기준)',base:1,...ecoFromAssess(c,a)}:null; }
+function ecoList(c){ return [ecoBase(c),...(c.assess||[]).slice(1).map(a=>({id:'as'+a.id,date:(a.dt||a.date||'').slice(0,10),label:'재사정',base:1,...ecoFromAssess(c,a)})),...(c.eco||[])].filter(Boolean).sort((a,b)=>String(a.date).localeCompare(b.date)); }
+function ecoCurrent(c){ const l=ecoList(c); return l[l.length-1]||{center:c.intake.name,members:[],nodes:[]}; }
+function ecoAt(c,d){ const l=ecoList(c).filter(e=>e.date<=d); return l[l.length-1]||ecoBase(c)||{center:c.intake.name,nodes:[]}; }
+function ecoPage(c){
+  const L=ecoList(c); const st=c._eco=c._eco||{};
+  if(!st.a||!L.some(e=>e.id===st.a)) st.a=L[0]&&L[0].id; if(!st.b||!L.some(e=>e.id===st.b)) st.b=L[L.length-1]&&L[L.length-1].id;
+  const A=L.find(e=>e.id===st.a), B=L.find(e=>e.id===st.b);
+  const edit=st.edit&&c.eco.find(e=>e.id===st.edit);
+  const r=root(st,()=>rerender()), re=edit?root(edit,(k,v,el,ev)=>{ if(ev==='change'||el.tagName==='SELECT'){ document.getElementById('ecoEditBox').innerHTML=ecoSVG(edit,{base:ecoAt(c,edit.date>''?prevDate(edit.date):'')}); } }):null;
+  const diff=A&&B?ecoDiff(A,B):[];
+  document.getElementById('app').innerHTML=`
+  <div class="edhead"><button class="btn ghost" onclick="go('#/c/${c.id}')">← 프로세스</button><div class="ic" style="width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--sky-soft)">🌐</div>
+   <div><h1>생태도 변화 (사전 · 사후)</h1><div class="hint">${esc(c.intake.name)} · 사정기록지 생태도에서 시작해 날짜별로 변화를 기록합니다</div></div><div class="sp"></div>
+   <div class="btns"><button class="btn" onclick="exportDoc('print')">🖨 출력</button><button class="btn" onclick="exportDoc('word')">📄 워드 저장</button><button class="btn pri" onclick="ecoNew()">＋ 오늘 날짜 생태도 추가</button></div></div>
+  ${!L.length?`<div class="card pad"><div class="empty"><div class="big">🌐</div>사정기록지의 자원활용상황을 작성하면 기준 생태도가 만들어집니다.</div></div>`:`
+  <div class="card pad" style="margin-bottom:16px"><div class="flab">타임라인</div>
+   <div class="row" style="gap:0;overflow-x:auto;padding:10px 0">${L.map((e,i)=>`<div style="display:flex;align-items:center"><div onclick="CUR.c._eco.b='${e.id}';rerender()" style="cursor:pointer;text-align:center;padding:10px 14px;border-radius:14px;border:2px solid ${e.id===st.b?'var(--pri)':e.id===st.a?'var(--teal)':'var(--line)'};background:#fff;min-width:118px">
+     <div style="font-weight:800">${fmtD(e.date)}</div><div class="hint">${esc(e.label||'')}</div><div class="hint">자원 ${(e.nodes||[]).filter(n=>n.name).length}개</div>
+     ${!e.base?`<div class="btns" style="justify-content:center;margin-top:4px"><button class="btn sm ghost" onclick="event.stopPropagation();CUR.c._eco.edit='${e.id}';rerender()">수정</button></div>`:''}</div>${i<L.length-1?'<div style="width:34px;height:2px;background:linear-gradient(90deg,var(--teal),var(--pri))"></div>':''}</div>`).join('')}</div></div>
+  ${edit?`<div class="card pad" data-root="${re}" style="margin-bottom:16px;border:2px solid var(--pri-soft)"><div class="row"><h2 style="margin:0">생태도 편집</h2><div class="flex1"></div><button class="btn ghost danger sm" onclick="if(confirm('삭제할까요?')){CUR.c.eco=CUR.c.eco.filter(e=>e.id!=='${edit.id}');CUR.c._eco.edit=null;save();rerender()}">삭제</button><button class="btn pri sm" onclick="CUR.c._eco.edit=null;save();rerender()">완료</button></div>
+   <div class="grid g3" style="margin:10px 0">${F.date(edit,'기준일','date')}${F.text(edit,'설명','label')}${F.text(edit,'중심(당사자)','center')}</div>
+   <div class="grid g2"><div>${T(edit,'nodes',[{k:'name',l:'자원명'},{k:'kind',l:'구분',t:'sel',o:['formal','informal'],w:'100px'},{k:'type',l:'유형',t:'sel',o:RES_TYPES,w:'110px'},{k:'strength',l:'강도',t:'sel',o:STRENGTH,w:'86px'},{k:'dir',l:'흐름',t:'sel',o:DIRS,w:'118px'}],{add:'자원 추가'})}
+    <div class="btns" style="margin-top:6px"><button class="btn sm" onclick="pickEcoRes()">📚 자원목록에서 추가</button><span class="hint">구분: formal=공식 / informal=비공식</span></div></div>
+   <div class="draw" id="ecoEditBox">${ecoSVG(edit,{base:ecoAt(c,prevDate(edit.date))})}</div></div></div>`:''}
+  <div class="card pad" data-root="${r}" style="margin-bottom:12px"><div class="grid g2">${F.selv(st,'사전 (비교 기준)','a',L.map(e=>[e.id,`${fmtD(e.date)} ${e.label||''}`]))}${F.selv(st,'사후','b',L.map(e=>[e.id,`${fmtD(e.date)} ${e.label||''}`]))}</div></div>
+  <div class="card pad" id="docbody" data-title="생태도 사전-사후 비교">
+   <div class="grid g2"><div><div class="row"><span class="pill teal">사전</span><b>${A?fmtD(A.date)+' '+esc(A.label||''):''}</b></div><div class="draw" style="margin-top:8px">${A?ecoSVG(A):''}</div></div>
+   <div><div class="row"><span class="pill pri">사후</span><b>${B?fmtD(B.date)+' '+esc(B.label||''):''}</b></div><div class="draw" style="margin-top:8px">${B?ecoSVG(B,{base:A}):''}</div></div></div>
+   ${ECO_LEGEND}<div class="legend"><span style="color:#22b573">■ NEW 새 자원</span><span style="color:#f5a524">■ 변화 강도·흐름 변화</span><span style="color:#8a90a8">■ 종료 연결 종료</span></div>
+   ${sec('Δ','변화 내용')}
+   ${diff.length?`<table class="tbl view"><thead><tr><th>자원</th><th>구분</th><th>변화</th><th>사전</th><th>사후</th></tr></thead><tbody>${diff.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${d.kind==='formal'?'공식':'비공식'}</td><td><span class="pill ${d.t==='신규'?'green':d.t==='종료'?'':'amber'}">${d.t}</span></td><td>${esc(d.a||'-')}</td><td>${esc(d.b||'-')}</td></tr>`).join('')}</tbody></table>`:'<div class="muted">변화가 없습니다.</div>'}
+  </div>`}`;
+}
+function prevDate(d){ if(!d) return ''; const x=new Date(d); x.setDate(x.getDate()-1); return x.toISOString().slice(0,10); }
+function ecoDiff(A,B){ const out=[]; const a=Object.fromEntries((A.nodes||[]).filter(n=>n.name).map(n=>[n.name,n])), b=Object.fromEntries((B.nodes||[]).filter(n=>n.name).map(n=>[n.name,n]));
+  Object.values(b).forEach(n=>{ const o=a[n.name]; if(!o) out.push({name:n.name,kind:n.kind,t:'신규',b:`${n.strength||'보통'} · ${n.dir||''}`}); else if((o.strength||'보통')!==(n.strength||'보통')||(o.dir||'')!==(n.dir||'')) out.push({name:n.name,kind:n.kind,t:'변화',a:`${o.strength||'보통'} · ${o.dir||''}`,b:`${n.strength||'보통'} · ${n.dir||''}`}); });
+  Object.values(a).forEach(n=>{ if(!b[n.name]) out.push({name:n.name,kind:n.kind,t:'종료',a:`${n.strength||'보통'} · ${n.dir||''}`}); }); return out; }
+function ecoNew(){ const c=CUR.c; const cur=ecoCurrent(c); const e={id:uid(),date:today(),label:'변화 기록',center:cur.center||c.intake.name,members:cur.members||[],nodes:clone(cur.nodes||[])}; c.eco.push(e); c._eco.edit=e.id; c._eco.b=e.id; save(); rerender(); }
+
+/* ---------- 자원목록 ---------- */
+function openResources(){
+  const r=root(DB,()=>{});
+  modal(`<div class="row"><div><h2>📚 자원목록</h2><p class="sub" style="margin:2px 0 0">기관이 활용하는 공식·비공식 자원을 관리합니다. 사정기록지·상담일지·생태도에서 불러와 사용합니다.</p></div></div>
+  <div data-root="${r}" id="resRoot">${resTable()}</div>
+  <div class="btns" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" onclick="closeModal();rerender()">완료</button></div>`,'wide');
+  MODAL_FN=()=>{ document.getElementById('resRoot').innerHTML=resTable(); };
+}
+function resTable(){ return T(DB,'resources',[{k:'name',l:'자원명',w:'150px'},{k:'kind',l:'구분',t:'sel',o:['공식','비공식'],w:'86px'},{k:'type',l:'유형',t:'sel',o:RES_TYPES,w:'110px'},{k:'field',l:'관련 욕구영역',t:'sel',o:NEEDS,w:'150px'},{k:'service',l:'제공 서비스'},{k:'contact',l:'연락처/담당',w:'130px'},{k:'note',l:'비고'}],{add:'자원 추가',empty:'등록된 자원이 없습니다'}); }
+function pickResource(path,kind){
+  const list=DB.resources.filter(r=>r.name&&(!r.kind||r.kind===kind));
+  modal(`<h2>자원목록에서 선택 (${kind})</h2><p class="sub">선택하면 자원활용상황에 추가됩니다.</p>
+   <div class="docs">${list.map(r=>`<div class="doc" onclick="addResTo('${path}',${DB.resources.indexOf(r)})"><div class="ic" style="background:${kind==='공식'?'var(--teal-soft)':'#efedfe'}">${kind==='공식'?'🏛':'🤝'}</div><div><b>${esc(r.name)}</b><small>${esc(r.type||'')} ${esc(r.service||'')}</small></div></div>`).join('')||`<div class="muted">등록된 ${kind} 자원이 없습니다. 상단 [📚 자원목록]에서 추가하세요.</div>`}</div>
+   <div class="btns" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="closeModal()">닫기</button></div>`);
+}
+function addResTo(path,i){ const r=DB.resources[i]; const o=CUR.doc; o[path]=o[path]||[]; o[path].push({name:r.name,type:r.type||'',note:r.service||'',strength:'보통',dir:'자원→당사자'}); save(); closeModal(); rerender(); }
+function pickEcoRes(){
+  modal(`<h2>자원목록에서 추가</h2><div class="docs">${DB.resources.map((r,i)=>r.name?`<div class="doc" onclick="addEcoRes(${i})"><div class="ic" style="background:var(--sky-soft)">${r.kind==='공식'?'🏛':'🤝'}</div><div><b>${esc(r.name)}</b><small>${esc(r.kind||'')} · ${esc(r.type||'')}</small></div></div>`:'').join('')||'<div class="muted">등록된 자원이 없습니다.</div>'}</div><div class="btns" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="closeModal()">닫기</button></div>`); }
+function addEcoRes(i){ const r=DB.resources[i], c=CUR.c, e=c.eco.find(x=>x.id===c._eco.edit); if(!e) return; e.nodes=e.nodes||[]; e.nodes.push({name:r.name,kind:r.kind==='공식'?'formal':'informal',type:r.type||'',strength:'보통',dir:'자원→당사자'}); save(); closeModal(); rerender(); }
+
+/* ---------- 기타 서식 ---------- */
+function meetingForm(c,o){ return `${sec(1,'회의 정보')}
+  <div class="grid g3">${F.dt(o,'일시','dt')}${F.text(o,'장소','place')}${F.text(o,'진행','chair')}${F.text(o,'기록','recorder')}${F.text(o,'대상자','target')}${F.text(o,'참석자','attend')}</div>
+  ${sec(2,'회의 내용')}<div class="grid">${F.ta(o,'1. 전주 회의록 점검','prev')}${F.ta(o,'2. 사례관리 관련 주요 내용 보고','report')}${F.text(o,'3. 사례조사 대상자 (총 명 / 성명)','cases')}</div>
+  ${sec(3,'사례회의내용')}<div class="grid g2">${F.text(o,'대상자명','tname')}${F.radio(o,'대상자 분류','tclass',['일반','집중','위기','기타'],{etc:'tclassEtc'})}
+  ${F.ta(o,'1) 안건','agenda',{cls:'span2'})}${F.ta(o,'2) 논의사항','discuss',{cls:'span2',h:110})}${F.ta(o,'3) 향후계획','next',{cls:'span2'})}</div>
+  ${sec(4,'수퍼비전')}${F.ta(o,'','sv',{h:100})}`; }
+function referForm(c,o){ return `${sec(1,'의뢰 대상자')}
+  <div class="grid g3">${F.text(o,'성명','name')}${F.radio(o,'성별','gender',['남','여'])}${F.date(o,'생년월일','birth')}${F.text(o,'연락처','phone')}${F.text(o,'주소','addr',{cls:'span2'})}${F.text(o,'담당자','worker')}${F.text(o,'의뢰 기관','toOrg',{cls:'span2'})}</div>
+  ${sec(2,'의뢰 내용')}<div class="grid">${F.ta(o,'의뢰사유','why',{h:110})}${F.ta(o,'당사자 상태','state',{h:110})}</div>
+  <p style="margin-top:16px">상기인을 귀 기관에 의뢰하오니 적극 협조 부탁드립니다.</p>
+  <div class="grid g3">${F.date(o,'의뢰일','date')}${F.text(o,'기관명','org')}${F.text(o,'담당자','sign')}</div>`; }
+function replyForm(c,o){ const refs=(c.refer||[]); return `${sec(1,'회신 대상')}
+  <div class="grid g3">${F.selv(o,'관련 의뢰서','referId',refs.map(r=>[r.id,`${fmtD(r.date)} ${r.toOrg||''}`]))}${F.text(o,'성명','name')}${F.date(o,'생년월일','birth')}${F.text(o,'주소','addr',{cls:'span2'})}${F.text(o,'담당자','worker')}</div>
+  ${sec(2,'회신 내용')}<div class="grid">${F.ta(o,'의뢰내용','req')}${F.ta(o,'상담내용','talk',{h:110})}${F.ta(o,'사후계획','after')}</div>
+  <p style="margin-top:16px">사례관리 대상자 의뢰에 대하여 위와 같이 회신합니다.</p>
+  <div class="grid g3">${F.date(o,'회신일','date')}${F.text(o,'기관명','org')}${F.text(o,'담당자','sign')}</div>`; }
+function consultForm(c,o){ return `${sec(1,'대상자 정보')}
+  <div class="grid g4">${F.text(o,'성명','name')}${F.text(o,'나이','age')}${F.radio(o,'성별','gender',['남','여'])}${F.text(o,'가족유형','ftype')}${F.text(o,'경제상황','econ',{cls:'span2'})}${F.text(o,'개입기간','period')}${F.text(o,'담당자','worker')}
+  ${F.ta(o,'주요욕구','needs',{cls:'span2'})}${F.ta(o,'개입계획','plan',{cls:'span2'})}</div>
+  <div class="btns noprint" style="margin-top:8px"><button class="btn sm" onclick="consultFill()">↺ 사정기록지·개입계획서에서 채우기</button></div>
+  ${sec(2,'사례 내용')}<div class="grid">${F.ta(o,'1. 사정 주요 사항 (심리·정서적 / 신체적 / 경제적 측면 등)','assess',{h:110})}${F.ta(o,'2. 당사자 욕구','need')}${F.ta(o,'3. 개입내용','act')}</div>
+  ${sec(3,'의견')}<div class="grid">${F.ta(o,'담당 사례관리자 의견','opinion')}${F.ta(o,'논의사항','discuss')}</div>
+  <p style="margin-top:16px">상기와 같은 내용으로 솔루션·자문을 의뢰하오니 적극 검토 부탁드립니다.</p>
+  <div class="grid g3">${F.date(o,'의뢰일','date')}${F.text(o,'기관명','org')}${F.text(o,'담당자','sign')}</div>`; }
+function consultFill(){ const c=CUR.c,o=CUR.doc,a=latest(c,'assess'),p=latest(c,'plan'); const i=c.intake;
+  Object.assign(o,{name:i.name,age:age(i.birth)+'세',gender:i.gender,ftype:a?(a.htype||''):(i.htype||[]).join(', '),econ:a?`수입 ${won(sum(a,INC))}원 / 지출 ${won(sum(a,EXP))}원`:'',
+   needs:a?(a.needs||[]).map(n=>`${n.rank}. ${n.content||n.area}`).join('\n'):'',plan:p?(p.rows||[]).map(r=>`${r.prio}. ${r.short}`).join('\n'):'',
+   assess:a?[a.healthSum,a.econSum,a.hist3].filter(Boolean).join('\n'):'',need:a?(a.needsChecked||[]).join(', '):'',opinion:a?a.comment||'':''}); save(); rerender(); }
+function closeForm(c,o){ return `${sec(1,'기본정보')}
+  <div class="grid g4">${F.text(o,'성명','name')}${F.date(o,'생년월일','birth')}${F.date(o,'종결일자','date')}${F.text(o,'사례관리자','worker')}</div>
+  ${sec(2,'종결 유형 및 사유')}${F.checks(o,'','types',['목표달성(클라이언트·사례관리자 합의)','목표달성 중(클라이언트·사례관리자 합의)','다른 지역 이주','서비스 거절이나 포기','클라이언트 사망','연락두절','불성실한 참여','제공자 사업종료','기타'],{c:'r',etc:'typeEtc'})}
+  ${sec(3,'종결평가','<button class="btn sm noprint" onclick="closeFill()">✨ 평가·점검 결과로 자동 작성</button>')}
+  <div class="grid">${F.ta(o,'당사자 및 가족의 변화','change',{h:130})}${F.ta(o,'사례관리자 종합의견','opinion',{h:110})}</div>
+  ${sec(4,'사후관리 / 의뢰계획')}<div class="grid g2">${F.ta(o,'사후관리','after')}${F.ta(o,'의뢰계획','refer')}</div>`; }
+function closeFill(){ const c=CUR.c,o=CUR.doc,e=latest(c,'eval')||latest(c,'check'); if(!e){ toast('평가·점검 기록이 없습니다'); return; }
+  o.change=(e.rows||[]).map(r=>`· ${r.need}: ${r.before||r.score?`욕구점수 ${r.before||r.score}→${r.after||'-'}`:''}${r.achieve?`, 목표달성도 ${r.achieve}/10`:''} ${r.opinion?'— '+r.opinion:''}`).join('\n');
+  const d=ecoList(c); if(d.length>1){ const df=ecoDiff(d[0],d[d.length-1]); if(df.length) o.change+=`\n· 자원체계 변화: ${df.map(x=>`${x.name}(${x.t})`).join(', ')}`; }
+  o.opinion=e.comment||''; save(); rerender(); }
+
+/* ---------- 예시 사례 ---------- */
+function loadDemo(){
+  const old=DB.clients.find(x=>x.intake&&x.intake.name==='홍길동'&&x._demo); if(old){ if(!confirm('이미 등록된 예시 사례(홍길동)를 지우고 다시 만들까요?')){ go('#/c/'+old.id); return; } DB.clients=DB.clients.filter(x=>x!==old); }
+  const id=uid(), W='김사회', NM='홍길동', BD='1952-03-04';
+  const D=(d,o={})=>({id:uid(),date:d,created:d,...o});
+  const fam=[{rel:'본인',name:NM,sex:'남',birth:BD,cohab:'동거',job:'무직',dis:'고혈압'},{rel:'배우자',name:'김영희',sex:'여',birth:'1955-07-01',cohab:'동거',dis:'관절염'},{rel:'아들',name:'홍철수',birth:'1980-01-02',cohab:'비동거',job:'회사원'},{rel:'딸',name:'홍미영',birth:'1983-05-05',cohab:'비동거',job:'자영업'},{rel:'손자',name:'홍민준',birth:'2012-09-09',cohab:'비동거'},{rel:'부',name:'홍대감',birth:'1925-01-01',alive:'사망',cohab:'비동거'},{rel:'모',name:'이순녀',birth:'1928-02-02',alive:'사망',cohab:'비동거'},{rel:'형제(남)',name:'홍길수',birth:'1948-04-04',cohab:'비동거'}];
+  ['○○푸드뱅크|공식|복지기관|경제문제|식품 지원','정신건강복지센터|공식|의료기관|'+MH+'|우울 상담','행정복지센터|공식|행정복지센터|경제문제|긴급지원·수급 신청','경로당|비공식|자조모임|대인관계|여가·관계망','노인일자리지원기관|공식|복지기관|고용/직업|공익활동형 일자리','가족센터|공식|복지기관|가족문제|가족상담','보건소|공식|의료기관|의료문제(질병, 장애, 건강 등)|만성질환 관리'].forEach(s=>{ const [name,kind,type,field,service]=s.split('|'); if(!DB.resources.some(r=>r.name===name)) DB.resources.push({id:uid(),name,kind,type,field,service}); });
+
+  /* --- 사정기록지 + 설문 3종 --- */
+  const a=D('2026-01-14',{dt:'2026-01-14T14:00',kind:'신규',worker:W,route:'타기관 의뢰',routeEtc:'행정복지센터',name:NM,birth:BD,gender:'남',addr:'서울시 ○○구 ○○로 12',phone:'010-1234-5678',religion:'불교',edu:'중학교',eduSt:'졸업',job:'무직',target:'노인',
+    family:fam,geno:{selfMarriage:'혼인',parentMarriage:'사별',rels:[{a:'아들',b:'본인',type:'갈등'},{a:'배우자',b:'본인',type:'친밀'}]},genoNote:'2남 중 차남. 배우자와 50년 가까이 혼인 유지, 자녀는 1남 1녀로 모두 독립. 아들과는 경제문제로 갈등.',
+    htype:'노부부',protect:['국민기초생활보장수급자','의료보호 1종'],
+    hist1:'1952년 ○○에서 출생. 중학교 졸업 후 건설현장 일용직으로 40년 근무. 2015년 허리 부상 이후 근로 중단.',hist2:'배우자와 1976년 혼인. 아들은 2018년 사업 실패 후 연락이 뜸해짐. 딸은 월 1회 방문하며 정서적 지지.',hist3:'경제적으로 공공부조에 의존. 심리·정서적으로 배우자와 딸, 경로당 이웃이 지지체계.',
+    q:{
+     health:{date:'2026-01-14',lv:'병이 있어 치료 중이다',cur:['고혈압','요통, 좌골통'],past:['관절염'],clinic:'○○내과, 보건소',meds:'혈압약, 진통제',hosp:'있다',hospWhy:'2025년 허리 통증으로 1주 입원',sym:['불면증','관절통','식욕부진'],dis:'없다',aids:['무'],aidsNeed:'보행보조차',
+       adlHelp:['계단 오르내리기','목욕','장보기','집안일','버스·지하철 이용'],adlNo:[],adlRest:'예, 혼자 할 수 있다',smoke:'안 피운다',drink:'가끔 마신다',drinkAmt:'소주 1병 × 30년',orient:['모두 바르게 답함'],mood:['무기력하다','걱정이 많다','우울하다'],note:'아들 이야기를 할 때 눈물을 보임'},
+     econ:{date:'2026-01-14',src:['공공부조','가족 지원'],inc_public:'720000',inc_family:'100000',ex_rent:'180000',ex_house:'120000',ex_food:'420000',ex_med:'130000',ex_tel:'60000',ex_etc:'0',debt:'있다',debtAmt:'약 300만원',debtWhy:'아들 사업자금 보증',house:'영구임대',houseEtc:'보증금 300만원 / 월 18만원',short:'많이 부족하다',burden:['식비','의료비'],arrear:'1~2개월'},
+     need:{date:'2026-01-14',n_0_0:2,n_0_1:1,n_0_2:2,t_0:'허리 통증으로 오래 걷기 힘듦',n_1_0:3,n_1_1:2,n_1_2:2,t_1:'겨울 난방비로 식비를 줄임',w_1:'정기적인 식품 지원, 소일거리',b_1:'제도 정보 부족',n_2_0:1,n_2_1:1,n_2_2:2,n_3_0:2,n_3_1:0,n_3_2:1,n_4_0:1,n_4_1:1,n_4_2:0,n_5_0:0,n_5_1:0,n_5_2:0,
+       n_6_0:2,n_6_1:0,n_6_2:2,t_6:'아들과 2년째 왕래 없음',w_6:'아들과 다시 연락하고 싶음',b_6:'자존심, 서운함',n_7_0:2,n_7_1:1,n_7_2:1,n_8_0:3,n_8_1:2,n_8_2:0,t_8:'아들과의 갈등 이후 무기력하고 잠을 못 잠',w_8:'이야기를 들어줄 사람',b_8:'상담에 대한 거부감',n_9_0:1,n_9_1:1,n_9_2:0,n_10_0:0,n_10_1:0}
+    },
+    scales:{sgds:{ans:[0,0,1,0,1,1,0,1,1,0,0,0,1,0,0],date:'2026-01-14'},kiadl:{ans:[0,1,1,0,0,1,1,0,0,1],date:'2026-01-14'}},
+    tform:{income:'정부지원 72만원, 자녀도움 10만원',econ:'하',supIncome:'최대한 필요',diseases:['고혈압','디스크'],health:'요주의',supHealth:'부분 필요',dementia:'K-MMSE 26점',supDementia:'불필요',depress:'SGDS-K 9점',supDepress:'최대한 필요',meals:['아침','저녁'],mealPrep:['본인'],nutri:'중',supNutri:'부분 필요',leisureNeed:'경로당 바둑',areaNeeds:[{area:'여가문화',need:'경로당 프로그램 참여',rank:'3'}]},
+    resFormal:[{name:'행정복지센터',type:'행정복지센터',note:'기초생활수급',strength:'강함',dir:'자원→당사자'},{name:'보건소',type:'의료기관',note:'혈압 관리',strength:'약함',dir:'자원→당사자'}],
+    resInformal:[{name:'딸 홍미영',type:'가족·친척',note:'월1회 방문',strength:'강함',dir:'상호'},{name:'아들 홍철수',type:'가족·친척',strength:'갈등',dir:'상호'},{name:'이웃 박씨',type:'이웃',strength:'보통',dir:'상호'}],
+    scaleWhy:'우울감 호소 및 일상생활 수행 확인',level:'집중 사례관리',strength:'성실하고 책임감이 강함. 배우자·딸의 지지. 이웃과 관계가 좋음.',comment:'경제적 어려움과 가족 갈등으로 인한 우울감이 주요 문제로, 경제 안정과 정서 지원을 우선 개입한다.'});
+  ['health','econ','need'].forEach(k=>{ QS[k].apply(a,a.q[k]); a.q[k].applied='2026-01-14T15:00'; });
+
+  const c={id,_demo:1,created:'2026-01-06',intake:{dt:'2026-01-06T10:00',worker:W,route:'타기관 의뢰',routeEtc:'행정복지센터',ctype:'가정방문',name:NM,birth:BD,gender:'남',addr1:'서울시 ○○구 ○○로 12',addr2:'서울시 ○○구 ○○로 12',phone:'010-1234-5678',
+     family:[{rel:'본인',name:NM,birth:BD,cohab:'동거'},{rel:'처',name:'김영희',birth:'1955-07-01',cohab:'동거',dis:'관절염'}],htype:['노인부부가구'],aid:['생계급여수급자','의료급여 1종'],need:'생활비 부족, 우울감 호소',result:'사례관리(집중)',screening:'경제·정서 복합 욕구로 집중 사례관리 필요'},
+    meeting:[D('2026-01-09',{dt:'2026-01-09T15:00',place:'회의실',chair:'팀장',recorder:W,attend:'팀장, 사례관리팀 4명',tname:NM,target:NM,tclass:'집중',agenda:'신규 사례 선정',discuss:'경제·정서 복합 욕구 확인. 아들과의 갈등으로 우울감 심화.',next:'집중 사례관리로 선정, 사정 진행',sv:'우울 척도 검사와 노인 욕구사정을 함께 실시할 것'})],
+    assess:[a],plan:[],consent:[],check:[],eval:[],close:[],refer:[],reply:[],consult:[],counsel:[],eco:[]};
+  DB.clients.push(c); CUR={c,type:'assess',doc:a};
+  const _r=window.rerender; window.rerender=()=>{}; try{ genDirection(); }finally{ window.rerender=_r; }
+  a.direction=a.direction.slice(0,5);
+
+  const roles=['<주사례당사자> 신청서류 준비','<주사례당사자> 상담 참여','<당사자의 배우자> 복약 확인','<주사례당사자> 서비스 이용','<주사례당사자> 경로당 참여'];
+  const fi=(rows,re)=>{ const i=rows.findIndex(r=>re.test((r.area||'')+(r.need||''))); return i<0?0:i; };
+  const mkConsent=(p,d)=>c.consent.push(D(d,{planId:p.id,name:NM,cname:NM,worker:W,sigClient:sigDemo(),sigWorker:sigDemo(),sigClientAt:d+'T11:00'}));
+  const goalsOf=(p,map)=>p.rows.map((r,i)=>({need:r.need,short:r.short,prio:r.prio,text:map[i]?map[i][0]:'',prog:map[i]?map[i][1]:''}));
+  const counsel=(p,d,method,map,o={})=>c.counsel.push(D(d,{method,planId:p.id,place:method==='가정방문'?'당사자 자택':method==='내방'?'상담실':'',goals:goalsOf(p,map),...o}));
+
+  /* --- 1차 개입계획 --- */
+  const p1=D('2026-01-20',{name:NM,birth:BD,worker:W,rows:a.direction.map(dirToPlan),srcNote:'사정기록지(2026.01.14.)의 개입계획 방향에서 불러옴'});
+  p1.rows.forEach((r,i)=>{ r.period='2026.01~2026.04 / 월2회'; r.role=roles[i]||''; });
+  c.plan.push(p1); mkConsent(p1,'2026-01-20');
+  const E1=fi(p1.rows,/경제/), M1=fi(p1.rows,/정신|우울/);
+  counsel(p1,'2026-02-03','가정방문',{[E1]:['행정복지센터 동행하여 긴급생계지원 신청','진행'],[M1]:['아들 이야기 경청, 정서지원','진행']},{res:['행정복지센터'],other:'배우자 무릎 통증 호소 — 보건소 방문 안내'});
+  c.refer.push(D('2026-02-10',{name:NM,gender:'남',birth:BD,phone:'010-1234-5678',addr:'서울시 ○○구 ○○로 12',worker:W,toOrg:'정신건강복지센터',why:'SGDS-K 9점(우울 의심), 불면·무기력 호소. 전문 정신건강 상담 필요.',state:'아들과의 갈등 이후 우울감 지속, 상담에 대한 거부감 있으나 동행 시 참여 의사 있음',org:'본 기관',sign:W}));
+  counsel(p1,'2026-02-24','내방',{[E1]:['○○푸드뱅크 정기 식품지원 연계 완료','달성'],[M1]:['정신건강복지센터 의뢰 안내, 망설임','정체']},{res:['○○푸드뱅크'],newRes:''});
+  c.reply.push(D('2026-02-27',{referId:c.refer[0].id,name:NM,birth:BD,addr:'서울시 ○○구 ○○로 12',worker:'정신건강복지센터 이○○',req:'우울 상담 의뢰',talk:'초기상담 실시. 경도 우울로 판단, 월 2회 개별상담 진행 예정.',after:'3개월 상담 후 재평가 및 결과 공유',org:'정신건강복지센터',sign:'이○○'}));
+  counsel(p1,'2026-03-17','동행',{[M1]:['정신건강복지센터 첫 상담 동행, 상담 후 표정이 편안해짐','진행']},{res:['정신건강복지센터']});
+  counsel(p1,'2026-04-07','전화',{[E1]:['긴급생계지원 3개월 종료 예정, 소득 대책 필요','정체'],[M1]:['센터 상담 3회 참여','진행']},{other:'일을 다시 하고 싶다는 이야기를 함'});
+  const base0=ecoFromAssess(c,a);
+  c.eco.push(D('2026-02-24',{label:'푸드뱅크 연계',center:NM,members:base0.members,nodes:[...clone(base0.nodes),{name:'○○푸드뱅크',kind:'formal',type:'복지기관',strength:'강함',dir:'자원→당사자'}]}));
+  c.eco.push(D('2026-03-17',{label:'정신건강 상담 시작',center:NM,members:base0.members,nodes:[...clone(base0.nodes),{name:'○○푸드뱅크',kind:'formal',type:'복지기관',strength:'강함',dir:'자원→당사자'},{name:'정신건강복지센터',kind:'formal',type:'의료기관',strength:'보통',dir:'자원→당사자'}]}));
+
+  /* --- 1차 점검: 경제 목표 변경 → 실행계획 재수립 --- */
+  const ck1=D('2026-04-14',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.01.20.~2026.04.14.)에서 자동 작성'});
+  ck1.rows.forEach((r,i)=>{ r.exec='상담일지 기록 참고'; r.opinion='계획대로 진행 중'; });
+  Object.assign(ck1.rows[E1],{exec:'긴급생계지원 3개월 수급, 푸드뱅크 정기 지원 연계',opinion:'당사자: 식비 부담이 줄었다. 사례관리자: 긴급지원 종료로 지속 소득원 필요',status:'변경',change:'노인일자리(공익활동형) 신청 및 참여로 월 소득 확보',newShort:'노인일자리에 참여하여 월 29만원의 소득을 얻는다'});
+  Object.assign(ck1.rows[M1],{exec:'정신건강복지센터 연계, 상담 3회 참여',opinion:'당사자: 이야기하니 마음이 가볍다'});
+  Object.assign(ck1,{result:'실행계획 재수립',comment:'경제영역은 긴급지원 종료로 목표 변경 필요. 정서영역은 상담 유지.'});
+  c.check.push(ck1);
+  c.meeting.push(D('2026-04-16',{dt:'2026-04-16T15:00',place:'회의실',chair:'팀장',recorder:W,tname:NM,target:NM,tclass:'집중',agenda:'1차 점검 결과 — 실행계획 재수립',discuss:'긴급지원 종료 후 소득 공백. 근로 의지 있어 노인일자리 연계 논의.',next:'2차 개입계획 수립'}));
+
+  /* --- 2차 개입계획 --- */
+  const p2=D('2026-04-20',{name:NM,birth:BD,worker:W,rows:changedRows(ck1),srcNote:'점검기록지(2026.04.14.) 결과 [실행계획 재수립] 반영'});
+  p2.rows.forEach((r,i)=>{ r.period='2026.04~2026.08 / 월2회'; r.role=r.role||roles[i]||''; });
+  c.plan.push(p2); mkConsent(p2,'2026-04-20');
+  const E2=fi(p2.rows,/경제/), M2=fi(p2.rows,/정신|우울/);
+  counsel(p2,'2026-05-12','가정방문',{[E2]:['노인일자리 신청서 작성 지원','진행'],[M2]:['센터 상담 지속, 수면 개선','진행']},{res:['노인일자리지원기관']});
+  counsel(p2,'2026-06-09','내방',{[E2]:['공익활동형 일자리(학교 급식 도우미) 배치, 첫 급여 수령','달성'],[M2]:['아들 이야기에 다시 눈물, 가족 갈등이 핵심','정체']},{res:['노인일자리지원기관','정신건강복지센터']});
+  c.consult.push(D('2026-06-15',{name:NM,age:'74세',gender:'남',ftype:'노부부',econ:'수입 101만원 / 지출 91만원',period:'2026.01~',worker:W,needs:'1. 경제 안정\n2. 우울감 완화(아들과의 갈등)',plan:'노인일자리 연계, 정신건강 상담',assess:'우울의 주원인이 아들과의 단절로 보임. 개별상담만으로 한계.',need:'아들과 관계 회복',act:'정신건강복지센터 개별상담 6회',opinion:'가족상담 연계 필요성에 대한 자문 요청',discuss:'아들 참여 동기 부여 방법, 가족상담 시점',org:'본 기관',sign:W,_filled:1}));
+  counsel(p2,'2026-07-07','전화',{[E2]:['일자리 꾸준히 참여, 생활비 적자 해소','달성'],[M2]:['센터 상담 종결 예정, 가족상담 제안에 관심 보임','진행']},{res:['노인일자리지원기관'],other:'딸이 아들에게 먼저 연락해 보겠다고 함'});
+  counsel(p2,'2026-08-04','가정방문',{[M2]:['아들과 통화 1회, 가족상담 참여 의사 확인','진행']},{res:['가족센터'],newRes:'가족센터'});
+  const n2=clone(c.eco[c.eco.length-1].nodes);
+  c.eco.push(D('2026-06-09',{label:'노인일자리 참여',center:NM,members:base0.members,nodes:[...n2,{name:'노인일자리지원기관',kind:'formal',type:'복지기관',strength:'강함',dir:'상호'}]}));
+
+  /* --- 2차 점검: 정서 목표 변경 → 실행계획 재수립 --- */
+  const ck2=D('2026-08-18',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.04.20.~2026.08.18.)에서 자동 작성'});
+  ck2.rows.forEach(r=>{ r.exec='상담일지 기록 참고'; r.opinion='유지'; });
+  Object.assign(ck2.rows[E2],{exec:'노인일자리 참여(월 29만원), 생활비 적자 해소',opinion:'당사자: 일하니 몸도 마음도 좋다',status:'유지'});
+  Object.assign(ck2.rows[M2],{exec:'정신건강복지센터 상담 8회 종결, 아들과 통화 1회',opinion:'사례관리자: 우울의 핵심인 가족 갈등에 직접 개입 필요',status:'변경',change:'가족센터 가족상담(아들 참여) 월 2회 및 경로당 자조모임 참여로 정서 지지 확대',newShort:'아들과 가족상담에 3회 이상 함께 참여한다'});
+  Object.assign(ck2,{result:'실행계획 재수립',comment:'경제는 안정. 정서영역은 개별상담 종결 후 가족 단위 개입으로 목표 변경.'});
+  c.check.push(ck2);
+
+  /* --- 3차 개입계획 --- */
+  const p3=D('2026-08-25',{name:NM,birth:BD,worker:W,rows:changedRows(ck2),srcNote:'점검기록지(2026.08.18.) 결과 [실행계획 재수립] 반영'});
+  p3.rows.forEach((r,i)=>{ r.period='2026.08~2026.11 / 월2회'; r.role=r.role||roles[i]||''; });
+  c.plan.push(p3); mkConsent(p3,'2026-08-25');
+  const E3=fi(p3.rows,/경제/), M3=fi(p3.rows,/정신|우울/);
+  counsel(p3,'2026-09-15','동행',{[M3]:['가족센터 1회기, 아들 참석. 서로 서운했던 이야기 나눔','진행'],[E3]:['일자리 지속','달성']},{res:['가족센터','경로당']});
+  counsel(p3,'2026-10-13','가정방문',{[M3]:['가족상담 3회기 완료, 아들이 손자와 함께 방문','달성']},{res:['가족센터'],other:'손자 생일에 가족 식사'});
+  counsel(p3,'2026-11-10','내방',{[M3]:['경로당 바둑 모임 주 2회 참여, 우울 척도 재검사 4점','달성'],[E3]:['일자리 연장 확정(2027년)','달성']},{res:['경로당']});
+  const n3=clone(c.eco[c.eco.length-1].nodes).filter(n=>n.name!=='정신건강복지센터').map(n=>n.name==='아들 홍철수'?{...n,strength:'보통',dir:'상호'}:n.name==='보건소'?{...n,strength:'보통'}:n);
+  c.eco.push(D('2026-10-13',{label:'가족관계 회복',center:NM,members:base0.members,nodes:[...n3,{name:'가족센터',kind:'formal',type:'복지기관',strength:'보통',dir:'자원→당사자'},{name:'경로당',kind:'informal',type:'자조모임',strength:'강함',dir:'상호'}]}));
+
+  /* --- 평가 → 종결 --- */
+  const ev=D('2026-11-24',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.08.25.~2026.11.24.)에서 자동 작성'});
+  ev.rows.forEach((r,i)=>{ Object.assign(r,{exec:'계획대로 수행',opinion:'목표 달성',before:r.score||'7',after:'2',achieve:'9',status:'종결',change:'목표 달성'}); });
+  Object.assign(ev.rows[E3],{exec:'노인일자리 참여로 월 소득 확보, 2027년 연장',opinion:'당사자: 생활비 걱정이 크게 줄었다',before:'9',after:'2',achieve:'9',change:'소득 안정으로 목표 달성'});
+  Object.assign(ev.rows[M3],{exec:'가족상담 3회기, 경로당 자조모임 주 2회',opinion:'당사자: 아들과 다시 밥을 먹게 되어 행복하다. SGDS-K 9→4점',before:'8',after:'3',achieve:'9',change:'우울 완화 및 가족관계 회복으로 목표 달성'});
+  Object.assign(ev,{result:'종결',resultEtc:'목표 달성',comment:'11개월간 3차례 계획을 거쳐 경제 안정과 정서·가족관계 회복 목표를 모두 달성함. 당사자·가족과 합의하여 종결.'});
+  c.eval.push(ev);
+  c.meeting.push(D('2026-11-26',{dt:'2026-11-26T15:00',place:'회의실',chair:'팀장',recorder:W,tname:NM,target:NM,tclass:'집중',agenda:'평가 결과 — 종결 심의',discuss:'전 목표 달성. 사후관리 방법 논의.',next:'종결 및 3개월 사후관리'}));
+  const cl=D('2026-11-30',{name:NM,birth:BD,worker:W,types:['목표달성(클라이언트·사례관리자 합의)'],after:'3개월간 월 1회 전화 모니터링, 경로당 활동 확인',refer:'필요 시 정신건강복지센터 재연계'});
+  c.close.push(cl);
+  CUR={c,type:'close',doc:cl}; window.rerender=()=>{}; try{ closeFill(); }finally{ window.rerender=_r; }
+  save(); go('#/c/'+id); toast('예시 사례(홍길동)가 등록되었습니다 — 계획 3차, 종결까지');
+}
+function sigDemo(){ const cv=document.createElement('canvas'); cv.width=360; cv.height=120; const g=cv.getContext('2d'); g.strokeStyle='#1c2033'; g.lineWidth=3; g.lineCap='round'; g.beginPath(); g.moveTo(30,80); g.bezierCurveTo(60,10,90,110,120,50); g.bezierCurveTo(150,0,170,100,210,60); g.bezierCurveTo(240,30,270,90,330,40); g.stroke(); return cv.toDataURL(); }
+
+/* ---------- DOCS registry ---------- */
+const base=c=>({name:c.intake.name,birth:c.intake.birth,worker:(latest(c,'assess')||c.intake).worker||c.intake.worker||''});
+const DOCS={
+  intake:{t:'접수기록지',ic:'📝',bg:'var(--pri-soft)',form:(c,o)=>intakeForm(o)},
+  meeting:{t:'사례회의록',ic:'👥',bg:'var(--amber-soft)',list:1,form:meetingForm,sections:[[1,'회의 정보'],[2,'회의 내용'],[3,'사례회의내용'],[4,'수퍼비전']],
+    create:c=>({dt:nowLocal(),tname:c.intake.name,target:c.intake.name}),sum:d=>d.agenda||'',guide:()=>'접수 후 사례회의에서 사례관리 대상 선정을 논의합니다. 점검·평가에서 재상정될 때도 작성합니다.'},
+  assess:{t:'사정기록지',ic:'🔍',bg:'var(--sky-soft)',list:1,versioned:1,form:assessForm,
+    sections:[[1,'의뢰 및 상담자'],[2,'일반적인 특성'],['G','가계도'],['E','생태도'],['F','가족사회 관계망'],[3,'신체·정신건강'],[4,'경제영역'],[5,'욕구'],['P','잠재적 욕구(척도)'],['T','대상별 추가 사정'],[6,'자원활용상황'],[7,"강점·W'er Comment"],['D','개입계획 방향']],
+    create:c=>{ const prev=latest(c,'assess'); if(prev){ const o=clone(prev); delete o.id; o.kind='재사정'; o.dt=nowLocal(); o.direction=[]; o.dirSummary=''; return o; }
+      const i=c.intake; return {dt:nowLocal(),kind:'신규',worker:i.worker,route:i.route,routeEtc:i.routeEtc,name:i.name,birth:i.birth,gender:i.gender,addr:i.addr2||i.addr1,phone:i.phone,
+        family:(i.family||[]).map(f=>({...f,rel:guessRel(f.rel)})),needs:[],resFormal:[],resInformal:[],target:''}; },
+    precheck:c=>!(c.meeting||[]).length?'사례회의록이 아직 없습니다. (접수 → 사례회의 → 사정 순서)':'',
+    onchange:(c,o,k,v,el,ev)=>{
+      if(/^(family|geno|name|birth|gender)/.test(k)){ if(k==='birth'){} const b=document.getElementById('genoBox'); if(b&&!o.genoCustom){ b.innerHTML=genoSVG(buildGeno(o)); } const t=document.getElementById('genoTxt'); if(t&&!o.genoCustom) t.value=JSON.stringify(buildGeno(o),null,1); }
+      if(/^(resFormal|resInformal|family)/.test(k)){ const b=document.getElementById('ecoBox'); if(b) b.innerHTML=ecoSVG(ecoFromAssess(c,o)); }
+      if(/^adl\./.test(k)){ document.getElementById('adlSum').textContent=`${adlTotal(o)} / ${ADL_MAX}`; }
+      if(/^(inc_|ex_)/.test(k)){ document.getElementById('incSum').textContent=won(sum(o,INC)); document.getElementById('expSum').textContent=won(sum(o,EXP)); document.getElementById('econNote').innerHTML=econNote(o); }
+      if((k==='target'||k==='disYN'||/^tform\./.test(k)&&el.type!=='text'&&el.tagName!=='TEXTAREA')&&ev==='change') rerender();
+    },
+    footer:(c,o)=>{ const tp=targetProgress(o); return `<span class="hint flex1">${tp&&!tp.ok?`<b style="color:var(--rose)">⚠ ${o.target} 추가 사정 필수항목 미완료 (${tp.done}/${tp.total})</b>`:'자동 저장됨'}</span><button class="btn pri" onclick="genDirection()">✨ 개입계획 방향 생성</button><button class="btn teal" onclick="${tp&&!tp.ok?`toast('대상별 추가 사정(필수)을 먼저 완료해 주세요')`:'planFromAssess()'}">🎯 개입계획서 작성 →</button>`; }},
+  plan:{t:'개입계획서',ic:'🎯',bg:'var(--pri-soft)',list:1,versioned:1,form:planForm,sections:[[1,'기본정보'],[2,'욕구 및 목표'],[3,'계약 및 동의']],
+    create:(c,x={})=>{ const b=base(c); const a=latest(c,'assess');
+      if(x.fromChange){ const s=lastChangeSource(c); if(s) return {...b,rows:changedRows(s),srcNote:`${s._t==='check'?'점검':'평가'}기록지(${fmtD(s.date)}) 결과 [${s.result||'-'}] 반영 — 변경된 목표를 수정하세요`}; }
+      if(a&&(a.direction||[]).length) return {...b,rows:a.direction.map(dirToPlan),srcNote:`사정기록지(${fmtD(a.date)})의 개입계획 방향에서 불러옴`};
+      const prev=latest(c,'plan'); return {...b,rows:prev?clone(prev.rows):[]}; },
+    precheck:c=>!(c.assess||[]).length?'사정기록지가 없습니다. 개입계획은 사정을 근거로 작성합니다.':'',
+    sum:d=>`욕구 ${(d.rows||[]).length}개`,guide:c=>(c.plan||[]).length?'점검·평가에서 목표가 변경되면 [새로 작성]으로 다음 차수 계획을 작성하고 "전차 점검기록지 불러오기"를 사용하세요.':'사정기록지의 개입계획 방향을 불러와 작성합니다.',
+    footer:(c,o)=>`<span class="hint flex1">자동 저장됨</span><button class="btn teal" onclick="consentFor('${o.id}')">✍️ 동의서 작성 →</button>`},
+  consent:{t:'사례관리 동의서',ic:'✍️',bg:'var(--rose-soft)',list:1,form:consentForm,printTitle:'사례관리 동의서',
+    create:(c,x={})=>{ const p=x.planId?(c.plan||[]).find(q=>q.id===x.planId):latest(c,'plan'); return {...base(c),planId:p&&p.id,cname:c.intake.name}; },
+    precheck:c=>!(c.plan||[]).length?'개입계획서가 없습니다.':'',sum:d=>d.sigClient?'서명 완료':'서명 대기',
+    footer:(c,o)=>`<span class="hint flex1">${o.sigClient||o.sigGuardian?'✓ 서명 완료 — 이제 상담일지로 개입을 진행하세요':'당사자(또는 보호자) 서명이 필요합니다'}</span><button class="btn" onclick="newDoc('${c.id}','counsel')">💬 상담일지 작성 →</button>`},
+  counsel:{t:'상담일지',ic:'💬',bg:'var(--pri-soft)',list:1,form:counselForm,sections:[[1,'상담 정보'],[2,'목표에 따른 상담'],[3,'목표 외 상담'],[4,'자원 활용'],[5,'향후 계획']],
+    create:c=>({method:'가정방문',goals:[]}),sum:d=>d.method||'',precheck:c=>!(c.plan||[]).length?'개입계획서가 없어 목표가 표시되지 않습니다.':'',
+    onchange:(c,o,k,v,el,ev)=>{ if(k==='date'&&ev==='change'){ o.planId=null; rerender(); } },
+    footer:(c,o)=>`<span class="hint flex1">자동 저장됨</span><button class="btn" onclick="newDoc('${c.id}','counsel')">＋ 다음 상담일지</button><button class="btn teal" onclick="go('#/c/${c.id}/monitor')">📈 모니터링 보기</button>`},
+  check:{t:'실행점검기록지',ic:'📋',bg:'var(--teal-soft)',list:1,versioned:1,form:(c,o)=>checkForm(c,o,false),sections:[[1,'기본정보'],[2,'욕구별 점검'],[3,'점검결과']],
+    create:c=>({...base(c),rows:checkRowsFromPlan(c)}),precheck:c=>!(c.plan||[]).length?'개입계획서가 없습니다.':'',sum:d=>d.result||'',
+    onchange:(c,o,k,v,el,ev)=>{ if(/status$|^result$/.test(k)){ if(/status$/.test(k)&&o.result==='유지') o.result=''; save(); rerender(); } else { const v2=validateCheck(o); const e=document.getElementById('chkVal'); if(e) e.innerHTML=v2.html; const f=document.querySelector('.bar'); if(f) f.innerHTML=checkFooter(c,o); } },
+    footer:checkFooter},
+  eval:{t:'평가보고서',ic:'📊',bg:'#efe6fd',list:1,versioned:1,form:(c,o)=>checkForm(c,o,true),sections:[[1,'기본정보'],[2,'욕구별 평가'],[3,'평가결과']],
+    create:c=>({...base(c),rows:checkRowsFromPlan(c)}),precheck:c=>!(c.plan||[]).length?'개입계획서가 없습니다.':'',sum:d=>d.result||'',
+    onchange:(...a)=>DOCS.check.onchange(...a),footer:checkFooter},
+  close:{t:'종결보고서',ic:'🏁',bg:'var(--green-soft)',list:1,form:closeForm,sections:[[1,'기본정보'],[2,'종결 유형'],[3,'종결평가'],[4,'사후관리']],create:c=>base(c),sum:d=>(d.types||[])[0]||''},
+  refer:{t:'의뢰서',ic:'📤',bg:'var(--amber-soft)',list:1,form:referForm,create:c=>({...base(c),gender:c.intake.gender,phone:c.intake.phone,addr:c.intake.addr2||c.intake.addr1}),sum:d=>d.toOrg||'',
+    guide:()=>'개입 중 기관에서 해결이 어려운 욕구는 타기관에 의뢰합니다. 회신을 받으면 회신서를 작성해 개입에 반영합니다.'},
+  reply:{t:'회신서',ic:'📥',bg:'var(--amber-soft)',list:1,form:replyForm,create:c=>{ const r=latest(c,'refer'); return {...base(c),addr:c.intake.addr2||c.intake.addr1,referId:r&&r.id,req:r?r.why:''}; },sum:d=>d.org||'',
+    onchange:(c,o,k)=>{ if(k==='referId'){ const r=(c.refer||[]).find(x=>x.id===o.referId); if(r&&!o.req){ o.req=r.why; save(); rerender(); } } }},
+  consult:{t:'솔루션·자문의뢰서',ic:'🧭',bg:'#efe6fd',list:1,form:consultForm,create:c=>({...base(c)}),sum:d=>d.discuss?d.discuss.slice(0,20):'',
+    after:(c,o)=>{ if(!o._filled&&latest(c,'assess')){ o._filled=1; consultFill(); } },guide:()=>'어려운 사례는 솔루션·자문위원회에 자문을 의뢰합니다.'},
+  counsels:{t:'상담일지 한눈에 보기',ic:'💬',bg:'var(--pri-soft)',page:counselBoard},
+  monitor:{t:'모니터링',ic:'📈',bg:'var(--teal-soft)',page:monitorPage},
+  eco:{t:'생태도 변화',ic:'🌐',bg:'var(--sky-soft)',page:ecoPage},
+};
+
+/* ---------- 상담일지 한눈에 보기 ---------- */
+function cbView(c){ return c._cb=c._cb||{dir:'desc',plan:'',method:'',prog:'',q:''}; }
+function cbRows(c){ const v=cbView(c), q=v.q.trim().toLowerCase();
+  let L=(c.counsel||[]).map(x=>{ const pi=(c.plan||[]).findIndex(p=>p.id===x.planId); return {x,pi}; });
+  L=L.filter(({x,pi})=>(!v.plan||String(pi+1)===v.plan)&&(!v.method||x.method===v.method)&&(!v.prog||(x.goals||[]).some(g=>g.prog===v.prog))
+    &&(!q||[x.other,x.next,x.newRes,x.resNote,...(x.res||[]),...(x.goals||[]).map(g=>g.text+' '+g.short)].join(' ').toLowerCase().includes(q)));
+  L.sort((a,b)=>String(a.x.date+(a.x.time||'')).localeCompare(b.x.date+(b.x.time||''))); if(v.dir==='desc') L.reverse(); return L; }
+const PROG_C={진행:'sky',달성:'green',정체:'amber',미진행:'rose'};
+function cbTableHTML(c){ const L=cbRows(c);
+  if(!L.length) return `<div class="empty" style="padding:30px"><div class="big">💬</div>${(c.counsel||[]).length?'조건에 맞는 상담일지가 없습니다.':'아직 상담일지가 없습니다. [＋ 새 상담일지]로 시작하세요.'}</div>`;
+  return `<div style="overflow-x:auto"><table class="tbl view cbt" style="min-width:900px"><thead><tr><th style="width:96px">상담일</th><th style="width:80px">방법</th><th style="width:70px">계획</th><th>목표별 상담 (진행상황)</th><th style="width:22%">목표 외 상담</th><th style="width:15%">활용 자원</th></tr></thead><tbody>
+   ${L.map(({x,pi})=>{ const gs=(x.goals||[]).filter(g=>g.text||g.prog);
+     return `<tr onclick="go('#/c/${c.id}/counsel/${x.id}')" style="cursor:pointer" title="클릭하면 상담일지를 자세히 봅니다">
+      <td><b>${fmtD(x.date)}</b>${x.time?`<div class="hint">${esc(x.time)}</div>`:''}</td><td>${esc(x.method||'-')}</td><td>${pi>=0?`<span class="pill pri">${pi+1}차</span>`:'-'}</td>
+      <td>${gs.map(g=>`<div style="margin:2px 0"><span class="pill ${PROG_C[g.prog]||''}" style="font-size:11px">${esc(g.prio||'')}순위 ${esc(g.prog||'')}</span> <span>${esc(String(g.text||g.short||'').slice(0,70))}</span></div>`).join('')||'<span class="muted">—</span>'}</td>
+      <td>${x.other?esc(String(x.other).slice(0,80)):'<span class="muted">—</span>'}</td>
+      <td>${[...new Set([...(x.res||[]),...String(x.newRes||'').split(',').map(s=>s.trim()).filter(Boolean)])].map(r=>`<span class="pill teal" style="font-size:11px;margin:1px">${esc(r)}</span>`).join('')||'<span class="muted">—</span>'}</td></tr>`; }).join('')}
+  </tbody></table></div><div class="hint" style="margin-top:8px">행을 클릭하면 해당 상담일지를 자세히 보고 수정할 수 있습니다.</div>`; }
+function cbGoalMatrix(c){ const list=[...(c.counsel||[])].sort((a,b)=>String(a.date).localeCompare(b.date)); const goals={};
+  list.forEach(x=>(x.goals||[]).forEach(g=>{ const k=g.short||g.need; if(!k) return; goals[k]=goals[k]||{k,prio:g.prio,cells:{}}; if(g.text||g.prog) goals[k].cells[x.id]=g; }));
+  const G=Object.values(goals).filter(g=>Object.keys(g.cells).length); if(!G.length) return '';
+  return `<div style="overflow-x:auto"><table class="tbl view" style="font-size:12px"><thead><tr><th style="min-width:220px">목표 \\ 상담일</th>${list.map(x=>`<th style="text-align:center;cursor:pointer;white-space:nowrap" onclick="go('#/c/${c.id}/counsel/${x.id}')">${fmtD(x.date).slice(2)}</th>`).join('')}</tr></thead><tbody>
+   ${G.map(g=>`<tr><td><b>${esc(String(g.k).slice(0,40))}</b></td>${list.map(x=>{ const e=g.cells[x.id]; return `<td style="text-align:center;cursor:${e?'pointer':'default'}" ${e?`onclick="go('#/c/${c.id}/counsel/${x.id}')" title="${esc(e.text||'')}"`:''}>${e?`<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--${e.prog==='달성'?'green':e.prog==='정체'?'amber':e.prog==='미진행'?'rose':'sky'})"></span>`:''}</td>`; }).join('')}</tr>`).join('')}
+  </tbody></table></div><div class="legend"><span style="color:var(--sky)">● 진행</span><span style="color:var(--green)">● 달성</span><span style="color:var(--amber)">● 정체</span><span style="color:var(--rose)">● 미진행</span><span class="hint">점·날짜를 누르면 해당 상담일지로 이동</span></div>`; }
+function counselBoard(c){
+  const v=cbView(c), all=c.counsel||[]; const methods=[...new Set(all.map(x=>x.method).filter(Boolean))];
+  const last=[...all].sort((a,b)=>String(b.date).localeCompare(a.date))[0];
+  const goalsDone=new Set(), goalsAll=new Set(); all.forEach(x=>(x.goals||[]).forEach(g=>{ if(g.text||g.prog){ goalsAll.add(g.short); if(g.prog==='달성') goalsDone.add(g.short); } }));
+  const sel=(k,l,opts)=>`<div class="f"><label>${l}</label><select onchange="cbSet('${k}',this.value)"><option value="">전체</option>${opts.map(([val,t])=>`<option value="${esc(val)}" ${v[k]===String(val)?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+  document.getElementById('app').innerHTML=`
+  <div class="edhead"><button class="btn ghost" onclick="go('#/c/${c.id}')">← 프로세스</button><div class="ic" style="width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--pri-soft)">💬</div>
+   <div><h1>상담일지 한눈에 보기</h1><div class="hint">${esc(c.intake.name)} · 전체 상담일지를 한 화면에서 보고, 행을 눌러 자세히 봅니다</div></div><div class="sp"></div>
+   <div class="btns"><button class="btn" onclick="exportDoc('print')">🖨 출력</button><button class="btn" onclick="exportDoc('word')">📄 워드 저장</button><button class="btn" onclick="go('#/c/${c.id}/monitor')">📈 모니터링</button><button class="btn pri" onclick="newDoc('${c.id}','counsel')">＋ 새 상담일지</button></div></div>
+  <div class="stats" style="margin-bottom:16px">${[['전체 상담',all.length+'회'],['최근 상담',last?fmtD(last.date):'-'],['다룬 목표',goalsAll.size+'개'],['달성 기록 목표',goalsDone.size+'개']].map(([k,val])=>`<div class="stat"><div class="k">${k}</div><div class="v">${val}</div></div>`).join('')}</div>
+  <div class="card pad" style="margin-bottom:16px"><div class="grid g4" style="align-items:end">
+    ${sel('plan','개입계획 차수',(c.plan||[]).map((p,i)=>[String(i+1),`${i+1}차 (${fmtD(p.date)})`]))}${sel('method','상담방법',methods.map(m=>[m,m]))}${sel('prog','진행상황',['진행','달성','정체','미진행'].map(m=>[m,m]))}
+    <div class="f"><label>검색</label><input id="cbQ" value="${esc(v.q)}" placeholder="🔍 상담내용·자원 검색" oninput="cbSet('q',this.value,1)"></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" onclick="cbSet('dir','${v.dir==='desc'?'asc':'desc'}')">${v.dir==='desc'?'↓ 최신순 (내림차순)':'↑ 오래된순 (올림차순)'}</button>${(v.plan||v.method||v.prog||v.q)?`<button class="btn sm ghost" onclick="CUR.c._cb=null;save();rerender()">필터 초기화</button>`:''}<div class="flex1"></div><span class="pill pri" id="cbCnt">${cbRows(c).length}건</span></div></div>
+  <div class="card pad" id="docbody" data-title="상담일지 목록">
+   ${sec(1,'상담일지 목록')}<div id="cbList">${cbTableHTML(c)}</div>
+   ${all.length?`${sec(2,'목표별 진행 한눈에')}${cbGoalMatrix(c)}`:''}
+  </div>`;
+}
+function cbSet(k,val,onlyList){ const c=CUR.c; cbView(c)[k]=val; save(); if(onlyList){ document.getElementById('cbList').innerHTML=cbTableHTML(c); document.getElementById('cbCnt').textContent=cbRows(c).length+'건'; } else rerender(); }
+</script>
+<script>
+/* ================= 사정 설문지 (면접용) → 사정기록지 자동 반영 ================= */
+const CUR_HX=['악성 종양','관절염','요통, 좌골통','당뇨','간염, 간경변','갑상선질환','고혈압','뇌졸중','치매','협심증','천식','결핵','만성기관지염','소화성 궤양','디스크','백내장','만성 신장질환','골절'];
+const PAST_HX=['약물 부작용','관절염','요통, 좌골통','천식','결핵','고혈압','당뇨','알레르기','간염','뇌졸중'];
+const COMPLAINT=['불면증','weakness','오한','고열','두통','현기증','호흡곤란','기침','식욕부진','변비','설사','관절통','구토','배뇨곤란','안구건조'];
+const AIDS=['무','목발','의족','의수','Brace','전동휠체어','보행보조차','기타'];
+// ADL 연결: [라벨, ADL_ITEMS index]
+const ADL_Q=[['대소변 가리기',[0,1]],['세수·양치',[2]],['화장실 이용',[3]],['식사',[4]],['일어나 앉기·옮겨가기',[5]],['걷기',[6]],['옷 입기',[7]],['계단 오르내리기',[8]],['목욕',[9]],['장보기',[10]],['버스·지하철 이용',[11]],['돈 관리',[12]],['집안일',[13]],['음식 준비',[14]],['전화 사용',[15]],['약 챙겨 먹기',[16]]];
+const NEED_Q=[
+ {d:'보건의료',ic:'🏥',area:'의료문제(질병, 장애, 건강 등)',qs:['병원비나 약값 때문에 치료를 미루거나 포기한 적이 있다','아플 때 병원에 데려가거나 돌봐줄 사람이 없다','건강 문제로 일상생활이 힘들다']},
+ {d:'경제',ic:'💰',area:'경제문제',qs:['한 달 생활비가 부족하다','공과금·월세를 제때 내지 못한 적이 있다','빚 때문에 걱정이나 스트레스가 크다']},
+ {d:'여가·문화',ic:'🎨',area:'여가·문화',qs:['즐겁게 할 수 있는 취미나 여가활동이 없다','문화·여가 프로그램을 이용할 방법(비용·정보)이 없다','하루 대부분을 집에서 혼자 보낸다']},
+ {d:'직장·일자리',ic:'💼',area:'고용/직업',qs:['일을 하고 싶지만 일자리를 구하지 못하고 있다','현재 일이 불안정하거나 너무 힘들다','직업훈련이나 취업 정보가 필요하다']},
+ {d:'주거',ic:'🏠',area:'주거문제',qs:['집이 낡거나 춥고 위험하다 (곰팡이·누수·난방 등)','월세·관리비 등 주거비가 부담된다','이사나 퇴거 위기에 놓여 있다']},
+ {d:'교육',ic:'📚',area:'교육',qs:['본인 또는 자녀가 배우고 싶은 것을 배울 기회가 없다','자녀의 학습이나 학교생활에 어려움이 있다','교육비가 부담된다']},
+ {d:'가족',ic:'👨‍👩‍👧',area:'가족문제',qs:['가족 간 갈등이나 다툼이 잦다','가족을 돌보는 부담이 크다','가족과 연락이 끊기거나 관계가 멀어졌다']},
+ {d:'관계·고립',ic:'🤝',area:'대인관계',qs:['외롭다고 느낄 때가 많다','어려울 때 도움을 청할 사람이 없다','이웃이나 친구와 교류가 거의 없다']},
+ {d:'마음건강',ic:'💗',area:MH,qs:['요즘 우울하거나 의욕이 없다','걱정·불안 때문에 잠을 잘 못 잔다','삶이 힘들어 사라지고 싶다는 생각이 든 적이 있다']},
+ {d:'일상·식생활',ic:'🍚',area:'식생활(음식)',qs:['끼니를 거르거나 제대로 챙겨 먹지 못한다','집안일(청소·빨래 등)을 하기 어렵다','집이 지저분하거나 위생 관리가 어렵다']},
+ {d:'법률',ic:'⚖️',area:'법률문제',qs:['소송·채무·사기 등 법적 문제로 어려움이 있다','법률 상담이 필요하지만 방법을 모른다']},
+];
+const NQ_LV=['없다','조금','많이','매우'];
+
+const QS={
+ health:{title:'신체·정신건강 설문지',ic:'🩺',sec:3,desc:'당사자에게 아래 질문을 그대로 읽어 묻고 답을 체크하세요. [반영]을 누르면 사정기록지 3. 신체·정신건강 영역이 자동으로 체크됩니다.',
+  items:[
+   {h:'건강 상태'},
+   {id:'lv',t:'radio',q:'요즘 전반적인 건강은 어떠세요?',o:['건강한 편이다','조금 약한 편이다','병이 있어 치료 중이다']},
+   {id:'cur',t:'checks',q:'지금 앓고 계시거나 치료 중인 병이 있으세요? (모두 선택)',o:CUR_HX,etc:'curEtc'},
+   {id:'past',t:'checks',q:'예전에 앓으셨던 병이나 약물 부작용이 있으세요?',o:PAST_HX,etc:'pastEtc'},
+   {id:'clinic',t:'text',q:'주로 다니시는 병원(치료기관)은 어디세요?',ph:'예) ○○내과, 보건소'},
+   {id:'meds',t:'text',q:'지금 드시는 약이 있으세요?',ph:'예) 혈압약, 당뇨약'},
+   {id:'hosp',t:'radio',q:'최근 1~2년 사이 입원하신 적이 있으세요?',o:['없다','있다'],etc:'hospWhy',etcph:'입원 사유'},
+   {id:'sym',t:'checks',q:'요즘 몸이 불편한 증상이 있으세요?',o:COMPLAINT,etc:'symEtc'},
+   {h:'장애 · 보조기구'},
+   {id:'dis',t:'radio',q:'장애가 있으세요?',o:['없다','있다 (장애인 등록)','있다 (미등록)']},
+   {id:'disKind',t:'text',q:'(있다면) 어떤 장애이고 정도(등급)는 어떻게 되세요?',ph:'예) 지체 / 심하지 않은 장애'},
+   {id:'disWhen',t:'text',q:'(있다면) 언제, 왜 생기셨어요?',ph:'예) 2015년 / 산업재해'},
+   {id:'aids',t:'checks',q:'지금 사용하시는 보조기구가 있으세요?',o:AIDS},
+   {id:'aidsNeed',t:'text',q:'더 필요한 보조기구가 있으세요?',ph:'예) 보행보조차'},
+   {h:'일상생활 (ADL)'},
+   {id:'adlHelp',t:'checks',q:'혼자 하시기 어려워 도움이 조금 필요한 일은 무엇인가요?',o:ADL_Q.map(x=>x[0])},
+   {id:'adlNo',t:'checks',q:'도움을 받아도 거의 하실 수 없는 일은 무엇인가요?',o:ADL_Q.map(x=>x[0])},
+   {id:'adlRest',t:'radio',q:'위에서 고르지 않은 일은 모두 혼자 하실 수 있나요?',o:['예, 혼자 할 수 있다','아니오 (표에서 직접 체크)']},
+   {h:'생활습관 · 정신건강'},
+   {id:'smoke',t:'radio',q:'담배를 피우세요?',o:['안 피운다','피운다'],etc:'smokeAmt',etcph:'하루 몇 갑 × 몇 년'},
+   {id:'drink',t:'radio',q:'술을 드세요?',o:['안 마신다','가끔 마신다','자주 마신다'],etc:'drinkAmt',etcph:'1회 몇 병 × 몇 년'},
+   {id:'orient',t:'checks',q:'(확인) 오늘 날짜 / 지금 계신 곳 / 앞에 있는 사람을 바르게 말씀하셨나요? — 틀린 것을 고르세요',o:['시간(날짜)','장소','사람'],none:'모두 바르게 답함'},
+   {id:'mood',t:'checks',q:'요즘 기분은 어떠세요?',o:['편안하다','불안하다','우울하다','무기력하다','화가 난다','걱정이 많다','외롭다']},
+   {id:'note',t:'text',q:'그 밖에 건강에 대해 하고 싶은 말씀',ph:''},
+  ],
+  apply(o,a){
+   const ch=[];
+   const set1=(k,v,l)=>{ if(v!==undefined&&v!==''&&v!==null){ o[k]=v; ch.push(l); } };
+   set1('healthLv',{'건강한 편이다':'건강','조금 약한 편이다':'허약','병이 있어 치료 중이다':'질환'}[a.lv],'건강정도');
+   if(a.cur) set1('curHx',a.cur.slice(),'현병력'); if(a.curEtc) o.curHxEtc=a.curEtc;
+   if(a.past) set1('pastHx',a.past.slice(),'과거력'); if(a.pastEtc) o.pastHxEtc=a.pastEtc;
+   set1('clinic',a.clinic,'치료기관'); set1('meds',a.meds,'복용약물');
+   if(a.hosp){ o.hosp=a.hosp==='있다'?'유':'무'; o.hospWhy=a.hospWhy||''; ch.push('입원력'); }
+   if(a.sym) set1('complaint',a.sym.slice(),'주호소'); if(a.symEtc) o.complaintEtc=a.symEtc;
+   if(a.dis){ o.disYN=a.dis==='없다'?'비장애':'장애'; o.disReg=a.dis.includes('등록)')&&!a.dis.includes('미등록')?'예':a.dis==='없다'?'':'아니오'; ch.push('장애유무'); }
+   if(a.disKind){ const [k,g]=a.disKind.split('/'); o.disKind=(k||'').trim(); o.disGrade=(g||'').trim(); }
+   set1('disWhen',a.disWhen,'장애시기');
+   if(a.aids) set1('aidsUse',a.aids.slice(),'보장구'); set1('aidsNeed',a.aidsNeed,'필요 보장구');
+   if(a.adlHelp||a.adlNo||a.adlRest){ o.adl=o.adl||[]; const help=new Set(a.adlHelp||[]), no=new Set(a.adlNo||[]);
+     ADL_Q.forEach(([l,idx])=>idx.forEach(i=>{ const mx=ADL_ITEMS[i][1].length-1;
+       if(no.has(l)) o.adl[i]='0'; else if(help.has(l)) o.adl[i]=String(Math.max(0,mx-1)); else if(a.adlRest==='예, 혼자 할 수 있다') o.adl[i]=String(mx); }));
+     ch.push(`일상생활수행(ADL ${adlTotal(o)}/${ADL_MAX})`); }
+   if(a.smoke){ o.smoke=a.smoke==='안 피운다'?'비흡연':(a.smokeAmt||'흡연'); ch.push('흡연'); }
+   if(a.drink){ o.drink=a.drink==='안 마신다'?'비음주':`${a.drink}${a.drinkAmt?' ('+a.drinkAmt+')':''}`; ch.push('음주'); }
+   if(a.orient){ const bad=a.orient.filter(x=>x!=='모두 바르게 답함'); o.orient=bad.length?'무':'유'; o.orientArea=bad.map(x=>x.startsWith('시간')?'시간':x); ch.push('지남력'); }
+   if(a.mood&&a.mood.length){ o.mood=a.mood.join(', '); ch.push('정서'); }
+   const parts=[];
+   if(o.healthLv) parts.push(`전반적 건강상태는 '${o.healthLv}'`);
+   if((o.curHx||[]).length) parts.push(`현재 ${o.curHx.join(', ')}${o.curHxEtc?', '+o.curHxEtc:''}을(를) 앓고 있음${o.meds?'(복용: '+o.meds+')':''}`);
+   if(o.disYN==='장애') parts.push(`${o.disKind||''} 장애${o.disReg==='예'?'(등록)':'(미등록)'}`);
+   if((o.complaint||[]).length) parts.push(`주호소: ${o.complaint.join(', ')}`);
+   const adlN=(o.adl||[]).filter(v=>v!==undefined&&v!=='').length; if(adlN) parts.push(`일상생활수행 ${adlTotal(o)}/${ADL_MAX}점${(a.adlHelp||[]).length?' — 도움 필요: '+a.adlHelp.join(', '):''}${(a.adlNo||[]).length?' / 수행 불가: '+a.adlNo.join(', '):''}`);
+   if(o.orient==='무') parts.push(`지남력 저하(${(o.orientArea||[]).join(', ')})`);
+   if(o.mood) parts.push(`정서: ${o.mood}`);
+   if(a.note) parts.push(a.note);
+   o.healthSum=parts.join('. ')+(parts.length?'.':''); ch.push('종합평가(자동)');
+   return ch;
+  }},
+ econ:{title:'경제 설문지',ic:'💰',sec:4,desc:'수입·지출·부채를 차례로 묻습니다. 금액은 월 기준(원)입니다. [반영]을 누르면 4. 경제영역 표와 종합평가가 자동으로 작성됩니다.',
+  items:[
+   {h:'수입'},
+   {id:'src',t:'checks',q:'생활비는 주로 어디서 나오나요? (모두 선택)',o:['근로','공공부조','연금','후원','가족 지원','기타']},
+   {id:'inc_salary',t:'num',q:'일해서 버는 돈(월급·일당)은 한 달에 얼마인가요?'},
+   {id:'inc_public',t:'num',q:'나라에서 받는 돈(생계·주거급여, 기초연금, 수당 등)은 얼마인가요?'},
+   {id:'inc_support',t:'num',q:'후원금은 얼마인가요?'},
+   {id:'inc_family',t:'num',q:'자녀나 친척이 도와주는 돈은 얼마인가요?'},
+   {id:'inc_etc',t:'num',q:'그 밖의 수입(폐품 수집 등)은 얼마인가요?'},
+   {h:'지출'},
+   {id:'ex_rent',t:'num',q:'집세(월세·임대료)는 얼마인가요?'},
+   {id:'ex_house',t:'num',q:'관리비·전기·가스·수도·난방비는 얼마인가요?'},
+   {id:'ex_food',t:'num',q:'식비(외식 포함)는 얼마인가요?'},
+   {id:'ex_med',t:'num',q:'병원비·약값은 얼마인가요?'},
+   {id:'ex_edu',t:'num',q:'교육비(학원·교재 등)는 얼마인가요?'},
+   {id:'ex_tel',t:'num',q:'통신비(휴대폰·인터넷)는 얼마인가요?'},
+   {id:'ex_debt',t:'num',q:'빚 갚는 데 드는 돈은 얼마인가요?'},
+   {id:'ex_save',t:'num',q:'저축·보험료는 얼마인가요?'},
+   {id:'ex_etc',t:'num',q:'그 밖의 지출은 얼마인가요?'},
+   {h:'부채 · 주거 · 체감'},
+   {id:'debt',t:'radio',q:'갚아야 할 빚이 있으세요?',o:['없다','있다']},
+   {id:'debtAmt',t:'text',q:'(있다면) 얼마인가요?',ph:'예) 1,500만원'},
+   {id:'debtWhy',t:'text',q:'(있다면) 왜 생기셨어요?',ph:'예) 사업 실패, 병원비'},
+   {id:'house',t:'radio',q:'지금 사시는 집은 어떤 형태인가요?',o:['자가','전세','영구임대','월세','기타'],etc:'houseEtc',etcph:'보증금/월세'},
+   {id:'short',t:'radio',q:'한 달 생활비는 어느 정도 부족하세요?',o:['충분하다','조금 부족하다','많이 부족하다','매우 부족하다']},
+   {id:'burden',t:'checks',q:'가장 부담되는 지출은 무엇인가요?',o:['식비','주거비','의료비','교육비','통신비','부채 상환','공과금']},
+   {id:'arrear',t:'radio',q:'최근 3개월 안에 공과금·월세를 못 낸 적이 있으세요?',o:['없다','1~2개월','3개월 이상']},
+  ],
+  apply(o,a){
+   const ch=[]; const n=v=>String(v||'').replace(/[^\d]/g,'');
+   [...INC,...EXP].forEach(([k,l])=>{ if(a[k]!==undefined&&a[k]!==''){ o[k]=n(a[k]); ch.push(l.split('(')[0]); } });
+   if(a.src&&a.src.length){ o.incSrc=a.src.join('+'); ch.push('수입원'); }
+   if(a.debt){ o.debtAmt=a.debt==='있다'?(a.debtAmt||''):'없음'; o.debtWhy=a.debt==='있다'?(a.debtWhy||''):''; ch.push('부채현황'); }
+   if(a.house){ o.house=a.house; o.houseEtc=a.houseEtc||''; ch.push('주거소유'); }
+   const I=sum(o,INC), E=sum(o,EXP), d=I-E;
+   const s=[`월 수입 ${won(I)}원${o.incSrc?'('+o.incSrc+')':''}, 지출 ${won(E)}원으로 ${d<0?'매월 '+won(-d)+'원 적자':'매월 '+won(d)+'원 여유'}임`];
+   const big=EXP.map(([k,l])=>[l.split('(')[0],+o[k]||0]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1])[0]; if(big) s.push(`가장 큰 지출은 ${big[0]}(${won(big[1])}원)`);
+   if(a.burden&&a.burden.length) s.push(`당사자가 느끼는 부담 지출: ${a.burden.join(', ')}`);
+   if(a.short) s.push(`생활비 체감: ${a.short}`);
+   if(a.arrear&&a.arrear!=='없다') s.push(`공과금·월세 체납 ${a.arrear}`);
+   if(a.debt==='있다') s.push(`부채 ${a.debtAmt||''}${a.debtWhy?'('+a.debtWhy+')':''}`);
+   o.econSum=s.join('. ')+'.'; ch.push('종합평가(자동)');
+   return ch;
+  }},
+ need:{title:'욕구 질문지',ic:'💬',sec:5,desc:'영역별 어려움을 0(없다)~3(매우)으로 묻습니다. 점수가 높은 영역이 대상자 주요욕구로 체크되고, 상위 3개 영역이 합의된 욕구(1~3순위)로 자동 작성됩니다. 작성 후 모두 수정할 수 있습니다.',
+  apply(o,a){
+   const res=needQScores(a); const ch=[];
+   o.needsChecked=o.needsChecked||[];
+   res.filter(r=>r.score>=3||r.max>=3).forEach(r=>{ if(!o.needsChecked.includes(r.area)) o.needsChecked.push(r.area); });
+   ch.push('대상자 주요욕구');
+   o.needs=(o.needs||[]).filter(n=>n.src!=='q');
+   const top=res.filter(r=>r.score>=3).sort((x,y)=>y.score-x.score).slice(0,3);
+   const keep=o.needs.length;
+   top.forEach((r,i)=>{ const D=NEED_Q[r.i]; const items=D.qs.filter((q,qi)=>(+a[`n_${r.i}_${qi}`]||0)>=2);
+     o.needs.splice(i,0,{rank:String(i+1),area:r.area,content:a[`t_${r.i}`]||(items.length?items.join(' / '):D.qs[0]),pref:a[`w_${r.i}`]||'',barrier:a[`b_${r.i}`]||'',plan:'',src:'q'}); });
+   o.needs.forEach((n,i)=>{ n.rank=String(i+1); });
+   ch.push(`합의된 욕구 ${top.length}개`);
+   if(res.find(r=>r.d==='마음건강')&&(+a[`n_${NEED_Q.findIndex(x=>x.d==='마음건강')}_2`]||0)>=1) ch.push('⚠ 자살사고 응답 — 위기 확인 필요');
+   return ch;
+  }},
+};
+function needQScores(a){ return NEED_Q.map((D,i)=>{ const vals=D.qs.map((q,qi)=>+a[`n_${i}_${qi}`]||0); return {i,d:D.d,ic:D.ic,area:D.area,score:vals.reduce((x,y)=>x+y,0),max:Math.max(...vals),full:D.qs.length*3}; }); }
+function needQChart(a){
+  const r=needQScores(a);
+  return `<div style="display:grid;grid-template-columns:110px 1fr 46px;gap:6px 10px;align-items:center">${r.map(x=>{ const p=Math.round(x.score/x.full*100); const col=x.score>=6?'var(--rose)':x.score>=3?'var(--amber)':'var(--teal)';
+    return `<div style="font-size:13px;font-weight:600">${x.ic} ${x.d}</div><div style="height:10px;border-radius:6px;background:var(--bg2);overflow:hidden"><div style="width:${p}%;height:100%;background:${col};border-radius:6px"></div></div><div class="hint" style="text-align:right">${x.score}/${x.full}</div>`; }).join('')}</div>`;
+}
+
+function openQ(key){
+  const Q=QS[key], o=CUR.doc; o.q=o.q||{}; const st=o.q[key]=o.q[key]||{date:today()};
+  const r=root(st,(k,v,el,ev)=>{ save(); if(key==='need'){ const c=document.getElementById('nqChart'); if(c) c.innerHTML=needQChart(st); } });
+  let body='';
+  if(key==='need'){
+    body=`<div class="grid g2" style="align-items:start"><div>${NEED_Q.map((D,i)=>`<div class="dircard"><div class="h"><span style="font-size:18px">${D.ic}</span><b>${D.d}</b><span class="hint">→ ${esc(D.area)}</span></div>
+      ${D.qs.map((q,qi)=>`<div class="qrow" style="grid-template-columns:1fr auto"><div>${esc(q)}</div><div class="opts">${NQ_LV.map((l,v)=>`<label class="opt"><input type="radio" name="nq${i}_${qi}" data-k="n_${i}_${qi}" value="${v}" ${String(st[`n_${i}_${qi}`])===String(v)?'checked':''}><span>${v} ${l}</span></label>`).join('')}</div></div>`).join('')}
+      <div class="grid g3" style="margin-top:8px">${F.text(st,'구체적인 어려움',`t_${i}`)}${F.text(st,'원하는 것 (선호)',`w_${i}`)}${F.text(st,'방해 요인 (장애물)',`b_${i}`)}</div></div>`).join('')}</div>
+      <div style="position:sticky;top:0"><div class="dircard" style="background:#fbfaff"><div class="h"><b>영역별 어려움 점수</b></div><div id="nqChart">${needQChart(st)}</div>
+      <div class="hint" style="margin-top:10px">🟥 6점 이상 높음 · 🟧 3점 이상 주요욕구 · 🟩 낮음<br>3점 이상 영역 중 상위 3개가 합의된 욕구 1~3순위가 됩니다.</div></div></div></div>`;
+  } else {
+    let open=false;
+    Q.items.forEach(it=>{
+      if(it.h){ if(open) body+='</div>'; body+=`<div class="flab" style="margin:16px 0 8px;font-size:14px;color:var(--ink)">▸ ${it.h}</div><div class="grid ${key==='econ'?'g2':''}">`; open=true; return; }
+      const l=`<span style="color:var(--pri);font-weight:800">Q.</span> ${esc(it.q)}`;
+      if(it.t==='radio') body+=F.radio(st,l,it.id,it.o,{etc:it.etc,etcph:it.etcph,cls:key==='econ'?'span2':''});
+      else if(it.t==='checks') body+=F.checks(st,l,it.id,it.none?[it.none,...it.o]:it.o,{etc:it.etc,cls:key==='econ'?'span2':''});
+      else if(it.t==='num') body+=`<div class="f"><label>${l}</label><div class="row"><input data-k="${it.id}" inputmode="numeric" value="${esc(st[it.id]||'')}" placeholder="0" style="text-align:right"><span class="hint">원</span></div></div>`;
+      else body+=F.text(st,l,it.id,{ph:it.ph,cls:key==='econ'?'span2':''});
+    });
+    if(open) body+='</div>';
+  }
+  modal(`<div data-root="${r}"><div class="row"><div class="ic" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--pri-soft)">${Q.ic}</div><div><h2>${Q.title}</h2><p class="sub" style="margin:2px 0 0">${esc(CUR.c.intake.name)}님 · 사정기록지 ${Q.sec}번 영역과 연결</p></div><div class="flex1"></div>${F.date(st,'면접일','date')}</div>
+   <div class="note" style="margin:12px 0">${Q.desc}</div>${body}</div>
+   <div class="bar" style="position:sticky;bottom:0"><span class="hint flex1">응답은 자동 저장됩니다 · 반영 후에도 사정기록지에서 자유롭게 수정할 수 있습니다</span><button class="btn" onclick="closeModal();rerender()">닫기</button><button class="btn pri" onclick="applyQ('${key}')">✓ 사정기록지에 반영</button></div>`,'wide');
+}
+function applyQ(key){ const o=CUR.doc, st=o.q[key]; const ch=QS[key].apply(o,st); st.applied=nowLocal(); save(); closeModal(); rerender(); toast(`반영됨: ${ch.slice(0,6).join(', ')}${ch.length>6?' 외':''}`); }
+function qButton(o,key){ const st=o.q&&o.q[key]; return `<button class="btn sm pri noprint" onclick="openQ('${key}')">${QS[key].ic} ${QS[key].title}로 묻고 자동 체크</button>${st&&st.applied?`<span class="pill green">✓ ${fmtD(st.applied)} 반영</span>`:''}`; }
+
+</script>
+<script>boot()</script>
+</body>
+</html>
