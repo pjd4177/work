@@ -328,14 +328,14 @@ function makeLevel(i){
     L.follow=1; L.triggers.push({x:390,id:'res1',bi:0},{x:840,id:'res2',bi:1},{x:1295,id:'res3',bi:2},{x:1740,id:'res4',bi:3});
     arc(560,370,4); arc(1000,370,4); arc(1450,370,4); E(1980,1920,2120);
     sign(2050,'⚠ 먹구름 주의');
-    L.boss={x:2700,y:GROUND,vx:-100,a:2350,b:3050,hp:4,alive:false,w:100,h:90,big:1,cleared:[0,0,0,0],hurt:0,jumpT:2,vy:0,yy:0};
-    L.triggers.push({x:2200,id:'bossStart'}); }
-  if(i===4){ L.theme='season'; L.name='5. 점검의 계절 (4월→10월)'; L.proc=5;
+    L.boss={x:2700,y:GROUND,vx:-100,a:2350,b:3050,hp:2,alive:false,w:100,h:90,big:1,cleared:[0,0,0,0],hurt:0,jumpT:2,vy:0,yy:0};
+    L.triggers.push({x:1900,id:'tong'},{x:2200,id:'bossStart'}); }
+  if(i===4){ L.theme='season'; L.name='5. 점검(3개월)·평가(1년)의 계절'; L.proc=5;
     G(0,2400); L.end=2300;
-    sign(110,'점검 ① 4월 →'); L.trees.push(1150);
-    L.flags=[{x:400,t:'4월 점검①'},{x:850,t:'6월 점검②'},{x:1300,t:'8월 점검③'},{x:1750,t:'10월 점검④'}];
-    L.triggers.push({x:400,id:'ck1'},{x:850,id:'ck2'},{x:1300,id:'ck3'},{x:1750,id:'ck4'},{x:2150,id:'eval',end:1});
-    arc(560,370,4); B(1050,300); arc(1450,370,4); E(1950,1850,2100); }
+    sign(110,'점검 ① 2025.10 →'); L.trees.push(1150);
+    L.flags=[{x:400,t:'25.10 점검①',id:'ck1'},{x:800,t:'26.01 점검②',id:'ck2'},{x:1200,t:'26.04 점검③',id:'ck3'},{x:1600,t:'26.07 평가(1년)',id:'eval'},{x:2050,t:'26.10 점검④',id:'ck4'}];
+    L.triggers.push({x:400,id:'ck1'},{x:800,id:'ck2'},{x:1200,id:'ck3'},{x:1600,id:'eval'},{x:2050,id:'ck4',end:1});
+    arc(560,370,4); B(1000,300); arc(1400,370,4); E(1830,1730,1950); }
   if(i===5){ L.theme='night'; L.name='6. 햇살 아파트, 별빛 밤'; L.proc=7;
     G(0,1700); L.end=1600; sign(110,'새 보금자리 →');
     for(let k=0;k<3;k++) arc(260+k*280,300-(k%2)*50,6,34,60); F(560,320,160,'log');
@@ -391,8 +391,8 @@ function update(dt){
   // boss
   const bs=LV.boss; if(bs&&bs.alive){ bs.hurt=Math.max(0,bs.hurt-dt); bs.x+=bs.vx*dt; if(bs.x<bs.a||bs.x>bs.b) bs.vx*=-1; bs.jumpT-=dt; if(bs.jumpT<0&&bs.yy===0){ bs.vy=-620; bs.jumpT=1.6+Math.random(); }
     bs.vy+=1500*dt; bs.yy=Math.min(0,bs.yy+bs.vy*dt); if(bs.yy===0) bs.vy=0; bs.y=GROUND+bs.yy;
-    if(Math.abs(bs.x-P.x)<(bs.w+P.w)/2-6&&P.y>bs.y-bs.h-10&&P.y-P.h<bs.y){ if(P.vy>60&&P.y<bs.y-bs.h+30&&bs.hurt<=0){ const k=4-bs.hp; bs.cleared[k]=1; bs.hp--; bs.hurt=1; P.vy=-720; P.jumps=1; burst(bs.x,bs.y-80,20); addStar(5);
-        toast(['생계 위기 → 기초생활수급 연결! 💰','주거 위기 → 영구임대 연결! 🏠','치매 걱정 → 치매안심센터 연결! 🧠','결식 → 통합돌봄 식사지원 연결! 🍚'][k]); $('bossBar').style.width=(bs.hp/4*100)+'%';
+    if(Math.abs(bs.x-P.x)<(bs.w+P.w)/2-6&&P.y>bs.y-bs.h-10&&P.y-P.h<bs.y){ if(P.vy>60&&P.y<bs.y-bs.h+30&&bs.hurt<=0){ const k=2-bs.hp; bs.cleared[k*2]=bs.cleared[k*2+1]=1; bs.hp--; bs.hurt=1; P.vy=-720; P.jumps=1; burst(bs.x,bs.y-80,20); addStar(5);
+        toast(['생계·주거 → 수급·영구임대 연결! 💰🏠','치매·결식 → 치매안심센터·통합돌봄 연결! 🧠🍚'][k]); $('bossBar').style.width=(bs.hp/2*100)+'%';
         if(bs.hp<=0){ bs.alive=false; $('boss').style.display='none'; for(let k2=0;k2<30;k2++) LV.stars.push({x:bs.x-300+k2*22,y:150+Math.random()*120,got:false,fall:1,vy:0}); setTimeout(()=>story('bossWin',()=>nextStage()),900); } }
       else hurt(bs.x); } }
   LV.stars.forEach(s=>{ if(s.fall&&!s.got){ s.vy+=600*dt; s.y=Math.min(GROUND-20,s.y+s.vy*dt); } });
@@ -428,7 +428,7 @@ function draw(){
   (LV.buildings||[]).forEach(b=>drawBuilding(b,T));
   LV.props.forEach(p=>drawHouse(p,T));
   LV.signs.forEach(drawSign);
-  (LV.flags||[]).forEach(f=>{ const done=DONE['ck'+(LV.flags.indexOf(f)+1)]; g.fillStyle='#8a5a3a'; g.fillRect(f.x-3,GROUND-130,6,130); g.fillStyle=done?'#ffd84d':'#ff7aa8'; g.beginPath(); g.moveTo(f.x+3,GROUND-128); g.lineTo(f.x+90,GROUND-110); g.lineTo(f.x+3,GROUND-92); g.fill(); g.fillStyle='#3b2b6e'; g.font='900 12px Pretendard'; g.fillText(f.t,f.x+8,GROUND-106); if(done){ g.fillStyle='#fff'; star(f.x,GROUND-140,12,T); g.fill(); } });
+  (LV.flags||[]).forEach(f=>{ const done=DONE[f.id]; g.fillStyle='#8a5a3a'; g.fillRect(f.x-3,GROUND-130,6,130); g.fillStyle=done?'#ffd84d':'#ff7aa8'; g.beginPath(); g.moveTo(f.x+3,GROUND-128); g.lineTo(f.x+90,GROUND-110); g.lineTo(f.x+3,GROUND-92); g.fill(); g.fillStyle='#3b2b6e'; g.font='900 12px Pretendard'; g.fillText(f.t,f.x+8,GROUND-106); if(done){ g.fillStyle='#fff'; star(f.x,GROUND-140,12,T); g.fill(); } });
   LV.ground.forEach(p=>drawGround(Th,p,T));
   LV.floats.forEach(p=>drawFloat(Th,p));
   LV.blocks.forEach(b=>{ const by=b.y-(b.bump>0?Math.sin(b.bump*12)*8:0); g.fillStyle=b.used?'#d9b98a':'#ffcf3a'; rr(b.x,by,b.w,b.h,8); g.fill(); g.strokeStyle=b.used?'#b08a5a':'#e09a00'; g.lineWidth=3; rr(b.x,by,b.w,b.h,8); g.stroke(); if(!b.used){ g.fillStyle='#fff'; star(b.x+20,by+21,13,0); g.fill(); g.fillStyle='#ffe57a'; star(b.x+20,by+21,8,0); g.fill(); } });
@@ -503,10 +503,10 @@ function eco(d,title,w=380){
 }
 const card=(ic,t,rows,extra='',st='')=>`<div class="card" style="${st}"><h3>${ic} ${t}</h3>${rows.map(([k,v])=>`<div class="row"><b>${k}</b><span>${v}</span></div>`).join('')}${extra}</div>`;
 const stick=(col,t,sm,d=0)=>`<div class="sticky" style="background:${col};animation-delay:${d}s;transform:rotate(${(Math.random()*6-3).toFixed(1)}deg)">${t}<small>${sm}</small></div>`;
-const P_INTAKE=()=>card('📝','접수기록지',[['접수일','2026.02.03. 11:20'],['접수경로','사례관리자 직접 발굴 (길거리 아웃리치)'],['가구유형','<span class="tag y">독거노인</span> 80세 여성'],['주 호소','<span class="tag p">생계</span><span class="tag b">주거</span><span class="tag">치매 의심</span><span class="tag g">결식</span>'],['접수결과','<b style="color:#e23b5b">사례관리(집중)</b>']],'','width:440px');
+const P_INTAKE=()=>card('📝','접수기록지',[['접수일','2025.07.07. 11:20'],['접수경로','사례관리자 직접 발굴 (길거리 아웃리치)'],['가구유형','<span class="tag y">독거노인</span> 79세 여성'],['주 호소','<span class="tag p">생계</span><span class="tag b">주거</span><span class="tag">치매 의심</span><span class="tag g">결식</span>'],['접수결과','<b style="color:#e23b5b">사례관리(집중)</b>']],'','width:440px');
 const P_BOARD=()=>`<div style="display:flex;gap:12px">${stick('#fff1a8','💰 경제: 기초생활수급 신청','동주민센터 · 생계·의료·주거급여',0)}${stick('#c9f0ff','🏠 주거: LH 영구임대 신청','반지하 퇴거 위기 → 국가 주거자원',.15)}${stick('#e6dcff','🧠 건강: 치매 선별·정밀검사','치매안심센터 · "기억력 건강검진"',.3)}${stick('#d6f7e2','🍚 식사: 통합돌봄 식사지원','보건소 방문건강 + 도시락',.45)}</div>`;
 const P_SCALES=()=>card('🔍','사정기록지 — 척도 · 설문',[['SGDS-K','7점 · <span class="tag y">경도 우울 경향</span>'],['CIST','14점 · <span class="tag p">인지저하 의심</span>'],['K-IADL','약 챙기기·장보기·교통 이용 도움 필요'],['경제','수입 34만원 / 지출 53.5만원 · 월세 3개월 체납'],['식사','하루 1끼 · 영양 <b>하</b>'],['강점','50년 일해 온 성실함 · 자립 의지 · 딸과 유대 · 이웃 관계']],'','width:420px');
-const P_PLAN=()=>card('🎯','개입계획서 (1차)',[['1순위','💰 기초생활수급 신청 → 3월 안에 결정 (동주민센터)'],['2순위','🏠 LH 영구임대 신청, 대기 중 체납 해소 (LH·주택관리공단)'],['3순위','🧠 치매 선별·정밀검사, 필요한 서비스 이용 (치매안심센터)'],['4순위','🍚 통합돌봄 도시락 주 5회, 하루 두 끼 (보건소·동주민센터)'],['기간','2026.02 ~ 04 / 주 1회 방문']],'','width:560px');
+const P_PLAN=()=>card('🎯','개입계획서 (1차)',[['1순위','💰 기초생활수급 신청 → 9월 안에 결정 (동주민센터)'],['2순위','🏠 LH 영구임대 신청, 대기 중 체납 해소 (LH·주택관리공단)'],['3순위','🧠 치매 선별·정밀검사, 필요한 서비스 이용 (치매안심센터)'],['4순위','🍚 통합돌봄 도시락 주 5회, 하루 두 끼 (보건소·동주민센터)'],['기간','2025.07 ~ 10 / 주 1회 방문 · 3개월마다 점검']],'','width:560px');
 function P_SIGN(){ return `<div class="card" style="width:640px"><h3>✍️ 사례관리 동의서 — 그 자리에서 서명</h3><div class="sigbox"><div><div style="font-size:12px;font-weight:800;margin-bottom:4px">당사자 김말이</div><canvas id="sg1" width="520" height="220"></canvas></div><div><div style="font-size:12px;font-weight:800;margin-bottom:4px">사례관리자 조단</div><canvas id="sg2" width="520" height="220"></canvas></div></div>
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn w" onclick="event.stopPropagation();sigClear()">지우기</button><button class="btn y" onclick="event.stopPropagation();sigDone()">✓ 서명 완료</button></div><div style="font-size:11.5px;color:#8a80b8;margin-top:4px">마우스나 손가락으로 두 칸에 서명해 보세요.</div></div>`; }
 const P_RES=(ic,t,rows,col)=>card(ic,t,rows,`<div style="margin-top:8px"><span class="tag g">✓ 자원 연계 완료 · ⭐+5</span></div>`,`width:470px;border-color:${col}`);
@@ -580,46 +580,57 @@ const SCR={
   ['bo','smile','혈압이 160에 95네요. 영양 상태도 많이 떨어졌어요. 제가 한 달에 두 번 댁으로 방문할게요.','r4'],
   ['bo','happy','통합돌봄 도시락은 주 5회! 배달하시는 분이 문 앞에서 안부도 확인해요. 혈압약 드셨는지도요.','r4'],
   ['kim','happy','따뜻한 밥이 집으로 온다고? 아이고, 이게 꿈이여 생시여.'],
-  ['jordan','smile','이제 앞길에 큰 먹구름이 남았어요. 생계·주거·치매·결식이 뭉친 복합위기 구름! 네 번 밟아서 하나씩 풀어 봐요!'],
+  ['jordan','smile','네 기관 모두 연결! 그런데 기관마다 따로 움직이면 어르신이 같은 이야기를 네 번 하셔야 해요.'],
  ],
- bossStart:[['nar','','☁ 복합위기 먹구름이 나타났다! 머리를 네 번 밟으면 수급·주거·치매·식사 지원이 하나씩 연결돼요.']],
+ tong:[
+  ['nar','','🤝 통합사례회의 — 의뢰 중간, 여러 기관이 한자리에','',1],
+  ['dong','smile','동주민센터 통합돌봄 팀이 자리를 마련했어요. 오늘은 우리 기관만이 아니라 LH, 치매안심센터, 보건소가 다 같이 모였습니다.','tong'],
+  ['lh','smile','LH는 영구임대 입주자격 확인됐어요. 대기 순번 안내하고 우선 공급도 검토할게요.','tong'],
+  ['dem','smile','치매안심센터는 선별검사 날짜 잡았어요. 결과 나오면 회신서로 바로 알려 드릴게요.','tong'],
+  ['bo','smile','보건소는 방문간호로 혈압·영양 보고, 도시락 배달도 연결할게요.','tong'],
+  ['jordan','happy','저는 전체를 이어 주는 사례관리를 맡을게요. 진행 상황은 단체방으로 나눠요!','tong'],
+  ['lead','smile','한 기관이 다 하려 하지 말고, 각자 잘하는 걸 한 장의 지도에 올려 두면 어르신은 한 번만 이야기하면 됩니다.','tong'],
+  ['jordan','smile','이제 앞길의 큰 먹구름! 생계·주거·치매·결식이 뭉친 복합위기 구름이에요. 두 번만 밟으면 풀려요!'],
+ ],
+ bossStart:[['nar','','☁ 복합위기 먹구름이 나타났다! 머리를 두 번만 밟으면 돼요! 한 번에 생계·주거, 또 한 번에 치매·식사 지원이 연결돼요.']],
  bossWin:[
   ['nar','','먹구름이 걷히고 별이 쏟아져요! ✨'],
   ['kim','happy','조 선생… 하늘이 이렇게 맑은 줄 몰랐네.'],
-  ['jordan','happy','이제 잘 되고 있는지 점검하러 갈 차례예요. 4월, 6월, 8월, 10월! 계절마다 찾아뵐게요.'],
+  ['jordan','happy','이제 잘 되고 있는지 점검하러 갈 차례예요. 점검은 3개월마다, 평가는 1년마다! 변경이 있으면 계획을 다시 세우고, 없으면 계속 점검해요.'],
  ],
  ck1:[
-  ['nar','','📅 4월 · 점검 ①','',5],
-  ['jordan','smile','수급 결정 나서 4월부터 급여가 들어온대요! 그리고 정밀검사 결과… 경도인지장애래요.','ck1'],
+  ['nar','','📅 2025년 10월 · 점검 ① (계획 3개월)','',5],
+  ['jordan','smile','수급 결정 나서 급여가 들어오고 있어요! 그리고 정밀검사 결과… 경도인지장애래요.','ck1'],
   ['kim','sad','치매 전 단계라대. 센터 가는 길을 자꾸 헤매서 혼자는 못 가겠어.'],
-  ['jordan','smile','그럼 목표를 "검사받기"에서 "관리하기"로 바꿔요. 송영차량 타고 인지강화 프로그램 주 2회, 약은 보건소 간호사님이 같이 확인해요.','ck1'],
+  ['jordan','smile','변경이 생겼으니 개입계획을 다시 세워요. 송영차량 타고 인지강화 프로그램 주 2회, 약은 보건소 간호사님이 같이 확인해요.','ck1'],
   ['lead','smile','(회의에서) 진단명보다 어르신이 오늘 할 수 있는 걸 먼저 보세요. 약 달력처럼 손에 쥐어지는 도구가 좋은 개입이에요.','ck1'],
  ],
  ck2:[
-  ['nar','','📅 6월 · 점검 ②','',5],
-  ['kim','happy','생계급여 받아서 밀린 월세 다 갚았어! 이제 주인 얼굴 봐도 안 떨려.'],
-  ['jordan','happy','경제 목표는 달성! 이 영역은 종결하고, 주거·치매·식사로 계획을 다시 세울게요.','ck2'],
+  ['nar','','📅 2026년 1월 · 점검 ② (3개월)','',5],
+  ['kim','happy','생계급여 받아서 밀린 월세 다 갚았어! 센터도 꼬박꼬박 다녀.'],
+  ['jordan','happy','달라진 게 없으니 [유지]예요. 계획은 그대로 두고, 3개월 뒤에 또 점검할게요.','ck2'],
  ],
  ck3:[
-  ['nar','','📅 8월 · 점검 ③','',5],
-  ['jordan','happy','어르신! LH에서 연락 왔어요. 영구임대 계약 완료, 9월에 입주예요!','ck3'],
+  ['nar','','📅 2026년 4월 · 점검 ③ (3개월)','',5],
+  ['jordan','happy','어르신! LH에서 연락 왔어요. 영구임대 계약 완료, 5월에 입주예요!','ck3'],
   ['kim','happy','아이고 세상에… 볕 드는 집에서 살아 보는구나.'],
-  ['jordan','smile','신청 목표는 이뤘으니, 이제 목표를 "이사하고 새 동네에서 돌봄 이어 받기"로 바꿀게요. 도시락, 치매센터, 보건소 모두 새 주소로 이관해요.','ck3'],
- ],
- ck4:[
-  ['nar','','📅 10월 · 점검 ④','',5],
-  ['kim','happy','새 집 창가에 화분을 놨어. 경로당도 주 세 번 가고, 센터 친구들이랑 공부도 해.','ck4'],
-  ['jordan','happy','하루 세 끼, 혈압약 95%, 체중도 늘었어요. 모든 영역 계획대로 유지! 다음 달에 평가해요.','ck4'],
+  ['jordan','smile','주거에 변경이 생겼으니 계획을 다시 세워요. 이사하고 새 동네에서 도시락·치매센터·보건소가 끊기지 않게 이관할게요.','ck3'],
  ],
  eval:[
-  ['nar','','📊 11월 · 평가','',6],
-  ['jordan','smile','어르신, 열 달 동안 정말 애쓰셨어요. 수급, 영구임대, 치매 관리, 식사지원까지 모두 목표를 이뤘어요.','eval'],
-  ['kim','happy','조 선생이 애썼지. 근데 이제 안 오는 거야?'],
-  ['jordan','smile','이제 어르신 곁에는 치매안심센터, 동주민센터 통합돌봄, 경로당 친구들이 계세요. 석 달 동안은 제가 전화도 드릴게요.','eval'],
+  ['nar','','📊 2026년 7월 · 평가 (개입 1년)','',6],
+  ['jordan','smile','어르신, 함께한 지 꼭 1년이에요. 수급, 영구임대, 치매 관리, 식사지원 모두 잘 이어지고 있어요.','eval'],
+  ['jordan','smile','다만 이사한 지 두 달이라 조금 더 지켜볼게요. 평가 결과는 [유지]! 계속 3개월마다 점검해요.','eval'],
+  ['kim','happy','그려, 조 선생 오는 날이 기다려져.'],
+ ],
+ ck4:[
+  ['nar','','📅 2026년 10월 · 점검 ④ (3개월)','',5],
+  ['kim','happy','새 집 창가에 화분을 놨어. 경로당도 주 세 번 가고, 센터 친구들이랑 공부도 해.','ck4'],
+  ['jordan','happy','모든 영역이 목표를 이뤘어요. 점검 결과 [종결]! 이제 종결보고서를 써요.','ck4'],
+  ['jordan','smile','이제 어르신 곁에는 치매안심센터, 동주민센터 통합돌봄, 경로당 친구들이 계세요. 석 달 동안은 제가 전화도 드릴게요.','ck4'],
   ['lead','happy','(종결 회의) 좋은 종결은 끝이 아니라, 어르신 곁에 남는 사람이 우리에서 동네로 바뀌는 거예요. 조단 쌤, 케이크 사러 갑시다. 🍰'],
  ],
  ending:[
-  ['nar','','🌙 12월, 햇살 영구임대아파트. 별이 쏟아지는 밤이에요.','',7],
+  ['nar','','🌙 11월, 햇살 영구임대아파트. 별이 쏟아지는 밤이에요.','',7],
   ['jordan','smile','어르신, 처음 만났을 때 생태도랑 지금 생태도를 같이 볼까요?','ecoCompare'],
   ['jordan','happy','처음엔 오른쪽이 텅 비어 있었는데, 이제 동주민센터, LH, 치매안심센터, 보건소, 통합돌봄 도시락까지! 따님이랑 이웃 할머니 선도 굵어졌어요.','ecoCompare'],
   ['kim','happy','내가 이렇게 많은 사람이랑 이어져 있었네. 이제 혼자가 아니야.','ecoCompare'],
@@ -633,17 +644,18 @@ const PANELS={
  r2:()=>P_RES('🏢','LH(주택관리공단) 연계',[['자원','영구임대아파트 (국가 주거자원)'],['대기','약 4~6개월 · 주거급여로 월세'],['보증금','긴급주거지원으로 마련']],'#2fbf74'),
  r3:()=>P_RES('🧠','치매안심센터 연계',[['검사','선별(CIST 14점) → 정밀검사'],['서비스','인지강화 프로그램 · 치매치료관리비 · 송영'],['도구','약 달력 · 복약 확인']],'#9a6bff'),
  r4:()=>P_RES('🏥','보건소 · 통합돌봄 연계',[['방문간호','월 2회 혈압·영양 관리'],['식사','통합돌봄 도시락 주 5회'],['안부','배달 시 안부·복약 확인']],'#ff9a4d'),
- ck1:()=>P_CK('①','2026.04.14.',[['경제','수급 결정 — 유지'],['주거','영구임대 대기 — 유지'],['치매','경도인지장애 → <b>변경</b>: 인지강화 주 2회 + 복약 관리'],['식사','도시락 주 5회 — 유지']],'실행계획 재수립','p'),
- ck2:()=>P_CK('②','2026.06.16.',[['경제','<b>종결</b> — 수급 3개월 지급, 체납 완납'],['치매','프로그램 참여, 복약 90% — 유지'],['주거·식사','유지']],'실행계획 재수립','p'),
- ck3:()=>P_CK('③','2026.08.18.',[['주거','계약 완료 → <b>변경</b>: 이사·새 동네 돌봄 이관'],['치매','재검 악화 없음 — 유지'],['식사','체중 +3kg, 혈압 135/85 — 유지']],'실행계획 재수립','p'),
- ck4:()=>P_CK('④','2026.10.20.',[['주거','입주 6주, 경로당 주 3회 — 유지'],['치매','복약 95% — 유지'],['식사','하루 세 끼 — 유지']],'유지','g'),
- eval:()=>card('📊','평가보고서 → 종결',[['주거','욕구점수 9 → 1 · 달성도 10'],['치매','8 → 3 · 달성도 8 · 센터 장기 관리로 이관'],['식사','8 → 2 · 달성도 9 · 영양 하→중'],['경제','점검②에서 목표 달성 종결'],['결과','<span class="tag g">종결 (목표 달성)</span> · 3개월 사후관리']],'','width:480px'),
- ecoCompare:()=>`<div style="display:flex;gap:10px">${eco(ECO_BEFORE,'🌱 개입 전 (2026.02.)',400)}${eco(ECO_AFTER,'🌳 개입 후 (2026.11.)',400)}</div>`,
+ tong:()=>card('🤝','통합사례회의 (2025.08.06.)',[['주관','동주민센터 통합돌봄'],['참여','동주민센터 · LH · 치매안심센터 · 보건소 · 우리 복지관'],['역할','수급·긴급복지 / 영구임대 / 치매검사 / 방문간호·도시락 / 사례관리 조정'],['다음','진행 상황 공유 → 3개월 뒤 점검']],'<div style="margin-top:6px"><span class="tag y">외부 의뢰 중 필요할 때 여는 회의</span></div>','width:520px'),
+ ck1:()=>P_CK('① (3개월)','2025.10.20.',[['경제','수급 결정 — 유지'],['주거','영구임대 대기 — 유지'],['치매','경도인지장애 → <b>변경</b>: 인지강화 주 2회 + 복약 관리'],['식사','도시락 주 5회 — 유지']],'실행계획 재수립','p'),
+ ck2:()=>P_CK('② (3개월)','2026.01.26.',[['경제','수급 정상 지급, 체납 완납 — 유지'],['주거','영구임대 대기 — 유지'],['치매','프로그램 참여, 복약 90% — 유지'],['식사','유지']],'유지 → 계획 그대로, 3개월 뒤 점검','g'),
+ ck3:()=>P_CK('③ (3개월)','2026.04.27.',[['주거','계약 완료 → <b>변경</b>: 이사·새 동네 돌봄 이관'],['치매','재검 악화 없음 — 유지'],['식사','체중 +3kg, 혈압 135/85 — 유지']],'실행계획 재수립','p'),
+ eval:()=>card('📊','평가 (개입 1년) · 2026.07.21.',[['경제','욕구점수 9 → 2 · 달성도 9'],['주거','9 → 3 · 입주 2개월, 적응 중'],['치매','8 → 4 · 이사 후 프로그램 이어짐 확인 필요'],['식사','8 → 3 · 체중 +4kg'],['결과','<span class="tag g">유지</span> → 계속 3개월마다 점검, 1년 뒤 다시 평가']],'','width:500px'),
+ ck4:()=>P_CK('④ (3개월)','2026.10.21.',[['경제','수급 15개월 유지 — <b>종결</b>'],['주거','입주 5개월, 경로당 주 3회 — <b>종결</b>'],['치매','센터 장기 관리로 이관 — <b>종결</b>'],['식사','하루 세 끼 — <b>종결</b>']],'종결 → 종결보고서','g'),
+ ecoCompare:()=>`<div style="display:flex;gap:10px">${eco(ECO_BEFORE,'🌱 개입 전 (2025.07.)',400)}${eco(ECO_AFTER,'🌳 개입 후 (2026.10.)',400)}</div>`,
 };
 const SCENES={ // 0 street,1 meeting,2 desk,3 basement,5 visit,6 eval,7 night
  1:`<svg viewBox="0 0 960 540" width="960" height="540"><defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4e6"/><stop offset="1" stop-color="#ffe3ef"/></linearGradient></defs><rect width="960" height="540" fill="url(#w1)"/><rect x="60" y="60" width="300" height="200" rx="16" fill="#bfe9ff" stroke="#fff" stroke-width="10"/><circle cx="300" cy="110" r="30" fill="#fff6c8"/><rect x="400" y="70" width="480" height="230" rx="10" fill="#fff" stroke="#e5d8ff" stroke-width="8"/><rect x="0" y="380" width="960" height="160" fill="#f3c8a8"/><ellipse cx="480" cy="400" rx="360" ry="40" fill="#c98a5a"/><g font-size="40">${'☕'.repeat(1)}</g></svg>`,
  2:`<svg viewBox="0 0 960 540" width="960" height="540"><rect width="960" height="540" fill="#ffefd9"/><rect x="620" y="40" width="280" height="200" rx="14" fill="#ffc9a8" stroke="#fff" stroke-width="10"/><circle cx="760" cy="160" r="40" fill="#ff9a6a" opacity=".7"/><rect x="60" y="50" width="220" height="160" rx="8" fill="#d9a878"/>${[0,1,2,3,4,5].map(i=>`<rect x="${78+(i%3)*66}" y="${66+Math.floor(i/3)*70}" width="50" height="50" fill="${['#fff1a8','#c9f0ff','#ffd0e6'][i%3]}" transform="rotate(${i*3-6} ${100+(i%3)*66} ${90+Math.floor(i/3)*70})"/>`).join('')}<rect x="0" y="380" width="960" height="160" fill="#d9a878"/><rect x="330" y="240" width="300" height="160" rx="12" fill="#3b2b6e"/><rect x="345" y="255" width="270" height="125" rx="6" fill="#bfe9ff"/></svg>`,
- 3:`<svg viewBox="0 0 960 540" width="960" height="540"><rect width="960" height="540" fill="#e8dccb"/><rect x="300" y="20" width="360" height="90" rx="8" fill="#a8c8e8" stroke="#fff" stroke-width="8"/>${[0,1,2].map(i=>`<rect x="${340+i*110}" y="70" width="26" height="40" rx="8" fill="#5b4b6a"/>`).join('')}<circle cx="120" cy="140" r="26" fill="#b8c8a0" opacity=".6"/><circle cx="150" cy="170" r="16" fill="#b8c8a0" opacity=".6"/><rect x="0" y="390" width="960" height="150" fill="#c8b49a"/><rect x="760" y="140" width="120" height="150" rx="6" fill="#fff"/><text x="782" y="180" font-size="18" font-weight="900" fill="#e23b5b">2월</text></svg>`,
+ 3:`<svg viewBox="0 0 960 540" width="960" height="540"><rect width="960" height="540" fill="#e8dccb"/><rect x="300" y="20" width="360" height="90" rx="8" fill="#a8c8e8" stroke="#fff" stroke-width="8"/>${[0,1,2].map(i=>`<rect x="${340+i*110}" y="70" width="26" height="40" rx="8" fill="#5b4b6a"/>`).join('')}<circle cx="120" cy="140" r="26" fill="#b8c8a0" opacity=".6"/><circle cx="150" cy="170" r="16" fill="#b8c8a0" opacity=".6"/><rect x="0" y="390" width="960" height="150" fill="#c8b49a"/><rect x="760" y="140" width="120" height="150" rx="6" fill="#fff"/><text x="782" y="180" font-size="18" font-weight="900" fill="#e23b5b">7월</text></svg>`,
  5:`<svg viewBox="0 0 960 540" width="960" height="540"><rect width="960" height="540" fill="#fff6e8"/><rect x="560" y="40" width="340" height="220" rx="14" fill="#c9ecff" stroke="#fff" stroke-width="10"/><circle cx="820" cy="100" r="34" fill="#fff3a0"/><rect x="0" y="390" width="960" height="150" fill="#e8c8a0"/><rect x="80" y="230" width="60" height="70" rx="10" fill="#ff9a6a"/><circle cx="110" cy="210" r="34" fill="#7ad08a"/></svg>`,
  6:`<svg viewBox="0 0 960 540" width="960" height="540"><rect width="960" height="540" fill="#fff4e6"/><rect x="0" y="380" width="960" height="160" fill="#f3c8a8"/></svg>`,
  7:`<svg viewBox="0 0 960 540" width="960" height="540"><defs><linearGradient id="n7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1a5c"/><stop offset="1" stop-color="#b48ad8"/></linearGradient></defs><rect width="960" height="540" fill="url(#n7)"/>${Array.from({length:60},(_,i)=>`<text x="${(i*157)%960}" y="${(i*89)%330}" font-size="${8+(i%5)*4}" fill="#fff6c8" opacity="${.4+(i%3)*.25}">★</text>`).join('')}<rect x="0" y="420" width="960" height="120" fill="#4cae78"/></svg>`,
