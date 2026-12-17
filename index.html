@@ -162,6 +162,22 @@ a{color:var(--pri)}
 .doc .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:none}
 .doc b{display:block;font-size:13.5px}
 .doc small{color:var(--mute);font-size:12px}
+.docact{display:flex;gap:4px;flex:none;margin-left:auto}
+div.doc .docact span{display:none}
+.docs:has(>.dcard){grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px){.docact span{display:none}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--pri);color:#fff}
+.dcard{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.dcard>summary.doc{border:0;border-radius:0;border-bottom:1px solid var(--line);background:#fbfaff}
+.dcard>summary::-webkit-details-marker{display:none}
+.dview{padding:12px 16px 16px;font-size:13px;overflow-x:auto}
+.dview h3{font-size:13.5px;margin:12px 0 6px;padding:4px 8px;background:var(--pri-soft);border-left:4px solid var(--pri);border-radius:4px}
+.dview table{border-collapse:collapse;width:100%;margin:0 0 6px} .dview th,.dview td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left;font-size:12.5px}
+.dview table.xt th{width:24%;background:#f6f7fb;font-weight:700;color:#4a4f68} .dview table.xg th{background:#f6f7fb}
+.dview svg,.dview img{max-width:100%;height:auto} .dview .dircard{border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}
+.dview .sigimg{height:50px}
 
 /* ---------- editor shell ---------- */
 .ed{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
@@ -764,15 +780,15 @@ async function svgToPng(svg){
   const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(img,0,0,cv.width,cv.height);
   return {src:cv.toDataURL('image/png'),w,h};
 }
-async function buildExport(src){
-  const title=src.dataset.title||'';
+function staticize(src,opts={}){
   const clone=src.cloneNode(true);
   const oi=[...src.querySelectorAll('input,select,textarea')], ci=[...clone.querySelectorAll('input,select,textarea')];
   oi.forEach((el,i)=>{ const c=ci[i]; if(!c) return; let v=el.value; if(el.type==='datetime-local') v=v.replace('T',' '); if(el.type==='date'&&v) v=v.replace(/-/g,'.')+'.'; if(el.tagName==='SELECT') v=el.selectedIndex>0?el.options[el.selectedIndex].text:''; c.setAttribute('data-v',v); c.setAttribute('data-c',el.checked?'1':''); });
-  const os=[...src.querySelectorAll('svg.exp')], cs=[...clone.querySelectorAll('svg.exp')];
-  for(let i=0;i<os.length;i++){ const p=await svgToPng(os[i]); const im=document.createElement('img'); im.src=p.src; const mw=600; im.width=Math.min(mw,p.w); im.style.maxWidth='100%'; cs[i].replaceWith(im); }
   clone.querySelectorAll('.noprint,button,canvas.sig,.jsonwrap').forEach(e=>e.remove());
-  clone.querySelectorAll('.chips').forEach(ch=>{ const parts=[...ch.querySelectorAll('label.chip')].map(l=>{ const inp=l.querySelector('input'); return (inp&&inp.getAttribute('data-c')?'■ ':'□ ')+l.textContent.trim(); }); const et=ch.querySelector('.etc input'); if(et&&et.getAttribute('data-v')) parts.push('('+et.getAttribute('data-v')+')'); const s=document.createElement('span'); s.textContent=parts.join('   '); ch.replaceWith(s); });
+  clone.querySelectorAll('.chips').forEach(ch=>{ const labs=[...ch.querySelectorAll('label.chip')]; let parts;
+    if(opts.compact) parts=labs.filter(l=>{ const inp=l.querySelector('input'); return inp&&inp.getAttribute('data-c'); }).map(l=>'■ '+l.textContent.trim());
+    else parts=labs.map(l=>{ const inp=l.querySelector('input'); return (inp&&inp.getAttribute('data-c')?'■ ':'□ ')+l.textContent.trim(); });
+    const et=ch.querySelector('.etc input'); if(et&&et.getAttribute('data-v')) parts.push('('+et.getAttribute('data-v')+')'); const s=document.createElement('span'); s.textContent=parts.join('   '); ch.replaceWith(s); });
   clone.querySelectorAll('input,select,textarea').forEach(el=>{ const s=document.createElement('span'); let v=el.getAttribute('data-v')||''; if(el.type==='checkbox'||el.type==='radio') v=el.getAttribute('data-c')?'■':'□'; s.innerHTML=nl(v); el.replaceWith(s); });
   clone.querySelectorAll('.grid').forEach(g=>{ const t=document.createElement('table'); t.className='xt';
     [...g.children].forEach(f=>{ const lab=f.querySelector(':scope>label'); const tr=document.createElement('tr'); if(lab){ const th=document.createElement('th'); th.textContent=lab.textContent; lab.remove(); tr.appendChild(th); } const td=document.createElement('td'); td.innerHTML=f.innerHTML; if(!lab) td.colSpan=2; tr.appendChild(td); t.appendChild(tr); });
@@ -780,7 +796,45 @@ async function buildExport(src){
   clone.querySelectorAll('.f').forEach(f=>{ const lab=f.querySelector(':scope>label'); if(lab){ const t=document.createElement('table'); t.className='xt'; t.innerHTML=`<tr><th>${esc(lab.textContent)}</th><td></td></tr>`; lab.remove(); t.querySelector('td').innerHTML=f.innerHTML; f.replaceWith(t);} });
   clone.querySelectorAll('.sec').forEach(s=>{ const h=document.createElement('h3'); h.textContent=(s.querySelector('.num')?s.querySelector('.num').textContent+'. ':'')+(s.querySelector('h3')?s.querySelector('h3').textContent:''); s.replaceWith(h); });
   clone.querySelectorAll('.tbl').forEach(t=>t.className='xg');
+  if(opts.compact){ clone.querySelectorAll('table.xt tr').forEach(tr=>{ const td=tr.querySelector('td'); if(td&&!td.textContent.trim()&&!td.querySelector('img,svg')) tr.remove(); }); clone.querySelectorAll('table.xt').forEach(t=>{ if(!t.querySelector('tr')) t.remove(); }); }
+  return clone;
+}
+async function buildExport(src){
+  const title=src.dataset.title||'';
+  const os=[...src.querySelectorAll('svg.exp')]; os.forEach((e,i)=>e.setAttribute('data-si',i));
+  const clone=staticize(src);
+  for(let i=0;i<os.length;i++){ const t=clone.querySelector(`svg.exp[data-si="${i}"]`); if(!t) continue; const p=await svgToPng(os[i]); const im=document.createElement('img'); im.src=p.src; im.width=Math.min(600,p.w); im.style.maxWidth='100%'; t.replaceWith(im); }
+  os.forEach(e=>e.removeAttribute('data-si'));
   return {title, body:clone.innerHTML};
+}
+/* 화면에 없는 서식도 출력·상세보기용으로 그리기 */
+function renderDocNode(c,type,doc){
+  const D=DOCS[type], prev=CUR; CUR={c,type,doc}; let html='';
+  try{ html=D.form(c,doc); }catch(e){ html=`<div class="muted">표시할 수 없습니다 (${esc(e.message)})</div>`; } finally{ CUR=prev; }
+  const idx=(c[type]||[]).indexOf(doc);
+  const host=document.createElement('div'); host.style.cssText='position:absolute;left:-12000px;top:0;width:900px';
+  host.innerHTML=`<div data-title="${esc((D.printTitle||D.t)+(D.versioned&&idx>=0?` (${idx+1}차)`:''))}">${html}</div>`;
+  document.body.appendChild(host); return host;
+}
+function findDoc(c,type,id){ return type==='intake'?c.intake:(c[type]||[]).find(x=>x.id===id); }
+async function exportOne(mode,cid,type,id){ const c=getClient(cid), d=findDoc(c,type,id); if(!d) return;
+  toast(mode==='word'?'워드 파일을 만드는 중…':'출력 준비 중…'); const h=renderDocNode(c,type,d);
+  try{ const part=await buildExport(h.firstElementChild); part.meta=fmtD(d.date||c.created); exportParts(mode,[part],`${String(d.date||'').slice(0,10).replace(/-/g,'')}_${part.title}`,c.intake.name); } finally{ h.remove(); } }
+async function exportList(mode){ const c=CUR.c, L=docFiltered(c); if(!L.length){ toast('출력할 서식이 없습니다'); return; }
+  if(L.length>15&&!confirm(`서식 ${L.length}건을 한 파일로 ${mode==='word'?'저장':'출력'}할까요?`)) return;
+  toast(`${L.length}건을 모으는 중…`); const parts=[];
+  for(const it of L){ const d=findDoc(c,it.type,it.id); if(!d) continue; const h=renderDocNode(c,it.type,d); try{ const part=await buildExport(h.firstElementChild); part.meta=fmtD(it.date); parts.push(part); } finally{ h.remove(); } }
+  exportParts(mode,parts,`서식모음_${parts.length}건`,c.intake.name); }
+function exportParts(mode,parts,fileTitle,who){
+  const body=parts.map((p,i)=>`${i?'<p style="page-break-before:always;margin:0"></p>':''}<h1>${esc(p.title)}</h1><div class="meta">${esc(who||'')}${p.meta?' · '+esc(p.meta):''} · 출력일 ${fmtD(today())}</div>${p.body}`).join('');
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(fileTitle)}</title><style>${EXP_CSS}</style></head><body>${body}</body></html>`;
+  if(mode==='word'){
+    const blob=new Blob(['\ufeff',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${who?who+'_':''}${fileTitle}_${today()}.doc`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  } else {
+    const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+    f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+    setTimeout(()=>{ f.contentWindow.focus(); f.contentWindow.print(); setTimeout(()=>f.remove(),2000); },400);
+  }
 }
 const EXP_CSS=`body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;font-size:10.5pt;color:#000;margin:0}
 h1{text-align:center;font-size:18pt;margin:0 0 6px;letter-spacing:4px} .meta{text-align:right;font-size:9pt;color:#444;margin-bottom:10px}
@@ -793,16 +847,8 @@ table.xt th{width:22%;background:#f3f4f8;font-weight:bold} table.xg th{backgroun
 async function exportDoc(mode,node){
   const src=node||document.getElementById('docbody'); if(!src) return;
   toast(mode==='word'?'워드 파일을 만드는 중…':'출력 준비 중…');
-  const {title,body}=await buildExport(src);
-  const who=CUR&&CUR.c?CUR.c.intake.name:'';
-  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${EXP_CSS}</style></head><body><h1>${esc(title)}</h1><div class="meta">${esc(who)} · 출력일 ${fmtD(today())}</div>${body}</body></html>`;
-  if(mode==='word'){
-    const blob=new Blob(['﻿',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${who}_${title}_${today()}.doc`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  } else {
-    const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
-    f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
-    setTimeout(()=>{ f.contentWindow.focus(); f.contentWindow.print(); setTimeout(()=>f.remove(),2000); },400);
-  }
+  const part=await buildExport(src);
+  exportParts(mode,[part],part.title,CUR&&CUR.c?CUR.c.intake.name:'');
 }
 
 /* ================= signature pad ================= */
@@ -834,14 +880,17 @@ function backupMenu(){
 function doBackup(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'})); a.download=`JustDoIt_백업_${today()}.json`; a.click(); }
 function doRestore(f){ if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.clients) throw 0; if(!confirm('현재 기록을 백업 파일로 바꿀까요?')) return; DB=Object.assign({resources:[],draft:null},d); save(); closeModal(); go('#/'); toast('복원되었습니다'); }catch(e){ toast('올바른 백업 파일이 아닙니다'); } }; r.readAsText(f); }
 /* ---------- 작성된 서식: 정렬 · 필터 ---------- */
-function docView(c){ return c._dv=c._dv||{key:'fname',dir:'desc',types:[],q:'',from:'',to:''}; }
+function docView(c){ const v=c._dv=c._dv||{key:'fname',dir:'desc',types:[],q:'',from:'',to:''}; if(!v.mode) v.mode='std'; return v; }
 function docFiltered(c){ const v=docView(c), q=v.q.trim().toLowerCase();
   let L=allDocs(c).filter(d=>(!v.types.length||v.types.includes(d.type))&&(!v.from||d.date>=v.from)&&(!v.to||d.date<=v.to)&&(!q||(d.fname+' '+d.sum).toLowerCase().includes(q)));
   const k=v.key, cmp=(a,b)=>k==='type'?(DOCS[a.type].t.localeCompare(DOCS[b.type].t,'ko')||a.date.localeCompare(b.date)||a.ver-b.ver):k==='date'?(a.date.localeCompare(b.date)||a.fname.localeCompare(b.fname,'ko')):a.fname.localeCompare(b.fname,'ko');
   L.sort(cmp); if(v.dir==='desc') L.reverse(); return L; }
 function docTools(c){ const v=docView(c), all=allDocs(c); const cnt={}; all.forEach(d=>cnt[d.type]=(cnt[d.type]||0)+1);
   const kb=(k,l)=>`<button class="btn sm ${v.key===k?'pri':'ghost'}" onclick="docSet('key','${k}')">${l}</button>`;
-  return `<div class="row" style="gap:8px;flex-wrap:wrap">
+  return `<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <div class="seg"><button class="${v.mode!=='detail'?'on':''}" onclick="docSet('mode','std')">☰ 표준 모드</button><button class="${v.mode==='detail'?'on':''}" onclick="docSet('mode','detail')">📖 상세 모드</button></div>
+    <div class="flex1"></div><button class="btn sm" onclick="exportList('print')">🖨 목록 모아 출력</button><button class="btn sm" onclick="exportList('word')">📄 목록 워드 저장</button></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap">
     <span class="hint">정렬</span>${kb('fname','파일명')}${kb('date','작성일')}${kb('type','서식 종류')}
     <button class="btn sm" onclick="docSet('dir','${v.dir==='desc'?'asc':'desc'}')" title="정렬 방향 바꾸기">${v.dir==='desc'?'↓ 내림차순':'↑ 올림차순'}</button>
     <div class="flex1"></div>
@@ -853,7 +902,12 @@ function docTools(c){ const v=docView(c), all=allDocs(c); const cnt={}; all.forE
     ${(v.types.length||v.q||v.from||v.to)?`<button class="btn sm ghost" onclick="docReset()">필터 초기화</button>`:''}</div>`; }
 function docListHTML(c){ const L=docFiltered(c); setTimeout(()=>{ const e=document.getElementById('docCnt'); if(e) e.textContent=L.length+'건'; });
   if(!allDocs(c).length) return '<div class="muted">아직 작성된 서식이 없습니다. 프로세스의 "사례회의"부터 시작해 보세요.</div>';
-  return L.map(d=>`<div class="doc" onclick="go('#/c/${c.id}/${d.type}/${d.id}')"><div class="ic" style="background:${DOCS[d.type].bg}">${DOCS[d.type].ic}</div><div style="min-width:0"><b style="word-break:keep-all">${esc(d.fname)}</b><small>${DOCS[d.type].t}${d.ver?` · ${d.ver}차`:''} · ${fmtD(d.date)}</small>${d.sum?`<small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px">${esc(d.sum)}</small>`:''}</div></div>`).join('')||'<div class="muted">조건에 맞는 서식이 없습니다.</div>'; }
+  const detail=docView(c).mode==='detail';
+  const acts=d=>`<div class="docact noprint"><button class="btn sm ghost" title="출력" onclick="event.stopPropagation();exportOne('print','${c.id}','${d.type}','${d.id}')">🖨<span> 출력</span></button><button class="btn sm ghost" title="워드 저장" onclick="event.stopPropagation();exportOne('word','${c.id}','${d.type}','${d.id}')">📄<span> 워드</span></button></div>`;
+  const head=d=>`<div class="ic" style="background:${DOCS[d.type].bg}">${DOCS[d.type].ic}</div><div style="min-width:0;flex:1"><b style="word-break:keep-all">${esc(d.fname)}</b><small>${DOCS[d.type].t}${d.ver?` · ${d.ver}차`:''} · ${fmtD(d.date)}</small>${d.sum&&!detail?`<small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px">${esc(d.sum)}</small>`:''}</div>`;
+  if(detail) return L.map(d=>`<details class="dcard" open><summary class="doc" style="list-style:none">${head(d)}${acts(d)}<button class="btn sm pri noprint" onclick="event.preventDefault();event.stopPropagation();go('#/c/${c.id}/${d.type}/${d.id}')">열기 →</button></summary><div class="dview">${detailHTML(c,d)}</div></details>`).join('')||'<div class="muted">조건에 맞는 서식이 없습니다.</div>';
+  return L.map(d=>`<div class="doc" onclick="go('#/c/${c.id}/${d.type}/${d.id}')">${head(d)}${acts(d)}</div>`).join('')||'<div class="muted">조건에 맞는 서식이 없습니다.</div>'; }
+function detailHTML(c,it){ const d=findDoc(c,it.type,it.id); if(!d) return ''; const h=renderDocNode(c,it.type,d); try{ return staticize(h.firstElementChild,{compact:1}).innerHTML; } finally{ h.remove(); } }
 function docSet(k,val,onlyList){ const c=CUR.c, v=docView(c); v[k]=val; save();
   document.getElementById('docList').innerHTML=docListHTML(c); if(!onlyList) document.getElementById('docTools').innerHTML=docTools(c); }
 function docToggle(t){ const v=docView(CUR.c); v.types=v.types.includes(t)?v.types.filter(x=>x!==t):[...v.types,t]; docSet('types',v.types); }
@@ -2086,10 +2140,10 @@ function loadDemoKim(){
 
   /* --- 점검④ (3개월) 모든 영역 종결 → 종결 --- */
   const ck4=D('2026-10-21',{name:NM,birth:BD,worker:W,rows:checkRowsFromPlan(c),srcNote:'모니터링(2026.07.21.~2026.10.21.)에서 자동 작성'});
-  Object.assign(ck4.rows[E],{exec:'수급 15개월 유지',opinion:'당사자: 생활이 안정되었다',status:'종결',change:'생계 안정으로 목표 달성. 동주민센터 정기 확인으로 이관'});
-  Object.assign(ck4.rows[H],{exec:'영구임대 입주 5개월, 통합돌봄 이관 완료, 경로당 주 3회',opinion:'당사자: 볕 드는 집이 내 집 같다',status:'종결',change:'안전한 주거 확보와 새 동네 적응으로 목표 달성'});
-  Object.assign(ck4.rows[M],{exec:'인지강화 프로그램 주 2회 지속, 복약률 95%',opinion:'사례관리자: 치매안심센터 장기 관리로 이관',status:'종결',change:'치매안심센터 사례관리로 이관하며 목표 달성'});
-  Object.assign(ck4.rows[F],{exec:'도시락 주 5회 + 경로당 점심, 하루 세 끼',opinion:'당사자: 살이 붙었다',status:'종결',change:'규칙적 식사로 목표 달성'});
+  Object.assign(ck4.rows[E],{exec:'수급 15개월 유지',opinion:'당사자: 생활이 안정되었다',before:'9',after:'1',achieve:'10',status:'종결',change:'생계 안정으로 목표 달성. 동주민센터 정기 확인으로 이관'});
+  Object.assign(ck4.rows[H],{exec:'영구임대 입주 5개월, 통합돌봄 이관 완료, 경로당 주 3회',opinion:'당사자: 볕 드는 집이 내 집 같다',before:'9',after:'1',achieve:'10',status:'종결',change:'안전한 주거 확보와 새 동네 적응으로 목표 달성'});
+  Object.assign(ck4.rows[M],{exec:'인지강화 프로그램 주 2회 지속, 복약률 95%',opinion:'사례관리자: 치매안심센터 장기 관리로 이관',before:'8',after:'3',achieve:'8',status:'종결',change:'치매안심센터 사례관리로 이관하며 목표 달성'});
+  Object.assign(ck4.rows[F],{exec:'도시락 주 5회 + 경로당 점심, 하루 세 끼',opinion:'당사자: 살이 붙었다',before:'8',after:'2',achieve:'9',status:'종결',change:'규칙적 식사로 목표 달성'});
   Object.assign(ck4,{result:'종결',comment:'15개월 동안 점검 4회·평가 1회를 거치며 생계(수급)·주거(영구임대)·치매 관리·식사지원(통합돌봄)을 모두 연결함. 당사자와 합의하여 종결하고, 지역 통합돌봄 체계로 이어 간다.'});
   c.check.push(ck4);
   c.meeting.push(D('2026-10-23',{mtype:'내부 사례회의',dt:'2026-10-23T15:00',place:'회의실',chair:'팀장',recorder:W,tname:NM,target:NM,tclass:'집중',agenda:'점검④ 결과 — 종결 심의',discuss:'전 영역 목표 달성. 치매안심센터·동주민센터 통합돌봄으로 장기 관리 이관.',next:'종결 및 3개월 사후관리',sv:'"좋은 종결은 끝이 아니라, 어르신 곁에 남는 사람이 우리에서 동네로 바뀌는 것입니다."'}));
@@ -2193,10 +2247,40 @@ function counselBoard(c){
     ${sel('plan','개입계획 차수',(c.plan||[]).map((p,i)=>[String(i+1),`${i+1}차 (${fmtD(p.date)})`]))}${sel('method','상담방법',methods.map(m=>[m,m]))}${sel('prog','진행상황',['진행','달성','정체','미진행'].map(m=>[m,m]))}
     <div class="f"><label>검색</label><input id="cbQ" value="${esc(v.q)}" placeholder="🔍 상담내용·자원 검색" oninput="cbSet('q',this.value,1)"></div></div>
     <div class="row" style="margin-top:10px"><button class="btn sm" onclick="cbSet('dir','${v.dir==='desc'?'asc':'desc'}')">${v.dir==='desc'?'↓ 최신순 (내림차순)':'↑ 오래된순 (올림차순)'}</button>${(v.plan||v.method||v.prog||v.q)?`<button class="btn sm ghost" onclick="CUR.c._cb=null;save();rerender()">필터 초기화</button>`:''}<div class="flex1"></div><span class="pill pri" id="cbCnt">${cbRows(c).length}건</span></div></div>
+  <div class="card pad noprint" style="margin-bottom:16px"><div class="row" style="flex-wrap:wrap;gap:8px;align-items:end">
+    <div><b>🗂 상담일지 기간 모아 출력</b><div class="hint">하루만 출력하려면 시작일과 종료일을 같은 날로 넣으세요. 기간 안의 상담이 날짜순·목표별로 모아집니다.</div></div><div class="flex1"></div>
+    <div class="f"><label>시작일</label><input type="date" id="cpFrom" value="${esc(v.pf||(all.length?[...all].map(x=>String(x.date).slice(0,10)).sort()[0]:today()))}" onchange="cbView(CUR.c).pf=this.value;save()"></div>
+    <div class="f"><label>종료일</label><input type="date" id="cpTo" value="${esc(v.pt||today())}" onchange="cbView(CUR.c).pt=this.value;save()"></div>
+    <button class="btn sm" onclick="cpQuick('today')">오늘</button><button class="btn sm" onclick="cpQuick('all')">전체 기간</button>
+    <button class="btn pri" onclick="counselPeriod('print')">🖨 기간 출력</button><button class="btn" onclick="counselPeriod('word')">📄 기간 워드 저장</button></div></div>
   <div class="card pad" id="docbody" data-title="상담일지 목록">
    ${sec(1,'상담일지 목록')}<div id="cbList">${cbTableHTML(c)}</div>
    ${all.length?`${sec(2,'목표별 진행 한눈에')}${cbGoalMatrix(c)}`:''}
   </div>`;
+}
+function cpQuick(k){ const c=CUR.c, v=cbView(c), ds=(c.counsel||[]).map(x=>String(x.date).slice(0,10)).sort();
+  if(k==='today'){ v.pf=v.pt=today(); } else { v.pf=ds[0]||today(); v.pt=ds[ds.length-1]||today(); }
+  document.getElementById('cpFrom').value=v.pf; document.getElementById('cpTo').value=v.pt; save(); }
+function counselPeriod(mode){ const c=CUR.c; const f=document.getElementById('cpFrom').value, t=document.getElementById('cpTo').value;
+  if(!f||!t){ toast('시작일과 종료일을 넣어 주세요'); return; } if(f>t){ toast('시작일이 종료일보다 늦습니다'); return; }
+  const L=(c.counsel||[]).filter(x=>{ const d=String(x.date).slice(0,10); return d>=f&&d<=t; }).sort((a,b)=>String(a.date).localeCompare(b.date));
+  if(!L.length){ toast('이 기간에 작성된 상담일지가 없습니다'); return; }
+  const E=x=>nl(x||''); const cnt={}; L.forEach(x=>{ const m=x.method||'기타'; cnt[m]=(cnt[m]||0)+1; });
+  const res=[...new Set(L.flatMap(x=>[...(x.res||[]),...String(x.newRes||'').split(',').map(s=>s.trim())]).filter(Boolean))];
+  const planOf=x=>{ const i=(c.plan||[]).findIndex(p=>p.id===x.planId); return i<0?'':`${i+1}차`; };
+  const period=f===t?fmtD(f):`${fmtD(f)} ~ ${fmtD(t)}`;
+  let body=`<table class="xt"><tr><th>대상자</th><td>${esc(c.intake.name)}</td></tr><tr><th>기간</th><td>${period}</td></tr><tr><th>상담 횟수</th><td>${L.length}회 (${Object.entries(cnt).map(([k,n])=>esc(k)+' '+n).join(', ')})</td></tr><tr><th>활용·연계 자원</th><td>${esc(res.join(', ')||'-')}</td></tr></table>`;
+  body+=`<h3>1. 상담 기록 (날짜순)</h3>`+L.map((x,i)=>{ const gs=(x.goals||[]).filter(g=>g&&(g.text||g.prog));
+    return `<table class="xg"><tr><th style="width:22%">${i+1}. ${fmtD(x.date)}${x.time?' '+esc(x.time):''}</th><th>${esc(x.method||'')}${x.place?' · '+esc(x.place):''}${x.who?' · 참여: '+esc(x.who):''}${planOf(x)?' · 개입계획 '+planOf(x):''}</th></tr>
+    ${gs.map(g=>`<tr><td><b>${esc(g.short||g.need||'목표')}</b>${g.prog?'<br>['+esc(g.prog)+']':''}</td><td>${E(g.text)}</td></tr>`).join('')}
+    ${x.other?`<tr><td><b>목표 외 상담</b></td><td>${E(x.other)}</td></tr>`:''}
+    ${((x.res||[]).length||x.newRes||x.resNote)?`<tr><td><b>자원 활용</b></td><td>${esc([...(x.res||[]),x.newRes].filter(Boolean).join(', '))}${x.resNote?'<br>'+E(x.resNote):''}</td></tr>`:''}
+    ${x.next?`<tr><td><b>향후 계획</b></td><td>${E(x.next)}</td></tr>`:''}</table>`; }).join('');
+  const goals={}; L.forEach(x=>(x.goals||[]).forEach(g=>{ if(!g||!(g.text||g.prog)) return; const k=g.short||g.need||'목표'; (goals[k]=goals[k]||[]).push({d:x.date,t:g.text,p:g.prog}); }));
+  const gk=Object.keys(goals);
+  if(gk.length) body+=`<h3>2. 목표별로 모아 보기</h3>`+gk.map(k=>`<table class="xg"><tr><th colspan="3">🎯 ${esc(k)} <span style="font-weight:normal">(${goals[k].length}회 · 마지막 진행: ${esc(goals[k][goals[k].length-1].p||'-')})</span></th></tr><tr><th style="width:18%">일자</th><th>상담내용</th><th style="width:12%">진행</th></tr>${goals[k].map(r=>`<tr><td>${fmtD(r.d)}</td><td>${E(r.t)}</td><td>${esc(r.p||'')}</td></tr>`).join('')}</table>`).join('');
+  const others=L.filter(x=>x.other); if(others.length) body+=`<h3>3. 목표 외 상담 모아 보기</h3><table class="xg"><tr><th style="width:18%">일자</th><th>내용</th></tr>${others.map(x=>`<tr><td>${fmtD(x.date)}</td><td>${E(x.other)}</td></tr>`).join('')}</table>`;
+  exportParts(mode,[{title:'상담일지',meta:period,body}],`상담일지_${f.replace(/-/g,'')}${f===t?'':'-'+t.replace(/-/g,'')}`,c.intake.name);
 }
 function cbSet(k,val,onlyList){ const c=CUR.c; cbView(c)[k]=val; save(); if(onlyList){ document.getElementById('cbList').innerHTML=cbTableHTML(c); document.getElementById('cbCnt').textContent=cbRows(c).length+'건'; } else rerender(); }
 </script>

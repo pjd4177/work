@@ -92,7 +92,8 @@ canvas{display:block;width:960px;height:540px}
   <div id="title">
     <h1><span class="J">J</span>ust <span class="D">D</span>o it ✦ 별빛 사례관리</h1>
     <p>사회복지사 조단, 김말이 어르신을 만나러 출동!</p>
-    <button class="btn y" style="font-size:20px;padding:14px 34px" onclick="startGame(0)">⭐ 시작하기</button>
+    <div id="resumeBox" style="display:none;margin-bottom:10px"><button class="btn y" id="resumeBtn" style="font-size:20px;padding:14px 34px" onclick="resumeGame()">▶ 이어서 하기</button></div>
+    <button class="btn y" id="startBtn" style="font-size:20px;padding:14px 34px" onclick="startGame(0,true)">⭐ 시작하기</button>
     <div class="sel" id="sel"></div>
     <div class="keys">⌨ ← → 이동 · Space/↑ 점프 · 공중에서 한 번 더 점프 · 📱 화면 버튼</div>
   </div>
@@ -346,8 +347,27 @@ function makeLevel(i){
 function solids(){ return [...LV.ground,...LV.floats.map(f=>({...f,oneway:true})),...LV.blocks]; }
 
 /* ============ 진행 ============ */
-let RUN=false, PAUSE=false, DONE={};
-function startGame(i){ $('title').style.display='none'; if(TOUCH) $('touch').style.display='block'; loadStage(i); if(!RUN){ RUN=true; last=performance.now(); requestAnimationFrame(loop); } setTimeout(()=>$('hint').style.opacity=0,6000); }
+let RUN=false, PAUSE=false, DONE={}, LASTFIRE=null;
+/* ---- 이어서 하기: 진행 상황 저장 ---- */
+const SAVE_KEY='jdi.mv.save';
+function saveProgress(){ try{ if(!RUN||!LV) return; const done={...DONE}; let x=P.lastSafe||P.x||80;
+  if(STORY.on&&LASTFIRE){ delete done[LASTFIRE.id]; x=Math.min(x,LASTFIRE.x-70); if(LASTFIRE.id==='bossStart') x=Math.min(x,LASTFIRE.x-70); }
+  const bs=LV.boss; localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,stage:stageIdx,x:Math.max(80,x),done,stars:STARS,hp:HP,
+    boss:bs?{hp:bs.hp,cleared:bs.cleared,alive:bs.alive&&!(STORY.on&&LASTFIRE&&LASTFIRE.id==='bossStart')}:null,
+    bdone:(LV.buildings||[]).map(b=>b.done?1:0),got:(LV.stars||[]).map((st,i)=>st.got?i:-1).filter(i=>i>=0),at:Date.now()})); }catch(e){} }
+function readSave(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); }catch(e){ return null; } }
+function resumeGame(){ const S=readSave(); if(!S){ startGame(0,true); return; }
+  STARS=S.stars||0; $('sc').textContent=STARS; HP=S.hp||3; $('hp').textContent=HP;
+  startGame(S.stage);
+  Object.assign(DONE,S.done||{}); (S.got||[]).forEach(i=>{ if(LV.stars[i]) LV.stars[i].got=true; });
+  (S.bdone||[]).forEach((d,i)=>{ if(d&&LV.buildings&&LV.buildings[i]) LV.buildings[i].done=1; });
+  if(S.boss&&LV.boss){ LV.boss.hp=S.boss.hp; LV.boss.cleared=S.boss.cleared||LV.boss.cleared; if(DONE.bossStart&&S.boss.hp>0){ LV.boss.alive=true; $('boss').style.display='block'; $('bossBar').style.width=(S.boss.hp/2*100)+'%'; } }
+  P.x=P.lastSafe=S.x||80; P.y=GROUND; CAM=Math.max(0,Math.min(P.x-W*.38,LV.end-W+80));
+  if(LV.follow){ /* 어르신 동행 위치 맞추기 */ }
+  toast('이어서 시작해요 — '+LV.name); }
+setInterval(saveProgress,2000);
+addEventListener('pagehide',saveProgress); document.addEventListener('visibilitychange',()=>{ if(document.hidden) saveProgress(); });
+function startGame(i,fresh){ if(fresh){ STARS=0; $('sc').textContent=0; } $('title').style.display='none'; if(TOUCH) $('touch').style.display='block'; loadStage(i); if(!RUN){ RUN=true; last=performance.now(); requestAnimationFrame(loop); } setTimeout(()=>$('hint').style.opacity=0,6000); }
 function loadStage(i){
   stageIdx=i; LV=makeLevel(i); P={x:80,y:GROUND,vx:0,vy:0,w:30,h:80,on:true,face:1,jumps:0,coyote:0,buf:0,inv:0,sq:1,lastSafe:80};
   CAM=0; PARTS=[]; DONE={}; $('stageName').textContent=LV.name; $('boss').style.display='none'; $('zoomLayer').style.transform=''; $('zoomLayer').style.filter='';
@@ -403,7 +423,7 @@ function update(dt){
   // triggers
   for(const tr of LV.triggers){ if(DONE[tr.id]) continue; if(P.x>=tr.x){ DONE[tr.id]=1; fire(tr); break; } }
 }
-function fire(tr){
+function fire(tr){ LASTFIRE=tr;
   P.vx=0; K.ArrowRight=K.ArrowLeft=K.KeyD=K.KeyA=false;
   if(tr.id==='bossStart'){ LV.boss.alive=true; $('boss').style.display='block'; story('bossStart'); return; }
   if(tr.door){ zoomInto(tr, ()=>story(tr.id,()=>nextStage())); return; }
@@ -688,13 +708,14 @@ function sigInit(){ STORY.signed=false; ['sg1','sg2'].forEach(id=>{ const c=$(id
 function sigClear(){ ['sg1','sg2'].forEach(id=>{ const c=$(id); c.getContext('2d').clearRect(0,0,c.width,c.height); c._n=0; }); }
 function sigDone(){ if($('sg1')._n<5||$('sg2')._n<5){ toast('두 칸 모두 서명해 주세요 ✍️'); return; } STORY.signed=true; burst(P.x,GROUND-120,24); addStar(10); toast('동의 완료! ⭐+10'); setProc(4); $('next').textContent='클릭 / Space ▶'; }
 
-function finale(){ PAUSE=true; $('end').style.display='flex'; $('endTxt').innerHTML=`모은 별 <b style="color:#ffd84d;font-size:22px">⭐ ${STARS}</b>개<br>접수 → 사례회의 → 사정 → 개입계획 → 계약·동의 → 점검 4회 → 평가 → 종결<br>김말이 어르신은 볕 드는 집에서, 동네와 이어져 행복하게 지내고 계세요.`;
+function finale(){ PAUSE=true; try{ localStorage.removeItem(SAVE_KEY); }catch(e){} $('end').style.display='flex'; $('endTxt').innerHTML=`모은 별 <b style="color:#ffd84d;font-size:22px">⭐ ${STARS}</b>개<br>접수 → 사례회의 → 사정 → 개입계획 → 계약·동의 → 점검 4회 → 평가 → 종결<br>김말이 어르신은 볕 드는 집에서, 동네와 이어져 행복하게 지내고 계세요.`;
   for(let i=0;i<40;i++){ const s=document.createElement('div'); s.className='spark'; s.textContent='★'; Object.assign(s.style,{left:Math.random()*100+'%',top:Math.random()*100+'%',fontSize:(8+Math.random()*20)+'px',animationDelay:(Math.random()*2)+'s',color:'#ffe98a'}); $('end').appendChild(s); } }
 
 /* stage select */
 $('sel').innerHTML=['1 아침 골목길','2 복지관 가는 길','3 어르신 댁','4 자원 연계 거리','5 점검의 계절','6 별빛 밤'].map((n,i)=>`<button class="btn w" onclick="startGame(${i})">${n}</button>`).join('');
+(()=>{ const S=readSave(); if(S&&S.stage!=null){ $('resumeBox').style.display='block'; $('resumeBtn').innerHTML=`▶ 이어서 하기 <small style="font-size:13px;opacity:.85">(${S.stage+1}단계 · ⭐${S.stars||0})</small>`; $('startBtn').textContent='⭐ 처음부터'; $('startBtn').style.cssText='font-size:15px;padding:10px 22px'; } })();
 LV=makeLevel(0); P={x:80,y:GROUND,vx:0,vy:0,w:30,h:80,face:1,sq:1}; requestAnimationFrame(function idle(n){ if(RUN) return; T=n/1000; draw(); requestAnimationFrame(idle); });
-window.__mv={loadStage,story,get P(){return P},get LV(){return LV},get STORY(){return STORY},storyNext,K};
+window.__mv={saveProgress,readSave,loadStage,story,get P(){return P},get LV(){return LV},get STORY(){return STORY},storyNext,K};
 </script>
 </body>
 </html>
