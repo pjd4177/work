@@ -652,6 +652,7 @@ function processAudit(c){
     if(e.t==='plan'){ hasPlan=true; last=null; }
     else { if(e.d.result) last=e.d.result; if(e.d.result==='종결') ended=true; }
   }
+  ['refer','consult'].forEach(t=>(c[t]||[]).forEach(d=>{ if(ownOrg(d.toOrg,d.org)) bad.push({type:t,doc:d,why:'우리 기관으로 의뢰함 (다른 기관만 가능)',label:`${t==='refer'?'의뢰서':'솔루션·자문의뢰서'} ${fmtD(d.date)}`}); }));
   const badPlans=new Set(bad.filter(b=>b.type==='plan').map(b=>b.doc.id));
   (c.consent||[]).forEach(d=>{ if(badPlans.has(d.planId)) bad.push({type:'consent',doc:d,why:'삭제되는 개입계획서의 동의서',label:`사례관리 동의서 ${fmtD(d.date)}`}); });
   return bad;
@@ -665,7 +666,7 @@ function auditFix(ids){ const set=new Set(ids); let n=0;
 function auditShow(list,manual){
   if(!list.length){ if(manual) toast('✓ 계획·점검·평가가 모두 프로세스에 맞습니다'); return; }
   window._auditIds=list.flatMap(x=>x.bad.map(b=>b.doc.id));
-  modal(`<h2>🧹 프로세스에 맞지 않는 서식</h2><p class="sub">계획은 [실행계획 재수립] 판정 뒤에만, [유지]면 점검·평가만, [종결] 판정 뒤에는 더 작성하지 않습니다. 아래 서식을 삭제해 프로세스에 맞출까요?</p>
+  modal(`<h2>🧹 프로세스에 맞지 않는 서식</h2><p class="sub">계획은 [실행계획 재수립] 판정 뒤에만, [유지]면 점검·평가만, [종결] 판정 뒤에는 더 작성하지 않습니다. 의뢰는 다른 기관으로만 합니다. 아래 서식을 삭제해 프로세스에 맞출까요?</p>
    ${list.map(x=>`<div class="dircard"><div class="h"><b>${esc(x.c.intake.name)}</b><span class="muted">${x.bad.length}건</span></div>${x.bad.map(b=>`<div style="font-size:13px;margin:3px 0">🗑 <b>${esc(b.label)}</b> <span class="hint">— ${esc(b.why)}</span></div>`).join('')}</div>`).join('')}
    <div class="hint" style="margin-top:8px">상담일지는 지우지 않고, 남은 개입계획에 다시 연결합니다.</div>
    <div class="btns" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="sessionStorage.setItem('jdi.auditSkip','1');closeModal()">그대로 두기</button><button class="btn pri" onclick="auditFix(window._auditIds)">삭제하고 정리</button></div>`); }
@@ -1870,12 +1871,18 @@ function meetingForm(c,o){ return `${sec(1,'회의 정보')}
   ${sec(3,'사례회의내용')}<div class="grid g2">${F.text(o,'대상자명','tname')}${F.radio(o,'대상자 분류','tclass',['일반','집중','위기','기타'],{etc:'tclassEtc'})}
   ${F.ta(o,'1) 안건','agenda',{cls:'span2'})}${F.ta(o,'2) 논의사항','discuss',{cls:'span2',h:110})}${F.ta(o,'3) 향후계획','next',{cls:'span2'})}</div>
   ${sec(4,'수퍼비전')}${F.ta(o,'','sv',{h:100})}`; }
+/* 의뢰는 다른 기관으로만 — 우리 기관(보내는 기관)으로는 의뢰할 수 없음 */
+const OWN_RE=/^(본|우리|당|자|저희)\s*기관$|본\s*기관|우리\s*기관|당\s*기관|저희\s*기관|자체|내부|기관\s*내/;
+function ownOrg(to,from){ const t=String(to||'').replace(/\s+/g,''), f=String(from||'').replace(/\s+/g,''); if(!t) return false; return OWN_RE.test(t)||(f&&t===f); }
+function orgWarn(o){ return ownOrg(o.toOrg,o.org)?`<div class="note warn" style="margin-top:8px">⚠ <b>우리 기관으로는 의뢰할 수 없습니다.</b> 받는 곳에는 다른 기관(예: 치매안심센터, 동주민센터, LH)을 적어 주세요.</div>`:''; }
+function orgCheck(c,o,k,v,el,ev){ if((k==='toOrg'||k==='org')&&ev==='change'){ if(ownOrg(o.toOrg,o.org)){ toast('우리 기관으로는 의뢰할 수 없습니다. 다른 기관을 적어 주세요'); o.toOrg=''; save(); rerender(); } } }
 function referForm(c,o){ return `${sec(1,'의뢰 대상자')}
-  <div class="grid g3">${F.text(o,'성명','name')}${F.radio(o,'성별','gender',['남','여'])}${F.date(o,'생년월일','birth')}${F.text(o,'연락처','phone')}${F.text(o,'주소','addr',{cls:'span2'})}${F.text(o,'담당자','worker')}${F.text(o,'의뢰 기관 (외부 기관)','toOrg',{cls:'span2',ph:'예) 치매안심센터, 동주민센터'})}</div>
-  <div class="note" style="margin-top:8px">의뢰는 <b>외부 기관</b>으로만 합니다. 여러 기관이 함께 논의해야 하면 사례회의록에서 <b>통합사례회의</b>로 기록하세요.</div>
+  <div class="grid g3">${F.text(o,'성명','name')}${F.radio(o,'성별','gender',['남','여'])}${F.date(o,'생년월일','birth')}${F.text(o,'연락처','phone')}${F.text(o,'주소','addr',{cls:'span2'})}${F.text(o,'담당자','worker')}${F.text(o,'받는 기관 (다른 기관만)','toOrg',{cls:'span2',ph:'예) 치매안심센터, 동주민센터, LH'})}</div>
+  <div class="note" style="margin-top:8px">의뢰는 <b>다른 기관</b>으로만 합니다. 우리 기관으로는 의뢰할 수 없어요. 여러 기관이 함께 논의해야 하면 사례회의록에서 <b>통합사례회의</b>로 기록하세요.</div>
   ${sec(2,'의뢰 내용')}<div class="grid">${F.ta(o,'의뢰사유','why',{h:110})}${F.ta(o,'당사자 상태','state',{h:110})}</div>
-  <p style="margin-top:16px">상기인을 귀 기관에 의뢰하오니 적극 협조 부탁드립니다.</p>
-  <div class="grid g3">${F.date(o,'의뢰일','date')}${F.text(o,'기관명','org')}${F.text(o,'담당자','sign')}</div>`; }
+  ${orgWarn(o)}
+  <p style="margin-top:16px">상기인을 ${o.toOrg?esc(o.toOrg)+'에':'귀 기관에'} 의뢰하오니 적극 협조 부탁드립니다.</p>
+  <div class="grid g3">${F.date(o,'의뢰일','date')}${F.text(o,'보내는 기관','org')}${F.text(o,'담당자','sign')}</div>`; }
 function replyForm(c,o){ const refs=(c.refer||[]); return `${sec(1,'회신 대상')}
   <div class="grid g3">${F.selv(o,'관련 의뢰서','referId',refs.map(r=>[r.id,`${fmtD(r.date)} ${r.toOrg||''}`]))}${F.text(o,'성명','name')}${F.date(o,'생년월일','birth')}${F.text(o,'주소','addr',{cls:'span2'})}${F.text(o,'담당자','worker')}</div>
   ${sec(2,'회신 내용')}<div class="grid">${F.ta(o,'의뢰내용','req')}${F.ta(o,'상담내용','talk',{h:110})}${F.ta(o,'사후계획','after')}</div>
@@ -1887,8 +1894,9 @@ function consultForm(c,o){ return `${sec(1,'대상자 정보')}
   <div class="btns noprint" style="margin-top:8px"><button class="btn sm" onclick="consultFill()">↺ 사정기록지·개입계획서에서 채우기</button></div>
   ${sec(2,'사례 내용')}<div class="grid">${F.ta(o,'1. 사정 주요 사항 (심리·정서적 / 신체적 / 경제적 측면 등)','assess',{h:110})}${F.ta(o,'2. 당사자 욕구','need')}${F.ta(o,'3. 개입내용','act')}</div>
   ${sec(3,'의견')}<div class="grid">${F.ta(o,'담당 사례관리자 의견','opinion')}${F.ta(o,'논의사항','discuss')}</div>
-  <p style="margin-top:16px">상기와 같은 내용으로 솔루션·자문을 의뢰하오니 적극 검토 부탁드립니다.</p>
-  <div class="grid g3">${F.date(o,'의뢰일','date')}${F.text(o,'기관명','org')}${F.text(o,'담당자','sign')}</div>`; }
+  ${sec(4,'의뢰 받는 곳')}<div class="grid g2">${F.text(o,'받는 곳 (다른 기관·위원회만)','toOrg',{ph:'예) ○○구 통합사례관리 솔루션위원회, 법률홈닥터'})}</div>${orgWarn(o)}
+  <p style="margin-top:16px">상기와 같은 내용으로 ${o.toOrg?esc(o.toOrg)+'에':''} 솔루션·자문을 의뢰하오니 적극 검토 부탁드립니다.</p>
+  <div class="grid g3">${F.date(o,'의뢰일','date')}${F.text(o,'보내는 기관','org')}${F.text(o,'담당자','sign')}</div>`; }
 function consultFill(){ const c=CUR.c,o=CUR.doc,a=latest(c,'assess'),p=latest(c,'plan'); const i=c.intake;
   Object.assign(o,{name:i.name,age:age(i.birth)+'세',gender:i.gender,ftype:a?(a.htype||''):(i.htype||[]).join(', '),econ:a?`수입 ${won(sum(a,INC))}원 / 지출 ${won(sum(a,EXP))}원`:'',
    needs:a?(a.needs||[]).map(n=>`${n.rank}. ${n.content||n.area}`).join('\n'):'',plan:p?(p.rows||[]).map(r=>`${r.prio}. ${r.short}`).join('\n'):'',
@@ -1951,7 +1959,7 @@ function loadDemo(){
   c.plan.push(p1); mkConsent(p1,'2025-09-15');
   const E1=fi(p1.rows,/경제/), M1=fi(p1.rows,/정신|우울/);
   counsel(p1,'2025-09-29','가정방문',{[E1]:['행정복지센터 동행하여 긴급생계지원 신청','진행'],[M1]:['아들 이야기 경청, 정서지원','진행']},{res:['행정복지센터'],other:'배우자 무릎 통증 호소 — 보건소 방문 안내'});
-  c.refer.push(D('2025-10-06',{name:NM,gender:'남',birth:BD,phone:'010-1234-5678',addr:'서울시 ○○구 ○○로 12',worker:W,toOrg:'정신건강복지센터',why:'SGDS-K 9점(우울 의심), 불면·무기력 호소. 전문 정신건강 상담 필요.',state:'아들과의 갈등 이후 우울감 지속, 상담에 대한 거부감 있으나 동행 시 참여 의사 있음',org:'본 기관',sign:W}));
+  c.refer.push(D('2025-10-06',{name:NM,gender:'남',birth:BD,phone:'010-1234-5678',addr:'서울시 ○○구 ○○로 12',worker:W,toOrg:'정신건강복지센터',why:'SGDS-K 9점(우울 의심), 불면·무기력 호소. 전문 정신건강 상담 필요.',state:'아들과의 갈등 이후 우울감 지속, 상담에 대한 거부감 있으나 동행 시 참여 의사 있음',org:'우리동네 복지관',sign:W}));
   counsel(p1,'2025-10-20','내방',{[E1]:['○○푸드뱅크 정기 식품지원 연계 완료','달성'],[M1]:['정신건강복지센터 의뢰 안내, 망설임','정체']},{res:['○○푸드뱅크'],newRes:''});
   c.reply.push(D('2025-10-23',{referId:c.refer[0].id,name:NM,birth:BD,addr:'서울시 ○○구 ○○로 12',worker:'정신건강복지센터 이○○',req:'우울 상담 의뢰',talk:'초기상담 실시. 경도 우울로 판단, 월 2회 개별상담 진행 예정.',after:'3개월 상담 후 재평가 및 결과 공유',org:'정신건강복지센터',sign:'이○○'}));
   counsel(p1,'2025-11-10','동행',{[M1]:['정신건강복지센터 첫 상담 동행, 상담 후 표정이 편안해짐','진행']},{res:['정신건강복지센터']});
@@ -1976,7 +1984,7 @@ function loadDemo(){
   const E2=fi(p2.rows,/경제/), M2=fi(p2.rows,/정신|우울/);
   counsel(p2,'2026-01-19','가정방문',{[E2]:['노인일자리 신청서 작성 지원','진행'],[M2]:['센터 상담 지속, 수면 개선','진행']},{res:['노인일자리지원기관']});
   counsel(p2,'2026-02-16','내방',{[E2]:['공익활동형 일자리(학교 급식 도우미) 배치, 첫 급여 수령','달성'],[M2]:['아들 이야기에 다시 눈물, 가족 갈등이 핵심','정체']},{res:['노인일자리지원기관','정신건강복지센터']});
-  c.consult.push(D('2026-02-23',{name:NM,age:'73세',gender:'남',ftype:'노부부',econ:'수입 101만원 / 지출 91만원',period:'2025.09~',worker:W,needs:'1. 경제 안정\n2. 우울감 완화(아들과의 갈등)',plan:'노인일자리 연계, 정신건강 상담',assess:'우울의 주원인이 아들과의 단절로 보임. 개별상담만으로 한계.',need:'아들과 관계 회복',act:'정신건강복지센터 개별상담 6회',opinion:'가족상담 연계 필요성에 대한 자문 요청',discuss:'아들 참여 동기 부여 방법, 가족상담 시점',org:'본 기관',sign:W,_filled:1}));
+  c.consult.push(D('2026-02-23',{name:NM,age:'73세',gender:'남',ftype:'노부부',econ:'수입 101만원 / 지출 91만원',period:'2025.09~',worker:W,needs:'1. 경제 안정\n2. 우울감 완화(아들과의 갈등)',plan:'노인일자리 연계, 정신건강 상담',assess:'우울의 주원인이 아들과의 단절로 보임. 개별상담만으로 한계.',need:'아들과 관계 회복',act:'정신건강복지센터 개별상담 6회',opinion:'가족상담 연계 필요성에 대한 자문 요청',discuss:'아들 참여 동기 부여 방법, 가족상담 시점',org:'우리동네 복지관',toOrg:'○○구 통합사례관리 솔루션위원회',sign:W,_filled:1}));
   counsel(p2,'2026-03-09','전화',{[E2]:['일자리 꾸준히 참여, 생활비 적자 해소','달성'],[M2]:['센터 상담 종결 예정, 가족상담 제안에 관심 보임','진행']},{res:['노인일자리지원기관'],other:'딸이 아들에게 먼저 연락해 보겠다고 함'});
   counsel(p2,'2026-03-16','가정방문',{[M2]:['아들과 통화 1회, 가족상담 참여 의사 확인','진행']},{res:['가족센터'],newRes:'가족센터'});
   const n2=clone(c.eco[c.eco.length-1].nodes);
@@ -2101,11 +2109,11 @@ function loadDemoKim(){
   let [E,H,M,F]=[/경제/,/주거/,/치매|의료/,/식/].map(re=>fi(p1.rows,re));
   counsel(p1,'2025-07-21','가정방문',{[E]:['개입계획을 하나씩 설명. "나라 돈 받는 게 부끄럽지 않을까" 걱정에 "그동안 낸 세금으로 받는 권리"라고 안내','진행'],[M]:['"기억력 건강검진"으로 설명하자 검사에 동의','진행']},{other:'동의서 서명. "혼자가 아니라서 좋다"고 하심'});
   counsel(p1,'2025-07-28','동행',{[E]:['동주민센터 동행, 기초생활수급(생계·의료·주거급여) 신청 및 긴급복지 생계지원 신청','진행'],[H]:['같은 창구에서 영구임대 입주자격 상담, 신청서 접수','진행'],[F]:['통합돌봄 창구에서 식사지원 신청','진행']},{res:['동주민센터']});
-  c.refer.push(D('2025-07-30',{name:NM,gender:'여',birth:BD,phone:PH,addr:ADDR,worker:W,toOrg:'치매안심센터',why:'최근 기억 저하, 시간 지남력 저하, 가스불 방치 2회. CIST 14점으로 인지저하 의심. 치매 선별·정밀검사 및 서비스 연계 요청.',state:'검사에 대한 두려움이 있으나 "기억력 건강검진"으로 안내 시 참여 의사 있음. 사례관리자 동행 예정.',org:'본 기관',sign:W}));
+  c.refer.push(D('2025-07-30',{name:NM,gender:'여',birth:BD,phone:PH,addr:ADDR,worker:W,toOrg:'치매안심센터',why:'최근 기억 저하, 시간 지남력 저하, 가스불 방치 2회. CIST 14점으로 인지저하 의심. 치매 선별·정밀검사 및 서비스 연계 요청.',state:'검사에 대한 두려움이 있으나 "기억력 건강검진"으로 안내 시 참여 의사 있음. 사례관리자 동행 예정.',org:'우리동네 복지관',sign:W}));
   /* 외부 의뢰 중 통합사례회의 — 여러 기관이 함께 */
-  c.meeting.push(D('2025-08-06',{mtype:'통합사례회의',orgs:'동주민센터, LH(주택관리공단), 치매안심센터, 보건소, 본 기관',dt:'2025-08-06T14:00',place:'동주민센터 회의실',chair:'동주민센터 통합돌봄 팀장',recorder:W,attend:'동주민센터 맞춤형복지팀, LH 주거복지 담당, 치매안심센터 사례관리자, 보건소 방문간호사, 본 기관 팀장·조단',tname:NM,target:NM,tclass:'집중',
+  c.meeting.push(D('2025-08-06',{mtype:'통합사례회의',orgs:'동주민센터, LH(주택관리공단), 치매안심센터, 보건소, 우리동네 복지관',dt:'2025-08-06T14:00',place:'동주민센터 회의실',chair:'동주민센터 통합돌봄 팀장',recorder:W,attend:'동주민센터 맞춤형복지팀, LH 주거복지 담당, 치매안심센터 사례관리자, 보건소 방문간호사, 우리동네 복지관 팀장·조단',tname:NM,target:NM,tclass:'집중',
     agenda:'통합사례회의 — 독거노인 복합 위기(생계·주거·치매 의심·결식) 기관별 역할 나누기',
-    discuss:'동주민센터: 수급 신청 접수, 결정 전 긴급복지 생계지원. LH: 영구임대 입주자격 충족, 대기 순번 안내 및 우선 공급 검토. 치매안심센터: 선별검사 일정 확정, 결과에 따라 정밀검사. 보건소: 방문건강관리로 혈압·영양 관리, 통합돌봄 도시락 연계. 본 기관: 전체 조정(사례관리)과 동행.',
+    discuss:'동주민센터: 수급 신청 접수, 결정 전 긴급복지 생계지원. LH: 영구임대 입주자격 충족, 대기 순번 안내 및 우선 공급 검토. 치매안심센터: 선별검사 일정 확정, 결과에 따라 정밀검사. 보건소: 방문건강관리로 혈압·영양 관리, 통합돌봄 도시락 연계. 우리동네 복지관: 전체 조정(사례관리)과 동행.',
     next:'기관별 진행 상황을 단체 대화방으로 공유, 3개월 뒤 점검 때 다시 모임',sv:'"한 기관이 다 하려 하지 말고, 각자 잘하는 걸 한 장의 지도에 올려 두면 어르신은 한 번만 이야기하면 됩니다."'}));
   counsel(p1,'2025-08-11','동행',{[M]:['치매안심센터 선별검사 동행. 검사 후 "생각보다 안 무섭네" 하심','진행'],[F]:['보건소 방문건강관리 간호사 첫 방문, 혈압 160/95·영양 불량 확인','진행']},{res:['치매안심센터','보건소']});
   c.reply.push(D('2025-08-18',{referId:c.refer[0].id,name:NM,birth:BD,addr:ADDR,worker:'치매안심센터 정○○',req:'치매 선별·정밀검사 의뢰',talk:'선별검사(CIST) 14점, 협력병원 정밀검사 결과 경도인지장애(MCI) 진단. 치매 전단계로 인지 프로그램과 약물 관리가 중요.',after:'인지강화 프로그램(주 2회) 등록, 치매치료관리비 대상 확인, 3개월 후 재검',org:'치매안심센터',sign:'정○○'}));
@@ -2131,7 +2139,7 @@ function loadDemoKim(){
   [E,H,M,F]=[/경제/,/주거/,/치매|의료/,/식/].map(re=>fi(p2.rows,re));
   counsel(p2,'2025-11-03','동행',{[M]:['치매안심센터 인지강화 프로그램 첫날 동행, 송영차량 이용 연습','진행']},{res:['치매안심센터']});
   counsel(p2,'2025-12-08','가정방문',{[E]:['생계급여 정상 수령, 체납 월세 정리','달성'],[M]:['프로그램 8회 참여, 약 달력 체크 90%','진행'],[F]:['하루 두 끼 식사, 체중 1.5kg 증가','진행']},{other:'경로당 "같이 가 보자"는 이웃 최 할머니 제안'});
-  c.consult.push(D('2025-12-15',{name:NM,age:'79세',gender:'여',ftype:'독거노인',econ:'수입 약 105만원(생계·주거급여+기초연금) / 지출 약 60만원',period:'2025.07~',worker:W,needs:'1. 생계 안정(달성)\n2. 영구임대 입주\n3. 경도인지장애 관리\n4. 식사지원',plan:'수급·영구임대·치매안심센터·통합돌봄 도시락',assess:'생계는 안정. 영구임대 입주 시 주소지가 바뀌어 돌봄 자원 이관이 필요.',need:'이사 후에도 끊김 없는 돌봄',act:'동주민센터·치매안심센터·보건소와 사례 공유',opinion:'이사 시 관할 기관 이관 절차 자문 요청',discuss:'통합돌봄 이관 시점, 새 동네 자원 연결 방법',org:'본 기관',sign:W,_filled:1}));
+  c.consult.push(D('2025-12-15',{name:NM,age:'79세',gender:'여',ftype:'독거노인',econ:'수입 약 105만원(생계·주거급여+기초연금) / 지출 약 60만원',period:'2025.07~',worker:W,needs:'1. 생계 안정(달성)\n2. 영구임대 입주\n3. 경도인지장애 관리\n4. 식사지원',plan:'수급·영구임대·치매안심센터·통합돌봄 도시락',assess:'생계는 안정. 영구임대 입주 시 주소지가 바뀌어 돌봄 자원 이관이 필요.',need:'이사 후에도 끊김 없는 돌봄',act:'동주민센터·치매안심센터·보건소와 사례 공유',opinion:'이사 시 관할 기관 이관 절차 자문 요청',discuss:'통합돌봄 이관 시점, 새 동네 자원 연결 방법',org:'우리동네 복지관',toOrg:'○○구 통합사례관리 솔루션위원회',sign:W,_filled:1}));
   counsel(p2,'2026-01-12','전화',{[H]:['LH 대기 순번 앞당겨짐, 봄 공급 예정 안내','진행']},{other:'"햇볕 드는 집에서 살아 본다"며 기뻐하심'});
 
   /* --- 점검② (3개월) 변경 없음 → 유지 : 계획 그대로, 다음에도 점검·평가 --- */
@@ -2236,12 +2244,12 @@ const DOCS={
     create:c=>({...base(c),rows:checkRowsFromPlan(c)}),precheck:c=>!(c.plan||[]).length?'개입계획서가 없습니다.':'',sum:d=>d.result||'',
     onchange:(...a)=>DOCS.check.onchange(...a),footer:checkFooter},
   close:{t:'종결보고서',ic:'🏁',bg:'var(--green-soft)',list:1,form:closeForm,sections:[[1,'기본정보'],[2,'종결 유형'],[3,'종결평가'],[4,'사후관리']],create:c=>base(c),sum:d=>(d.types||[])[0]||''},
-  refer:{t:'의뢰서',ic:'📤',bg:'var(--amber-soft)',list:1,form:referForm,create:c=>({...base(c),gender:c.intake.gender,phone:c.intake.phone,addr:c.intake.addr2||c.intake.addr1}),sum:d=>d.toOrg||'',
-    guide:()=>'개입 중 기관에서 해결이 어려운 욕구는 타기관에 의뢰합니다. 회신을 받으면 회신서를 작성해 개입에 반영합니다.'},
+  refer:{t:'의뢰서',ic:'📤',bg:'var(--amber-soft)',list:1,form:referForm,create:c=>({...base(c),gender:c.intake.gender,phone:c.intake.phone,addr:c.intake.addr2||c.intake.addr1}),sum:d=>d.toOrg||'',onchange:orgCheck,
+    guide:()=>'개입 중 우리 기관에서 해결이 어려운 욕구는 다른 기관에 의뢰합니다(우리 기관으로는 의뢰하지 않음). 회신을 받으면 회신서를 작성해 개입에 반영합니다.'},
   reply:{t:'회신서',ic:'📥',bg:'var(--amber-soft)',list:1,form:replyForm,create:c=>{ const r=latest(c,'refer'); return {...base(c),addr:c.intake.addr2||c.intake.addr1,referId:r&&r.id,req:r?r.why:''}; },sum:d=>d.org||'',
     onchange:(c,o,k)=>{ if(k==='referId'){ const r=(c.refer||[]).find(x=>x.id===o.referId); if(r&&!o.req){ o.req=r.why; save(); rerender(); } } }},
-  consult:{t:'솔루션·자문의뢰서',ic:'🧭',bg:'#efe6fd',list:1,form:consultForm,create:c=>({...base(c)}),sum:d=>d.discuss?d.discuss.slice(0,20):'',
-    after:(c,o)=>{ if(!o._filled&&latest(c,'assess')){ o._filled=1; consultFill(); } },guide:()=>'어려운 사례는 솔루션·자문위원회에 자문을 의뢰합니다.'},
+  consult:{t:'솔루션·자문의뢰서',ic:'🧭',bg:'#efe6fd',list:1,form:consultForm,create:c=>({...base(c)}),sum:d=>(d.toOrg?d.toOrg+' · ':'')+(d.discuss?d.discuss.slice(0,20):''),onchange:orgCheck,
+    after:(c,o)=>{ if(!o._filled&&latest(c,'assess')){ o._filled=1; consultFill(); } },guide:()=>'어려운 사례는 다른 기관의 솔루션·자문위원회에 자문을 의뢰합니다.'},
   counsels:{t:'상담일지 한눈에 보기',ic:'💬',bg:'var(--pri-soft)',page:counselBoard},
   monitor:{t:'모니터링',ic:'📈',bg:'var(--teal-soft)',page:monitorPage},
   eco:{t:'생태도 변화',ic:'🌐',bg:'var(--sky-soft)',page:ecoPage},
