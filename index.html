@@ -165,6 +165,8 @@ a{color:var(--pri)}
 .docact{display:flex;gap:4px;flex:none;margin-left:auto}
 div.doc .docact span{display:none}
 .docs:has(>.dcard){grid-template-columns:minmax(0,1fr)}
+input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;box-sizing:border-box;display:block;width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value,input[type=datetime-local]::-webkit-date-and-time-value{text-align:left}
 @media(max-width:620px){.docact span{display:none}}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
 .seg button{border:0;background:none;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
@@ -330,7 +332,7 @@ function localDB(){ try{ const d = JSON.parse(localStorage.getItem(LS)); if(d &&
 function setSync(t,err){ const e=document.getElementById('sync'); if(e){ e.textContent=t; e.classList.toggle('err',!!err); } }
 function save(){
   try{ localStorage.setItem(LS, JSON.stringify(DB)); }catch(e){}
-  if(!USER){ if(READY) setSync('⚠ 저장소 연결 안 됨 – 저장되지 않음',true); return; }
+  if(!USER){ if(READY) setSync('⚠ 저장소 연결 안 됨 – 이 기기에만 저장',true); return; }
   DIRTY=true; setSync('저장 대기…'); clearTimeout(SAVE_T); SAVE_T=setTimeout(pushDB,800);
 }
 async function pushDB(force){
@@ -382,10 +384,10 @@ async function startApp(){
       await pushDB(true);
     }
     setSync('☁ 연결됨');
-  }catch(e){ console.error(e); USER=null; setSync('⚠ 저장소 연결 안 됨 – 저장되지 않음',true);
+  }catch(e){ console.error(e); USER=null; { const loc=localDB(); if(loc&&loc.clients) DB=loc; } setSync('⚠ 저장소 연결 안 됨 – 이 기기에만 저장',true);
     const m=String((e&&(e.code||''))+' '+(e&&e.message||e)); const why=/PGRST205|42P01|does not exist|schema cache/i.test(m)?'Supabase에 app_shared 표가 아직 없습니다. SQL을 실행해 주세요.':/42501|permission|denied|401|403|JWT|Invalid API key/i.test(m)?'Supabase 권한이 없습니다. SQL의 권한(grant·정책) 부분을 실행해 주세요.':/Failed to fetch|NetworkError|network/i.test(m)?'인터넷 연결 또는 Supabase 주소를 확인해 주세요.':'Supabase 오류';
     const sy=document.getElementById('sync'); if(sy){ sy.title=m; sy.style.cursor='pointer'; sy.onclick=()=>showErr(); } window.showErr=()=>modal(`<h2>⚠ 저장소(Supabase) 연결 안 됨</h2><p class="sub">${esc(why)}</p><div class="note warn">지금 입력하는 내용은 저장되지 않습니다.</div><p class="hint" style="word-break:break-all">오류 내용: ${esc(m)}</p><div class="btns" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">닫기</button><button class="btn pri" onclick="location.reload()">새로고침</button></div>`); setTimeout(()=>modal(`<h2>⚠ 저장소(Supabase) 연결 안 됨</h2><p class="sub">${esc(why)}</p><div class="note warn">지금 입력하는 내용은 저장되지 않습니다.</div><p class="hint" style="word-break:break-all">오류 내용: ${esc(m)}</p><div class="btns" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">닫기</button><button class="btn pri" onclick="location.reload()">새로고침</button></div>`),300); const loc=localDB(); if(loc) DB=loc; }
-  READY=true; refreshUsage(); route();
+  READY=true; refreshUsage(); route(); setTimeout(()=>auditAll(false),600);
 }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&DIRTY){ clearTimeout(SAVE_T); pushDB(); } });
 window.addEventListener('beforeunload',e=>{ if(DIRTY){ e.preventDefault(); e.returnValue=''; } });
@@ -593,7 +595,7 @@ function renderClient(c){
     ${tool('🧭','솔루션·자문','자문의뢰서',cnt('consult'),'#efe6fd',`stageSheet('${c.id}','consult')`)}
   </div>
   <div class="card pad">
-    <div class="row" style="margin-bottom:12px"><h2>작성된 서식</h2><span class="pill pri" id="docCnt"></span></div>
+    <div class="row" style="margin-bottom:12px"><h2>작성된 서식</h2><span class="pill pri" id="docCnt"></span><div class="flex1"></div><button class="btn sm ghost noprint" onclick="auditOne('${c.id}')" title="계획·점검·평가가 프로세스에 맞는지 확인">🧹 프로세스 점검</button></div>
     <div id="docTools">${docTools(c)}</div>
     <div class="docs" id="docList" style="margin-top:12px">${docListHTML(c)}</div>
   </div>`;
@@ -634,6 +636,42 @@ function schedule(c,except){
   const evalBase=evals.length?evals[evals.length-1]:plans[0];
   return {nextCheck:addMonths(base,3),nextEval:addMonths(evalBase,12)};
 }
+/* 프로세스에 맞지 않는 개입계획·점검·평가 찾기
+   - 첫 계획 이후의 계획은 바로 앞 점검·평가가 [실행계획 재수립]/[재사정]일 때만
+   - 점검·평가는 계획이 있어야 하고, [종결] 판정 뒤에는 계획·점검·평가를 더 쓰지 않음 */
+function processAudit(c){
+  const ev=[]; const rank={check:0,eval:0,plan:1};
+  ['plan','check','eval'].forEach(t=>(c[t]||[]).forEach((d,i)=>ev.push({t,d,i,date:String(d.date||d.created||'').slice(0,10)})));
+  ev.sort((a,b)=>a.date.localeCompare(b.date)||rank[a.t]-rank[b.t]||a.i-b.i);
+  const bad=[]; let hasPlan=false, last=null, ended=false; const nm={plan:'개입계획서',check:'점검기록지',eval:'평가보고서'};
+  for(const e of ev){ let why='';
+    if(ended) why='이미 [종결] 판정 뒤에 작성됨';
+    else if(e.t==='plan'){ if(hasPlan&&!(last&&/재수립|재사정/.test(last))) why=last==='유지'?'직전 점검·평가가 [유지]인데 계획을 다시 세움':'직전 점검·평가에서 [실행계획 재수립] 판정 없이 계획을 다시 세움'; }
+    else if(!hasPlan) why='개입계획서보다 먼저 작성됨';
+    if(why){ bad.push({type:e.t,doc:e.d,why,label:`${nm[e.t]} ${fmtD(e.date)}`}); continue; }
+    if(e.t==='plan'){ hasPlan=true; last=null; }
+    else { if(e.d.result) last=e.d.result; if(e.d.result==='종결') ended=true; }
+  }
+  const badPlans=new Set(bad.filter(b=>b.type==='plan').map(b=>b.doc.id));
+  (c.consent||[]).forEach(d=>{ if(badPlans.has(d.planId)) bad.push({type:'consent',doc:d,why:'삭제되는 개입계획서의 동의서',label:`사례관리 동의서 ${fmtD(d.date)}`}); });
+  return bad;
+}
+function auditFix(ids){ const set=new Set(ids); let n=0;
+  DB.clients.forEach(c=>{ const bad=processAudit(c).filter(b=>set.has(b.doc.id)); if(!bad.length) return;
+    bad.forEach(b=>{ c[b.type]=(c[b.type]||[]).filter(x=>x!==b.doc); n++; });
+    const plans=[...(c.plan||[])].sort((a,b)=>String(a.date).localeCompare(b.date));
+    (c.counsel||[]).forEach(x=>{ if(x.planId&&!plans.some(p=>p.id===x.planId)){ const p=plans.filter(p=>String(p.date)<=String(x.date)).pop()||plans[plans.length-1]; x.planId=p?p.id:null; } }); });
+  save(); closeModal(); toast(`프로세스에 맞지 않는 서식 ${n}건을 삭제했습니다`); route(); }
+function auditShow(list,manual){
+  if(!list.length){ if(manual) toast('✓ 계획·점검·평가가 모두 프로세스에 맞습니다'); return; }
+  window._auditIds=list.flatMap(x=>x.bad.map(b=>b.doc.id));
+  modal(`<h2>🧹 프로세스에 맞지 않는 서식</h2><p class="sub">계획은 [실행계획 재수립] 판정 뒤에만, [유지]면 점검·평가만, [종결] 판정 뒤에는 더 작성하지 않습니다. 아래 서식을 삭제해 프로세스에 맞출까요?</p>
+   ${list.map(x=>`<div class="dircard"><div class="h"><b>${esc(x.c.intake.name)}</b><span class="muted">${x.bad.length}건</span></div>${x.bad.map(b=>`<div style="font-size:13px;margin:3px 0">🗑 <b>${esc(b.label)}</b> <span class="hint">— ${esc(b.why)}</span></div>`).join('')}</div>`).join('')}
+   <div class="hint" style="margin-top:8px">상담일지는 지우지 않고, 남은 개입계획에 다시 연결합니다.</div>
+   <div class="btns" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="sessionStorage.setItem('jdi.auditSkip','1');closeModal()">그대로 두기</button><button class="btn pri" onclick="auditFix(window._auditIds)">삭제하고 정리</button></div>`); }
+function auditAll(manual){ if(!manual&&sessionStorage.getItem('jdi.auditSkip')) return; if(!manual&&document.getElementById('mask')){ auditAll._n=(auditAll._n||0)+1; if(auditAll._n<180) setTimeout(()=>auditAll(false),1000); return; }
+  auditShow(DB.clients.map(c=>({c,bad:processAudit(c)})).filter(x=>x.bad.length),manual); }
+function auditOne(id){ const c=getClient(id); auditShow([{c,bad:processAudit(c)}].filter(x=>x.bad.length),true); }
 function flowGuard(c,t){
   const lr=lastResult(c);
   if(t==='close'){ if(!lr||lr.doc.result!=='종결') return '종결보고서는 점검 또는 평가 결과가 [종결]일 때만 작성할 수 있습니다.\n먼저 점검·평가에서 결과를 [종결]로 판정해 주세요.'; }
